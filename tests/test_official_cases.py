@@ -169,7 +169,7 @@ def test_a_wrong_figure_is_a_mismatch() -> None:
     ],
 )
 def test_tolerance(unit: str, off_by: str, status: str) -> None:
-    figure = {"value": 100, "unit": unit}
+    figure = {"value": 100, "unit": unit, "stated_in": "digits"}
     assert oc.compare(figure, Decimal(100) + Decimal(off_by))["status"] == status
 
 
@@ -180,6 +180,31 @@ def test_a_refusal_by_the_engine_is_never_read_as_not_covered(case_id: str) -> N
 
     with pytest.raises(RuntimeError, match="new_dependency"):
         _score(case_id, CASES[case_id]["figures"][-1]["output"], refuse)
+
+
+def test_a_partial_repair_can_be_recorded(monkeypatch) -> None:
+    """One set of inputs is right and another is not, so each needs its own recorded answer."""
+    key = ("child-allowance-supplement-2026", SUPPLEMENT)
+    sets = oc.find_target(CASES[key[0]], _figure(*key)).inputs(CASES[key[0]])
+    assert len(sets) == 3
+    given = ["113", "98", "113"]
+    entry = ("entry", oc._decimals(("113", *((number,) for number in given))))
+    monkeypatch.setattr(oc, "RECORDED_MISSES", {key: entry})
+
+    def gap(answers: list[str]) -> str | None:
+        row = _score(*key, lambda inputs: answers[sets.index(inputs)])
+        assert row["status"] == "mismatch"
+        return row["gap"]
+
+    assert gap(given) == "entry"
+    assert gap(["98", "113", "113"]) is None
+    assert gap(["98", "98", "98"]) is None
+
+
+def test_a_charge_the_source_says_is_not_due_must_be_zero() -> None:
+    example = ("il-2025-surtax-example-3.1", "additional_tax_2_percent")
+    assert _score(*example, "0")["status"] == "match"
+    assert _score(*example, "0.01")["status"] == "mismatch"
 
 
 def test_each_benefit_has_to_give_the_supplement_alone(recorded) -> None:

@@ -2,13 +2,13 @@
 
 `src/rulespec_il/official_cases.py` writes this page. Do not edit it by hand. [Official cases](official-cases.md) explains the terms and the misses.
 
-- Scored: 2026-12-24T01:51:40Z
+- Scored: 2026-12-24T03:20:13Z
 - Rules: commit `dfb188b20c0013d38ba6fc2d6c890a87f59499db`, the last to change `il/`
 - Engine: a binary with SHA-256 `db64f65ee4a064081701b7c9a3bd0bb8707643bb31061fbb65d24cecf7141903`
 - Engine source: the checkout that holds the binary is at `363c6a6c56f7ad130996b63f7a09cfd4c3d9b021`, the pinned commit. The scorer does not prove that the binary was built from it.
 - Corpus release: `il-rulespec-2026-09-29`
 
-These results hold for the rules and engine named here. `python src/rulespec_il/official_cases.py --check` says if either has changed since.
+These results hold for the rules and engine named here. `python src/rulespec_il/official_cases.py --check` says if the modules or the pinned engine commit have changed since. It does not look at the engine binary.
 
 The sources state 178 figures for 86 cases: 169 in digits and 9 in words. 56 match, 28 do not match and 94 are not covered. The figures in words are 4 of the matches and 3 of the misses. Of the matches, 6 use an amount given to the engine that the rules should derive, and 24 use a classification given to it. Unexplained misses: 1.
 

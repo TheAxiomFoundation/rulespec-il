@@ -522,8 +522,10 @@ ROUTES |= {
 }
 
 # Misses with an entry in docs/ENCODING-GAPS.md. Each holds the figure the source states, in its own
-# unit, and then the unrounded answer of every rule the figure needs, in the engine's unit. A miss
-# with any other number has some other cause, so the scorer reports it without an entry.
+# unit, and then the unrounded answer of every rule the figure needs, in the engine's unit. Where the
+# figure is scored on several sets of inputs that give different answers, a tuple of answers for each
+# set, in order, takes the place of the numbers. A miss with any other number has some other cause, so
+# the scorer reports it without an entry.
 THRESHOLD_GAP = "additional-tax-threshold-is-the-statute-s-nominal-figure"
 UPDATE_GAP = "nii-section-1-update-rule-not-encoded"
 CEILING_GAP = "nii-section-334-ceiling-differs-from-the-published-figure"
@@ -539,9 +541,13 @@ def _allowances(first: str, second: str) -> dict[str, tuple[str, str]]:
     }
 
 
+def _decimals(numbers: tuple) -> tuple:
+    return tuple(_decimals(n) if isinstance(n, tuple) else Decimal(n) for n in numbers)
+
+
 # gap, case, {output: (stated figure, engine answers)}
-RECORDED_MISSES: dict[tuple[str, str], tuple[str, tuple[Decimal, ...]]] = {
-    (case, output): (gap, tuple(Decimal(number) for number in numbers))
+RECORDED_MISSES: dict[tuple[str, str], tuple[str, tuple]] = {
+    (case, output): (gap, _decimals(numbers))
     for gap, case, figures in (
         (THRESHOLD_GAP, "il-2025-surtax-example-3.1", {
             "additional_tax_3_percent": ("0", "1800"),
@@ -581,19 +587,27 @@ RECORDED_MISSES: dict[tuple[str, str], tuple[str, tuple[Decimal, ...]]] = {
 
 def recorded_gap(case_id: str, figure: dict, answers: list[dict[str, Decimal]]) -> str | None:
     """The entry behind a miss, if it accounts for this figure and for every engine answer."""
-    gap, numbers = RECORDED_MISSES.get((case_id, figure["output"]), (None, ()))
-    stated = Decimal(str(figure["value"]))
-    return gap if all((stated, *each.values()) == numbers for each in answers) else None
+    if (case_id, figure["output"]) not in RECORDED_MISSES:
+        return None
+    gap, (stated, *numbers) = RECORDED_MISSES[case_id, figure["output"]]
+    if not isinstance(numbers[0], tuple):
+        numbers = [tuple(numbers)] * len(answers)
+    found = [tuple(each.values()) for each in answers]
+    return gap if stated == Decimal(str(figure["value"])) and found == numbers else None
 
 
 # -------------------------------------------------------------------------- scoring
 
 
 def compare(figure: dict, computed: Decimal) -> dict:
-    """Compare one engine answer, already in the source's unit, with the source's figure."""
+    """Compare one engine answer, already in the source's unit, with the source's figure.
+
+    A figure in words, such as "no tax is due", was not rounded, so the answer must equal it.
+    """
     difference = computed - Decimal(str(figure["value"]))
+    tolerance = 0 if figure["stated_in"] == "words" else TOLERANCE[figure["unit"]]
     return {
-        "status": "match" if abs(difference) <= TOLERANCE[figure["unit"]] else "mismatch",
+        "status": "match" if abs(difference) <= tolerance else "mismatch",
         "computed": _plain(computed),
         "difference": _plain(difference),
     }
@@ -795,7 +809,8 @@ def render(board: dict) -> str:
         "",
         (
             "These results hold for the rules and engine named here. "
-            "`python src/rulespec_il/official_cases.py --check` says if either has changed since."
+            "`python src/rulespec_il/official_cases.py --check` says if the modules or the pinned "
+            "engine commit have changed since. It does not look at the engine binary."
         ),
         "",
         (

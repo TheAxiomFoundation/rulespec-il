@@ -52,7 +52,8 @@ depends on what the modules answer today.
 1. Land the re-encode, or the pin change, in its own pull request. The shared validator refuses a
    pin change that carries any other file, so the scoreboard cannot be in it.
 2. `python src/rulespec_il/official_cases.py --check` then says that the scoreboard is out of date,
-   and why. It needs no engine.
+   and why. It compares the modules and the pinned engine commit. It needs no engine, so it does not
+   look at the engine binary.
 3. In a second pull request, score again with the pinned engine. Update `RECORDED_MISSES` and
    `docs/ENCODING-GAPS.md` for each miss that has gone, changed or appeared. If a provision listed as
    missing is now encoded, the scorer stops and names it. Give that figure a route first.
@@ -64,8 +65,8 @@ steps 1 and 3 it is skipped.
 
 ## What the results mean
 
-- **Match:** the engine's answer is within NIS 1 of the stated figure. Credit points and rates
-  must be equal.
+- **Match:** the engine's answer is within NIS 1 of the stated figure. Credit points, rates and
+  figures stated in words, such as "no tax is due", must be equal.
 - **Mismatch:** the engine answers with something else.
 - **Not covered:** no encoded rule gives the figure. The result names the missing provision. The
   scorer checks that no module exists for the whole section and stops if one has been added. It does

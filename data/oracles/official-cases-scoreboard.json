@@ -2,7 +2,7 @@
  "schema_version": 1,
  "jurisdiction": "il",
  "stamp": {
-  "scored_at_utc": "2026-12-24T01:51:40Z",
+  "scored_at_utc": "2026-12-24T03:20:13Z",
   "rules_commit": "dfb188b20c0013d38ba6fc2d6c890a87f59499db",
   "rules_sha256": "017bcf69d01d28e94ad9cf1116170a0538b5a617cac9b3a3cca5c105e4fbc92b",
   "engine_checkout_commit": "363c6a6c56f7ad130996b63f7a09cfd4c3d9b021",

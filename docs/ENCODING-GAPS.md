@@ -3,8 +3,10 @@
 What this pilot does not do, could not verify from primary law, or verified against
 something weaker — as far as its own review rounds have found. This is a record of
 known gaps, not a proof that no others exist; review round 2 added four entries below
-that two earlier rounds had missed. Divergences from a reference are recorded here as
-`unexplained` with both numbers; no issue is ever filed against an external reference.
+that two earlier rounds had missed. A divergence from a reference is first recorded here as
+`unexplained` with both numbers, and the entry names a cause once one is established. For the
+official published cases, the [scoreboard](official-cases-scoreboard.md) gives both numbers for
+every miss. No issue is ever filed against an external reference.
 
 ## How the content was produced, and what is provisional about that
 

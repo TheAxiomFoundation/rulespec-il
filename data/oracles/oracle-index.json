@@ -69,5 +69,5 @@
       "retrieved_at": "2026-12-23"
     }
   ],
-  "notes": "policyengine-il does not exist and is not planned. Divergences from any reference above are recorded in docs/ENCODING-GAPS.md as unexplained, with both numbers; no issue is ever filed against an external reference."
+  "notes": "policyengine-il does not exist and is not planned. A divergence from a reference above is first recorded in docs/ENCODING-GAPS.md as unexplained, with both numbers. The entry names a cause once one is established. For the official published cases, docs/official-cases-scoreboard.md gives both numbers for every miss and links it to its entry. No issue is ever filed against an external reference."
 }
