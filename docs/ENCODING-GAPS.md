@@ -8,16 +8,216 @@ that two earlier rounds had missed. A divergence from a reference is first recor
 official published cases, the [scoreboard](official-cases-scoreboard.md) gives both numbers for
 every miss. No issue is ever filed against an external reference.
 
+## Errors found by reading the modules against the law
+
+On 24 December 2026 AI agents that did not write the modules read them against the Hebrew text,
+section by section. Nothing was run on the engine: what a module "gives" below is what its formula
+gives by hand. A "wrong answer" means that true inputs give a result the law does not. Every fix is an
+encoder run with the entry as its findings file, never a hand edit.
+
+The wrong answers, the ones that reach the composed pipeline first:
+
+| Wrong answer | Who it touches | Does another merged file read the rule? | Entry |
+|---|---|---|---|
+| Additional tax starts at 640,000, not at the indexed amount | Income above 640,000 a year | Yes: the composed pipeline | `additional-tax-threshold-is-the-statute-s-nominal-figure` |
+| The high-income exclusion from child allowance looks at the wrong parent | Couples with one parent above the threshold | Yes: the composed pipeline | `composed-capstone-does-not-apply-nii-67-or-68b-c` |
+| Child allowance stays at the printed 150, 188 and 140 | Most families from 2018 on, and all from 2019 | Yes: §68, and the pipeline's nominal line. The pipeline's main figure uses supplied amounts | `nii-section-1-update-rule-not-encoded` |
+| Every employee is charged the full National Insurance rate | Household workers, pensioners, minors, controlling shareholders, non-residents | No | `nii-section-337-charges-every-employee-the-full-rate` |
+| A child with only one parent is counted with nobody | Widowed and other lone parents | No | `nii-section-67-counts-a-lone-parent-s-child-with-nobody` |
+| Today's contribution rates are given for earlier years | Employees in 2019 to 2023, the self-employed before 2017 | Not for those years | `nii-schedule-j-rates-are-dated-before-they-began` |
+| The 2% tax on capital income is charged before 2025 | Capital income above the threshold | Not for those years | `section-121b-a1-capital-charge-not-dated-from-2025` |
+| Other rules answer for years before they began | Child credit points before 2024, child allowance before 2015, and others | Only §68, which reads the §1 amounts | `effective-from-is-not-commencement` |
+
+### `nii-section-337-charges-every-employee-the-full-rate`
+The module charges every employee the full rate of לוח י׳: in 2026, 5.55% up to the bracket and 14.6%
+above it. §337(א)(1) sets the rate "לפי סעיף 335", and §335 lists the branches that each person pays for.
+Household workers have a rate of their own.
+
+Take pay of 5,000 a month in 2026, below the bracket. The module gives 277.50 to everyone. The law's
+words and the printed branch rates give:
+
+| Employee | What the law says | Rate | Contribution |
+|---|---|---|---|
+| Household worker insured under chapter 11 | §340א(א)(1): "על אף האמור בסעיפים 337 ו־340", 7.85% in 2025 and 2026 | 7.85% | 392.50 |
+| Controlling shareholder of a close company (חברת מעטים) | §335(ה) and (ו), unemployment and insolvency: "למעט בעל שליטה בחברת מעטים" | 5.48% | 274.00 |
+| Neither a resident nor a temporary resident (תושב ארעי) | §335(א): maternity. Work injury and insolvency cover every employee | 0.85% | 42.50 |
+| Draws an old-age pension | §351(ב): "לא ישולמו דמי ביטוח לפי סעיף 335(ב), (ה), (ז), (ח) ו־(ט)". Accident insurance ends at retirement age (§150) | 0.61% | 30.50 |
+| Under 18 | §§150, 158, 195 and 240 insure from 18. Work injury and insolvency remain | 0.61% | 30.50 |
+
+No merged file reads this rule. The figures cover employer and employee together. The rules for permit
+workers in other laws were not checked.
+**Resolution:** an encoder run that builds the rate from the §335 branches that apply to the person and
+leaves household workers out, then one for §340א. Settle `schedule-j-rows-do-not-sum-to-printed-totals`
+first: above the bracket the branch rates do not add up to the total.
+
+### `nii-section-67-counts-a-lone-parent-s-child-with-nobody`
+`child_counted_with_insured_parent` holds only for a child with two parents. For a widower's child,
+`child_has_two_parents` is false and the module answers `not_holds`. The test
+`father_default_requires_two_parents` fixes that answer.
+
+§67(ב) only chooses between parents: "ילד שיש לו שני הורים, יבוא במנין האב המבוטח". It takes nothing from
+a lone parent. §66 gives the allowance to "הורה מבוטח ... בעד כל ילד". So an insured widower with one child
+gets 150 a month at the printed amount, and a caller who relies on this module gives him 0. The same goes
+for a mother whose child has no legal father.
+
+Two cases are less clear. If only one of two parents is insured, we read §66 the same way. But a person who
+lives in Israel is often insured for this chapter under §65(א)(2), so the case is rare. And §67 does not
+address two mothers who live with their child; the module counts that child with neither.
+
+No merged file reads this rule. The composed pipeline assumes that every child is in the modelled
+parent's count.
+**Resolution:** an encoder run that asks whether each parent exists and is insured. With one insured
+parent, the child is in that parent's count. Use the widower as a test.
+
+### `nii-schedule-j-rates-are-dated-before-they-began`
+The module starts the rates of לוח י׳ on 1 April 2011, from the heading "בעד אפריל שנת 2011 ואילך". Later
+acts changed some of them, so the heading is not the start of each printed rate. Three changes are
+known. The first two are in the National Insurance Institute's
+[annual report for 2024](https://www.btl.gov.il/Publications/Skira_shnatit/2024/Documents/chap-4-geviya.pdf)
+(chapter 4, table 2).
+* **Employees, 2019.** The total rose by 0.1 of a point in both bands. The module has the rise only from
+  2024. For July 2020 and 10,000 of pay above the bracket it gives 1,450, against 1,460.
+* **The self-employed, 2017.** The lower rate fell from 6.72% to 2.87%, and the upper rate rose. For 2016
+  and 5,000 of income in the lower band the module gives 143.50, against 336.00.
+* **Maternity for people who do not work, 2026.** ס״ח 3347 prints 0.17% for the lower band. ס״ח 3384,
+  §§20(1) and 21, makes it 0.16% from 1 January 2026. The module has 0.16% from 2025, so on 5,000 it gives
+  8.00 for 2025, against 8.50. The column's total is right.
+
+§337 reads only the totals, and only from 2026, so no merged file gives these answers. Rates before
+2016 were not checked.
+**Resolution:** an encoder run that starts each rate where a gazette act starts it, and gives no answer
+for earlier years.
+
+## Parts of the law found missing in the same reading
+
+### `ito-section-66-registered-spouse-route-not-encoded`
+The rule on who may ask for separate calculation requires `person_is_nonregistered_spouse`. That is right
+for §66(א)(1): "בן זוג שאיננו בן זוג רשום". But §66(ג)(1א) opens a second route to any spouse: "בן זוג
+רשאי, אף אם לבן זוגו אין הכנסה מיגיעה אישית, לבקש חישוב נפרד על הכנסתו מיגיעה אישית", with the child
+points of paragraphs (4) or (5). No module has it.
+
+Example: a father is the only earner and the registered spouse, and his child turns 2 in 2026. The law
+gives him 4.5 child points. The rule says that separate calculation is not available. No merged file
+reads it: the point rules and the pipeline take the choice as made.
+**Resolution:** an encoder run that adds (ג)(1א) as a second route, or that names the rule for (א)(1) alone.
+
+### `ito-section-41-part-year-marriage-not-encoded`
+Every §66 figure here is for a whole year. §41 splits the year for a spouse who is not the registered
+spouse and was married for part of it. A married month brings "1⁄12 מנקודות הזיכוי לפי סעיף 66". Any other
+month brings 1/12 of the points of §§34, 36, 40(ב) and 40ב.
+
+Example: such a man marries on 1 July and the couple's first child is born in November. His §66 points for
+a full year are 2 + 0.25 + 2.5 = 4.75. The law gives 4.75 × 6/12 + 2.25 × 6/12 = 3.5. The modules' points add
+up to 4.75.
+**Resolution:** encode §41.
+
+### `new-immigrant-exemption-for-2026-not-encoded`
+The act that set the 2026 tax bands also exempts new immigrants and veteran returning residents who
+became resident from 5 November 2025 to the end of 2026: "יהיו פטורים ממס על הכנסתם המזכה" (ס״ח 3511,
+chapter 4, §2 of the law printed there). The limit for 2026 is 600,000, in proportion to the time resident in the year. It is
+lower for income from a relative. The composed pipeline does not ask about this and does not say so.
+
+Example: a woman without children became resident on 1 December 2025 and earns 15,000 a month in 2026 from
+an unrelated employer. She is under the limit, so the law gives no income tax. The pipeline gives 17,406
+for the year.
+**Resolution:** ingest the chapter and encode it. Until then the pipeline is not for these workers.
+
+### `ito-section-120b-freeze-years-are-an-input`
+§120ב(ה)(1) fixes the years in which nothing is indexed: "ב־1 בינואר של שנות המס 2025 עד 2027 לא יתואמו
+הסכומים". The module returns its own input, `tax_year_is_in_indexation_freeze_period`. A caller who enters
+"false" for 2026 is told that indexation is not suspended, and "true" for 2030 is accepted. The two tests
+only repeat their input. No merged file reads the rule.
+**Resolution:** an encoder run that takes the years 2025 to 2027 from the text.
+
+### `nii-section-69a-children-of-several-women-not-encoded`
+§69א overrides §67 for a man with children of several women: "על אף האמור בכל מקום אחר בסימן זה". If none
+of them was born before June 2003, "יבואו הילדים במניין האב", unless the mother proves that she keeps no
+common household with him and that he does not support the child.
+
+Example at the printed amounts: a father has two children with each of two women, and nobody has proved
+anything. The law makes one count of four: 150 + 3 × 188 = 714 a month. §67 alone, with each pair living
+with its mother, makes two counts of two: 2 × (150 + 188) = 676.
+**Resolution:** encode §69א, and make §67 give way to it.
+
+### `nii-child-allowance-months-and-neighbouring-rules-not-encoded`
+Four rules next to §66 are missing.
+* **The first and last month, §72(א).** Entitlement that arises after the 15th is paid "החל ב־1 בחודש
+  שלאחריו". Payment ends "ביום האחרון של החודש שבו נפסקה הזכאות". The pipeline takes one age for the month
+  and does not say for which day. A first child born on 20 January brings nothing for January; the pipeline
+  pays the first-child amount if the caller enters age 0. A child who turns 18 on 10 March is paid for all of
+  March; the pipeline pays nothing if the caller enters 18.
+* **The first days and a death, §72(ב) and (ג).** The allowance is paid only for a child who lived seven days
+  or left hospital. After a child's death it goes on for "שלושה חודשים מתום החודש שבו נפטר".
+* **A parent's death, §71.** The allowance goes on after the insured parent dies or stops being insured.
+* **Married minors, §1.** "ילד" is defined there "למעט נער ונערה נשואים". We read that as reaching this
+  chapter. The pipeline tests age and presence only, so a married 17-year-old draws the allowance.
+**Resolution:** encode §§71 and 72. Add the marriage test when §65 is encoded.
+
+### `nii-section-351-exemptions-not-encoded`
+`liable_for_own_insurance_contributions` follows §342(א) and answers `holds` for a resident housewife. But
+§351(ח), (ט) and (י) each say that she "לא תשלם דמי ביטוח", for accidents, disability and long-term care, and
+§335(ט) leaves her out of old age and maternity. §351 also exempts people who live on income support alone
+(ז) and, from most branches, people past retirement age who do not work (ג). Neither the module nor this
+file said so. No merged file reads the rule.
+**Resolution:** encode §351. Until then read the output as liability before the §351 exemptions.
+
+### `average-wage-inputs-do-not-say-which-wage`
+§348 and לוח י״א take an average wage and do not say which one. Contributions have had their own. ס״ח 3178,
+§2, fixes "השכר הממוצע לעניין גביית דמי ביטוח" for 2025 at the wage of 31 December 2024. The Institute's
+average-wage page prints 12,536 for contributions and 13,316 for benefits in January 2025.
+
+Example: non-work income of 3,200 a month in 2025. §348(א1) ignores it up to 25% of the average wage. The
+contributions wage gives a limit of 3,134, so the income counts. The benefits wage gives 3,329, so it
+would not.
+**Resolution:** name the wage for contributions in the inputs at the next encoder run.
+
+### `nii-rounding-regulations-not-encoded`
+§381 lets the Minister set the rounding of every sum the Institute pays or collects. The
+[1985 rounding regulations](https://olaw.org.il/takanot/takanot-4888.pdf) (ק״ת 4888, p. 331) do so.
+Regulation 2 rounds "קיצבת ילדים בעד כל ילד" to whole shekels. Regulation 3 rounds a sum used to set a
+benefit's rate. Regulation 5(ב) rounds contributions, and an employer's total deduction from its workers.
+Half a shekel rounds up. No module has a rounding step.
+
+Example: 70% of 140 is 98, so §68(ג) is not wrong today. With the 162 of 2026 it will be 113.4, which is
+paid as 113. A contribution of 5,010 × 5.55% = 278.055 is 278. Later changes to the regulations were not
+checked.
+**Resolution:** ingest the regulations and add rounding per child, before the children are added up.
+
+### `nii-temporary-rates-may-be-extended-to-2027`
+The higher lower-band rates of 2025 and 2026 end in the module on 31 December 2026. ס״ח 3347, §7(ב), lets the
+Finance Minister "להאריך, בצו, את תקופת הוראת השעה" for 2027 and for 2028, one year at a time. We did not look
+for an order.
+
+Example: pay of 5,000 in January 2027. The module gives 5,000 × 3.95% = 197.50. If the 2026 rates were
+extended it would be 277.50.
+**Resolution:** look for an order before using a 2027 figure, and encode it if there is one.
+
+### `inputs-names-and-tests-that-mislead`
+None of these gives a wrong figure when it is read as meant.
+* **ITO §66, pension history.** `qualifying_separate_calculation_years_before_pension_started` must be from 1
+  to 5. It means how many years before the pension the entitlement was, but it reads as a count. A spouse
+  entitled for 8 years who enters 8 is refused.
+* **ITO §121, income with its own rate.** `taxable_income` must leave out income such as an individual's
+  dividend, which §125ב taxes at 25% "על אף האמור בסעיפים 121 ו־126". The input does not say so.
+* **"Pension point".** Three names in the §33א and §66 modules use it for נקודת קיצבה. That is a child
+  allowance point: §40(א) gives it "בשל כל אחד מילדיו".
+* **NII §68, the amount.** `monthly_child_allowance_for_child` is the §68 sum before the §66 test. The test
+  `third_child_when_parent_is_not_entitled` gives 188 for a parent who gets nothing.
+* **NII §68, the tests.** Two tests have a fourth child in a count of three. Two have a child born before
+  June 2003 in January 2024, when that child is at least 20.
+**Resolution:** clearer names, input notes and tests at the next encoder run of each module.
+
 ## How the content was produced, and what is provisional about that
 
 ### `bootstrap-encoder-ref` — the encoder is a local build, not a released one
 Every atomic module here was produced by `axiom-encode encode <citation> --backend codex
 --apply`, but not by a released axiom-encode. The pinned ref hard-requires a **signed corpus
-release** for the jurisdiction it is encoding, and no `il-rulespec-*` release exists. The only
-refs that can encode without one predate the current engine CLI. The base is ref `55beb160`, the
-last ref that reads roots from `AXIOM_RULESPEC_REPO_ROOTS`, plus fixes made in this pilot,
-each carrying a deliberately four-part version so it can never be read as an upstream
-three-part release.
+release** for the jurisdiction it is encoding, and no `il-rulespec-*` release existed when the
+first twelve modules were encoded. The only refs that can encode without one predate the
+current engine CLI. (Signed releases have existed since 2026-09-07; see
+`no-signed-corpus-release`.) The base is ref `55beb160`, the last ref that reads roots from
+`AXIOM_RULESPEC_REPO_ROOTS`, plus fixes made in this pilot, each carrying a deliberately
+four-part version so it can never be read as an upstream three-part release.
 
 **Not one build: four.** Modules were applied as the fixes landed, so the eighteen manifests
 record `0.2.1197` / `55beb160` (3 modules), `0.2.1197.3` / `6e8cfabb` (1), `0.2.1197.4` /
@@ -46,20 +246,18 @@ Three consequences, all harness-only and all disclosed:
   `_candidate_rulespec_repo_roots` (`:33936`, `:33950`) → `repo_routing.py`
   `candidate_jurisdiction_content_dirs` (line 656), which returns `base / prefix` (line 674):
   `rulespec-il/il/`.
-**Resolution:** re-encode every citation at the pinned ref after the release
-`il-rulespec-2026-09-06` is cut, signed and registered, and diff the output against what is
-here.
+**Resolution:** re-encode every citation at the pinned ref against the release named in
+`.axiom/toolchain.toml`, and diff the output against what is here.
 
 ### `manifests-locally-signed` — the apply manifests carry a throwaway signature
 Apply manifests are HMAC-SHA256 signed under key id `axiom-encode-apply-v1`. The key used here
 was generated locally for this pilot, is not committed, and is known to no shared keyring. The
 manifests are therefore honest records of what ran — run id, model, encoder commit, prompt
 digest, applied-file digests, and the chain of superseded runs — but their signatures verify
-against nothing anyone else holds. This is exactly why
-`.github/workflows/repository-checks.yml` keeps `run-generated-guard: false`, and why the
-workflow says so in a comment rather than leaving it unexplained.
-**Resolution:** the Path R re-encode at the pinned ref produces manifests signed with the real
-key, and turns the guard on in that same PR.
+against nothing anyone else holds. Since 2026-10-11 the generated-content guard is on
+(`run-generated-guard: true`, #12). It checks only the modules a pull request changes, so the existing
+ones stay as they are.
+**Resolution:** the re-encode at the pinned ref produces manifests signed with the real key.
 
 ### `encoder-hebrew-fixes-pending-upstream` — five encoder fixes live only in this bootstrap
 Each was found by a module that came out wrong, and each is a defect in code that had only
@@ -115,7 +313,9 @@ it readably. Neither model is reliably better at serialising a non-Latin script;
 told, in a findings file, what was wrong.
 
 ### `repair-rounds-are-findings-files-not-edits`
-No YAML in `il/statutes/` was edited by hand. Where a generated module was wrong, the defect
+No rule in an encoder-generated module was edited by hand. One module's quotes were: commit `4bb1177`
+restored the spacing of thirteen proof excerpts in ITO §66 with a script, so that file no longer matches
+its apply manifest (#20). Where a generated module was wrong, the defect
 was written up as a findings file under `ops/il-lane/encoder-regen-v2/review/` in the lane
 repository and handed back to the encoder with `--allow-context`, which places it in the
 workspace as `context/external/<name>`. Two things learned doing that, recorded because they
@@ -127,8 +327,8 @@ will recur:
   running changes nothing for that round.
 
 ### `parameter-only-modules-carry-no-companion-cases`
-ITO §33א and NII §1 have empty companion files. That is not an omission: the encoder empties
-them. `_try_repair_generated_parameter_only_companion_tests_for_apply` in `axiom_encode.cli`
+ITO §33א, NII §1 and לוח י׳ (`schedule-j/sign-1`) have empty companion files.
+That is not an omission: the encoder empties them. `_try_repair_generated_parameter_only_companion_tests_for_apply` in `axiom_encode.cli`
 deletes the cases of any module whose rules are ALL `kind: parameter` and whose cases assert
 only those parameters, on the view that a case restating a constant proves nothing the module
 does not already say. Findings files cannot change it — the repair is deterministic and runs on
@@ -138,7 +338,9 @@ The consequence, stated plainly: **the 504 ILS credit point and the 150 / 188 / 
 allowance base amounts are not exercised by a companion case in their own modules.** They are
 exercised where they are consumed: the composed pipeline's fixtures assert the §1 base amounts
 through `statutory_nominal_monthly_child_allowance_ils`, and every proof atom on those
-parameters is checked verbatim against the corpus body.
+parameters is checked verbatim against the corpus body. The rates of לוח י׳ are exercised only where §337
+reads two of them, the employee's totals. No case covers the rates for the self-employed, for people who
+do not work, or for the deduction from the wage.
 **Resolution:** upstream, decide whether a parameter module should keep a value case; this
 pilot does not work around the repair.
 
@@ -153,43 +355,27 @@ OData for both pilot instruments. The corpus ingest therefore captured ספר ה
 **Resolution:** capture the Knesset "נוסח מלא" PDFs through a real browser, re-ingest, and
 re-encode.
 
-### `no-signed-corpus-release` — the pilot is anchored to an ingest branch
-Every proof excerpt here resolves against the Israel corpus ingest
-(`axiom-corpus`, branch `ingest/il-taxben-pilot`), which is the source of record for provision
-text: the encoder read the provisions from it, and the excerpts are verbatim NFC substrings of
-its bodies. What does not exist is a **signed, immutable release**. Until
-`il-rulespec-2026-09-06` is cut, signed and registered, an excerpt is checked against a branch
-that can still be edited.
-**Resolution:** cut and sign the release, bind `.axiom/toolchain.toml` to it in a dedicated
-PR, and re-run the shipped validators.
+### `no-signed-corpus-release` — CLOSED
+The first encoder runs read the provisions from an ingest branch (`axiom-corpus`,
+`ingest/il-taxben-pilot`), before any Israel release was signed. Since #4 (2026-09-07)
+`.axiom/toolchain.toml` binds the repository to a signed release, and since #14 (2026-10-13) that release
+is `il-rulespec-2026-09-29`. CI checks every proof excerpt against it.
 
 ### `no-source-sha256-pins` — the modules pin a citation path, not a digest
 Each module declares `source_verification.corpus_citation_path` and no `source_sha256`. That
 is what the encoder writes when it resolves a citation out of a corpus checkout rather than
-out of a signed release: there is no release digest to pin to. `axiom-encode
+out of a signed release, as this local build did. `axiom-encode
 check-source-staleness`, the only command that reads a pin, therefore has nothing to check
 here.
-**Resolution:** the pins arrive with the release, in the toolchain PR.
+**Resolution:** the pins arrive when the modules are re-encoded against the signed release.
 
-### `validators-not-run-as-shipped` — `validate` and `proof-validate` are gated
-Both require `.axiom/toolchain.toml` and a signed corpus release, neither of which can
-honestly exist yet. What WAS run, with the commands, is in the pull request body and
-reproduced by `ops/il-lane/encoder-regen-v2/checks/`:
-* the encoder's own `axiom-encode test` over every companion file, against an engine build
-  carrying the ILS currency seed;
-* `axiom_encode.harness.proof_validator.validate_rulespec_proofs` with
-  `require_policy_proofs=True`, from the PINNED validator ref, invoked directly with the
-  corpus ingest bodies as `source_texts` — the same validator CI will run, differing only in
-  where the provision text comes from;
-* `find_missing_money_proof_atoms` from the same ref.
-Every module was additionally gated by the encoder before it was written: `--apply` installs a
-file only after the full ValidatorPipeline — compile plus CI plus proof validation — passes on
-it inside a policy overlay, and a module that fails is refused with
-`apply=blocked_validation:<the failing check>`. Several run logs show `ci=no` on the raw
-generation followed by `outcome=apply_applied`: that is the encoder's own deterministic repair
-pass fixing the generation and the repaired file then passing the overlay gate. Each repair is
-named in the run log (`apply=auto_repaired_<name>:<rules>`).
-**Resolution:** run all three as shipped after the toolchain PR.
+### `validators-not-run-as-shipped` — CLOSED
+`axiom-encode validate` and `proof-validate` need a toolchain file and a signed release, so at first only
+substitutes were run, from the lane repository. Since #4 the shared workflow runs both as shipped. On main
+at `046ccdc` it checked the proofs of all 19 module files and ran the 106 companion cases, and all passed.
+
+Passing says that a module matches its own quotes and tests. It does not say that the module matches the
+law: the wrong answers at the top of this file all pass.
 
 ### `effective-from-is-not-commencement`
 Most module versions carry `effective_from: 0001-01-01`. That is the encoder saying the
@@ -211,6 +397,20 @@ Three modules are dated properly, from the gazette rather than from the consolid
   cannot answer an earlier period however its own rules are dated.
 * **ITO §120ב** — `2025-01-01`, because §120ב(ה)(1) names the tax years it suspends
   indexation for.
+
+These start dates are known and not yet encoded. A direct request for an earlier period gets a wrong
+answer. None reaches the composed pipeline, which starts in 2026.
+
+| Rule | Starts | Source | Example of a wrong answer |
+|---|---|---|---|
+| ITO §66(ג)(4)(א) and (5), child points | 1 January 2024 | ס״ח 3184, §§1 and 3; ס״ח 3048, §§2 and 3 | Father of a child born in 2023: 2.5 points, where the law gave 1.5. Father of a child aged 8 in 2021: 1 point, where the law gave none |
+| ITO §121ב(א), 640,000 and 3% | 1 January 2017 | ס״ח 2592, §§87(5), 89 and 164 | 2016, all of an income of 1,000,000 from work: 10,800. The words replaced were 800,000 and 2%, which give 4,000. We did not look up the indexed threshold for 2016 |
+| ITO §121ב(א1), the 2% tax | 1 January 2025 | ס״ח 3342, §3 | See `section-121b-a1-capital-charge-not-dated-from-2025` |
+| ITO §121ב(ה), the home-sale amount of 5,385,285 | 1 January 2025 | ס״ח 3342, §§1 and 3 | None: no output reads it |
+| NII §1(2), child allowance amounts | 2015 for 150 and 188 | ס״ח 2405, §56(1), set 140 for every child in 2013. The Institute's annual report dates 150 and 188 from May 2015 | March 2014, two children: 150 + 188 = 338, where the law gave 140 + 140 = 280 |
+| NII §66, the high-income exclusion | 1 January 2014 | ס״ח 2405, §58(ב) | December 2013, parent with additional tax: not entitled, where the law had no exclusion |
+
+The contribution rates have their own entry, `nii-schedule-j-rates-are-dated-before-they-began`.
 
 `tests/test_fixture_periods_are_in_force.py` is the standing guard: no companion case, in any
 module, may be dated before the commencement of a rule it asserts — including rules in other
@@ -263,17 +463,17 @@ liable to the ITO §121ב additional tax.
 The OECD TaxBEN Israel description says of the same benefit: "It is not means-tested and not
 taxable" (§4.1.4).
 
-These cannot both describe the same operative rule. Nothing in the captured material resolves
-it: whether the exclusion was ever brought into force, suspended, or is administered
-differently cannot be determined from the snapshots, and the pilot does not have the amending
-act's commencement clause. `unexplained`.
+These cannot both describe the same operative rule. The start date is now known: ס״ח 2405 (5 August 2013),
+§56(2), added the exclusion, and §58(ב) starts it "ביום כ״ט בטבת התשע״ד (1 בינואר 2014)". We found no later
+act that suspends it, but we did not search all of them. Whether the Institute applies it is not known.
+Its annual report for 2024 says that the allowance is paid to all families with children under 18, and
+names no exception. `unexplained`.
 
 The pilot **encodes what the captured statutory text says**, and the composed pipeline's
 high-earner fixture turns on it. That fixture demonstrates the encoded provision, not a
 verified description of what the National Insurance Institute pays. Do not present it as the
 latter.
-**Resolution:** obtain the commencement and implementation history of תשע״ג־3 from the gazette
-and from an Institute publication.
+**Resolution:** ask the Institute, or find a publication of its own, on how it applies תשע״ג־3.
 
 ### `additional-tax-threshold-is-the-statute-s-nominal-figure`
 ITO §121ב prints 640,000 ILS, and that is what this repository encodes and what the composed
@@ -292,9 +492,15 @@ prints 18,680 of tax before credits on pay of 60,130 a month, which is 721,560 a
 modules give 18,884.2. The composed pipeline also reads this threshold for the NII §66
 exclusion, so it refuses child allowance between 640,000 and 721,560. See
 [official cases](official-cases.md).
+
+The law itself orders the indexing: §120א counts "הכנסה החייבת במס נוסף, כמשמעותה בסעיף 121ב" among the
+amounts that §120ב adjusts. So this is a wrong answer for every income above 640,000, and not a narrower
+claim. The pipeline's own fixture shows its size. A mother of two earns 60,000 a month, 720,000 a year.
+The fixture expects 43,419.30 net. With the threshold at 721,560 no additional tax is due and the
+allowance is paid, so the result is 44,011.30, which is 592 a month more. The summary inside the pipeline file still calls
+the 640,000 the safer figure. It can change only when that file is assembled again.
 **Resolution:** capture a Tax Authority עדכון סכומים notice and encode the current threshold
 as a policy amount.
-
 
 ### `section-121b-a1-capital-charge-not-dated-from-2025`
 
@@ -321,7 +527,10 @@ undated rules before 2025. A direct call to the §121ב module for a 2024 period
 its findings file; if that encoder also declines to date the rules, the encoder's handling of
 amendment commencement is the defect to file against axiom-encode, not this module.
 
-### `section-66-proof-excerpts-quote-the-earlier-corpus-render`
+### `section-66-proof-excerpts-quote-the-earlier-corpus-render` — CLOSED
+Closed 2026-09-10 by commit `4bb1177`, which restored the spacing of thirteen excerpts from the provision's
+own text. CI now accepts all of them. The module's bytes no longer match its apply manifest (#20). What
+follows is the record from before that commit.
 
 The corpus adapter's rendering of a mixed number changed on the ingest branch (axiom-corpus
 #646, commit 3c41ce39): OpenLaw's superscript-over-subscript typesetting had been flattened
@@ -347,6 +556,7 @@ and pass; only proof resolution against the corrected corpus fails for those fif
 regenerates every module and quotes the corpus as released; if the pinned encoder also fails to
 reproduce the ladders, the defect is the encoder's reproduction of a 36-rule module and is
 filed against axiom-encode.
+
 ### `nii-section-1-update-rule-not-encoded`
 NII §1 prints the child-allowance basic amounts as 150, 188 and 140. Its update paragraph (3) raises
 them each 1 January from 2015 by the rise in the price index, except on 1 January 2025. The module
@@ -380,7 +590,9 @@ The Institute prints the first two series for the years to 2024 in its
 [annual report for 2024](https://www.btl.gov.il/Publications/Skira_shnatit/2024/Documents/chap-3-05-children.pdf)
 (chapter 3, children, table 1). They are the same in every year it lists. It prints the third only
 for 2025 and 2026. Without the yearly rounding the 2025 amounts would be 170, 213 and 159, so the
-rounding matters. The rounding is inferred from the printed amounts; §1 does not state it.
+rounding matters. §1 does not state it, but the 1985 rounding regulations do: regulation 3 rounds a sum
+used to set a benefit's rate to whole shekels. That it covers the basic amount each year is our reading.
+See `nii-rounding-regulations-not-encoded`.
 
 The table uses the full rise. A rise first rounded to one decimal gives the same amounts in every
 year, so these amounts do not show which one the Institute uses. Other amounts fit one decimal better:
@@ -417,7 +629,7 @@ came from. None is law as stated here.
 
 | Input | Statute's nominal figure, encoded | Supplied value in the fixtures | Where it came from |
 |---|---|---|---|
-| `credit_point_value_for_tax_year_ils` | ITO §33א: 504 ILS (`tax_credit_point_amount`) | 2,904 | OECD TaxBEN Israel 2025 — a reference, not a source of law. The Tax Authority's guide to the 2025 return prints the same 2,904, and the Authority's payroll booklet for 2026 prints 242 a month, which is 2,904 a year by our calculation |
+| `credit_point_value_for_tax_year_ils` | ITO §33א: 504 ILS (`tax_credit_point_base_amount`) | 2,904 | OECD TaxBEN Israel 2025 — a reference, not a source of law. The Tax Authority's guide to the 2025 return prints the same 2,904, and the Authority's payroll booklet for 2026 prints 242 a month, which is 2,904 a year by our calculation |
 | `current_basic_amount_first_and_fifth_plus_ils` | NII §1(2)(א): 150 ILS (`child_allowance_first_and_fifth_onward_base_amount`) | 173 | the National Insurance Institute's published rate table, effective 01.01.2026, read during this pilot. The Institute's benefits update for January 2026 (p. 26) prints the same amounts |
 | `current_basic_amount_second_third_fourth_ils` | NII §1(2)(ב): 188 ILS (`child_allowance_second_third_and_fourth_base_amount`) | 219 | the same two sources |
 
@@ -443,6 +655,11 @@ matters for reading a frozen nominal amount. §120ב(ב) (the cost-of-living-agr
 adjustment), §120ב(ד) (the Minister's rounding rules) and §120ב(ה)(2) (the 2028 catch-up) are
 not encoded either. Nothing in this repository computes an indexed amount from a nominal one,
 which is why every current-year amount above is supplied rather than derived.
+
+Two limits follow. §120ב(ה)(2) adjusts the frozen amounts again on 1 January 2028, but the versions of
+§121 and of the composed pipeline have no end date, so by our reading a request for 2028 is answered with
+the 2026 amounts and no warning. And the module does not hold the years 2025 to 2027: see
+`ito-section-120b-freeze-years-are-an-input`.
 **Resolution:** encode §120ב(א)–(ד) and drive it from a captured index series.
 
 ## Narrowings inside the encoded sections
@@ -450,7 +667,7 @@ which is why every current-year amount above is supplied rather than derived.
 ### `ito-section-66-what-is-and-is-not-executable`
 §66 is the largest module in the pilot and the one that took the most rounds. What it
 executes: the §66(א)(1) separate-calculation judgment for a non-registered spouse, including
-the pension limb and its five-preceding-years alternative and the §66(א)(1)(א)–(ג) conditions
+the pension limb and its five-preceding-years alternative and the §66(ד)(1)(א)–(ג) conditions
 on a shared income source; the §66(ג)(1) composition of §34's and §36's credit points into the
 separate calculation; and both child credit-point ladders, §66(ג)(4)(א) for the woman and
 §66(ג)(5) for the man, as a named parameter per printed figure plus an age-band selector.
@@ -459,8 +676,13 @@ What it defers, each with a reason written into the module rather than into this
 §66(א)(2) allocation of non-personal-exertion income between spouses; §66(א)(3) attribution of
 a child's income to the registered spouse; §66(ב) separately calculated property income;
 §66(ג)(1)'s remaining deductions and reliefs (§§35, 45A, 47, 47A, 121A, 10, 11); §66(ג)(2)'s
-favoured-individual half point, which needs §37; §66(ג)(3)'s registered-spouse pension points,
-which need §40(א); and §66(ג)(4)'s reference into §36א's own mechanics.
+favoured-individual half point, which needs §37; §66(ג)(3)'s child allowance points (נקודות קיצבה) for the
+registered spouse, which need §40(א); and §66(ג)(4)'s half point under §36א. The module says that §36א's
+mechanics are unavailable. That is out of date: `section-36a` is encoded, and the composed pipeline
+reads it. The value, 1/2, is right.
+
+What it lacks and does not say: see `ito-section-66-registered-spouse-route-not-encoded` and
+`ito-section-41-part-year-marriage-not-encoded`.
 
 ### `ito-section-66-birth-and-maturity-year-come-from-section-40`
 §66(ג)(4)(א) defines ”שנת לידה“ and ”שנת בגרות“ by reference to §40(ב)(3), which this pilot
@@ -468,6 +690,10 @@ does not encode. Birth year and maturity year are therefore child-level Boolean 
 (`child_is_in_birth_year`, `child_is_in_maturity_year`, `child_is_before_maturity_year`)
 rather than being derived from a date of birth. The module says so in a `deferred_outputs`
 entry and does not invent an age from which to infer a maturity year.
+
+In the composed pipeline these facts can contradict the child's age, and nothing checks them. Age 0 with
+the birth-year fact false gives 4.5 points, where §40(ב)(3) makes it 2.5. Age 18 with the maturity-year fact
+false gives a mother 0, where the law gives 1/2.
 
 ### `ito-section-66-c-4-a1-election-not-applied`
 §66(ג)(4)(א1) lets the mother elect to take one of a child's birth-year credit points in the
@@ -530,8 +756,9 @@ Boolean facts about one child and one "current" insured parent
 `child_has_natural_and_other_parent`, `child_is_with_current_insured_parent`,
 `child_other_parent_is_insured` and `insured_parents_counting_child_in_same_period`) rather
 than as relations between entities, because this pilot declares no Child entity. The last two
-arrived in review round 2; the module now carries 3 rules, 7 local inputs and 8 cases. The
-section is encoded and tested in its own module; the composed pipeline does not apply it
+arrived in review round 2; the module now carries 3 rules, 7 local inputs and 13 cases. No input says
+whether the current parent is the only one: see `nii-section-67-counts-a-lone-parent-s-child-with-nobody`.
+The section is encoded and tested in its own module; the composed pipeline does not apply it
 (below).
 
 ### `nii-section-67a-is-audited-not-enforced`
@@ -574,6 +801,14 @@ a condition that enters as a Boolean input rather than being derived. Residence 
 is not modelled: the Ordinance's §1 residence definition is not encoded. §36א states no
 residence requirement and the encoding does not add one.
 
+Two sections change who gets the points of §§34 and 36, and no module has them. §48 lets the Minister apply
+them to residents of the Area who are not Israeli citizens "כאילו היו תושבי ישראל", and the consolidated text
+notes a 1995 order that does. A literal "not resident" gives such a worker 0 points, where the law gives
+2.25. §48א lets the Minister cut or remove credits for a foreign worker, "אף אם רואים אותו כתושב". We did not
+read the 1995 order or the 2014 regulations under §48א.
+**Resolution:** ingest and encode both. Until then the residence input has to be answered with them in
+mind.
+
 ### `composed-capstone-bounds`
 The composed pipeline is bounded to: at most two children; one earner; separate calculation
 (חישוב נפרד) assumed elected, which is what makes §66(ג)(4)–(5) apply. The per-child age-band
@@ -594,6 +829,22 @@ birth-order structure. It does NOT apply §67 — it assumes every counted child
 modelled parent's count — and it does not apply §68(ב) (pre-June-2003 multipliers) or §68(ג)
 (the income-support increment); no fixture is on income support or has a child born before
 June 2003. §67 and §68 are encoded and tested in their own modules.
+
+**This gives a wrong answer for some couples.** §67(ב) counts a child who lives with both parents with
+"האב המבוטח", and §66 shuts out the parent whose income is liable to the additional tax. So for a couple the
+father's income decides. The pipeline tests the income of the parent it models. Take children of 2 and 8
+and the 2026 amounts the fixtures supply, 173 + 219 = 392 a month:
+* The mother earns 74,000 a month and the insured father 10,000. The law pays 392. The pipeline, modelling
+  the mother, gives 0.
+* The mother earns 10,000 and the father 74,000. The law pays nothing. The pipeline, modelling the mother,
+  gives 392.
+
+This follows the words of the law. Whether the Institute applies the exclusion is not known: see
+`child-allowance-surtax-exclusion-vs-oecd`. The pipeline also adds the allowance to a father's net pay,
+though §69(א) says "קצבת ילדים תשולם לאם" unless the child is with him alone. Running it for both parents
+counts the allowance twice.
+**Resolution:** correct §67 first, then have the composition ask for the counting parent's income and pay
+the parent §69 names.
 
 ### `nii-section-65-child-definition-partial`
 Review round 1 found the capstone counting every supplied child for the monthly allowance
@@ -616,9 +867,10 @@ What is still partial:
 * **§65(ב) is not modelled.** A child out of Israel for up to three months is still treated as
   in Israel, and the Institute may extend that. `child_N_is_present_in_israel` is supplied as
   a conclusion for the month; the three-month arithmetic is not computed.
-* **age is supplied annually and read monthly.** `child_N_age_years` is one number for the
-  case, so a child that turns 18 mid-year changes state at the start of the modelled month
-  rather than on its birthday.
+* **the age input does not name a day.** The allowance reads `child_N_age_at_month_years`, a second age
+  beside the tax-year age `child_N_age_years`. It does not say on which day of the month. Under §72(א) the
+  allowance runs to the end of the month in which the child turns 18: see
+  `nii-child-allowance-months-and-neighbouring-rules-not-encoded`.
 **Resolution:** encode §65 through the encoder and give the composition a Child entity, so the
 definition is imported per child instead of repeated.
 
@@ -629,9 +881,10 @@ columns and טור ד׳'s lower column), and every column of the permanent table
 המופחתת כהגדרתה בסעיף 334(א)". The encoded `schedule-j/sign-1` carries the
 heading as `temporary_employee_deduction_upper_band_average_wage_share` (0.60, from 2025-01-01).
 Read literally, that heading would levy nothing on the part of the wage between the bracket (7,703) and
-60% of the §1 average wage for contributions (13,566 from 01.01.2026 on the Institute's average-wage
-page; × 0.6 = 8,139.60), and 7% above it. For a
-₪15,000 wage that is ₪560.34 instead of ₪590.90.
+60% of the average wage for contributions (13,769 from 01.01.2026 on the Institute's average-wage
+page; × 0.6 = 8,261.40), and 7% above it. For a
+₪15,000 wage that is ₪551.81 instead of ₪590.90. (This entry used to take the wage in the page's §1 row,
+13,566. Contributions use the §2 row: 60% of its 2024 figure, 12,536, is the 7,522 of §334.)
 Nothing in this repository reads that parameter, and the heading is probably not the law in
 force, for two reasons. First, the official gazette:
 ספר החוקים 3384 (27 March 2025), חוק להשגת יעדי התקציב וליישום המדיניות הכלכלית לשנת התקציב 2025 (תיקוני חקיקה), §19(6)
@@ -668,6 +921,13 @@ exactly. Nothing computed here reads a branch row: the pipeline reads only the t
 the rates the National Insurance Institute publishes for an employee (1.04% and 7% withheld; 5.55% and
 14.6% in all). Checked by `ops/il-lane/contributions/pipeline/schedule_j_identity.py` over the encoded
 module, and by summing the corpus text directly.
+
+New evidence, above the bracket. The Institute's employee-rates page prints totals for groups who miss some
+branches, so subtracting one from another leaves single branches. By our calculation that gives 3.85 for
+old age and survivors in the deduction column, where the table prints 1.52. In the employee column it
+gives 0.37, 0.06 and 0.33 for unemployment, insolvency and long-term care, where the table prints 0.33,
+0.04 and 0.28. With these the rows sum to 7.00 and 14.60. That points to old numbers in the printed rows.
+We have not compared the gazette table, so the cause stays open.
 **Resolution:** compare the consolidation's table with the gazette text of לוח י׳ and its amendments,
 and correct whichever is wrong.
 
@@ -707,8 +967,8 @@ amounts fit either rise. The text of §334 does not mention rounding.
 not, keep §334 as the text has it and encode the Institute's ceiling as a policy amount.
 
 ### `schedule-k-monthly-minimum-and-section-348-b`
-Two loose ends around the employee's minimum insurable income (לוח י״א פרט 1, "לחודש – סכום השווה לשכר
-מינימום של החודש הראשון ברבעון").
+Three loose ends. The first two are about the employee's minimum insurable income (לוח י״א פרט 1, "לחודש –
+סכום השווה לשכר מינימום של החודש הראשון ברבעון").
 * `schedule-k/sign-1#employee_monthly_minimum_insurable_income` returns the minimum wage for item 1 and
   0 for items 2 to 4. The text sets no monthly minimum for those items, which is not the same as a
   minimum of zero.
@@ -716,6 +976,8 @@ Two loose ends around the employee's minimum insurable income (לוח י״א פ�
   afterwards. Its deferral of §348(ב) still gives as its reason that the schedule "exports quarterly and
   annual minima, but no applicable monthly minimum". That reason is no longer true. Its deferrals of
   §348(ד) and (ה), which need item 3's minimum, still are.
+* The quarterly maximum and minimum of לוח י״א are declared with a monthly period. The figures are right for a
+  quarter, but a caller who adds up twelve months counts each quarter three times.
 **Resolution:** re-encode לוח י״א so the monthly minimum exists only for item 1, then re-encode §348
 against it so §348(ב) is encoded for an employee.
 
@@ -761,7 +1023,7 @@ Nothing in this repository is machine-compared against an external model as it r
 2026-12-23 a scorer compares the modules with figures that official sources state, including a
 few recorded runs of the National Insurance Institute's public calculators; see
 [official cases](official-cases.md).
-`oracle-coverage-pending.yaml` declares a ceiling of 0 rather than overstating coverage. The
+`oracle-coverage-pending.yaml` lists 151 outputs as not yet classified, and claims no coverage. The
 OECD TaxBEN Israel description is a narrative policy description read by a human; the TaxBEN
 web calculator and the Tax Authority simulator (`secapp.taxes.gov.il/srsimulatorNZ`, linked
 from the consolidated text of §121) are candidate oracles and are NOT wired. No fixture here
