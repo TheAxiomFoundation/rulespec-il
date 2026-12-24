@@ -22,9 +22,9 @@ The wrong answers, the ones that reach the composed pipeline first:
 | Additional tax starts at 640,000, not at the indexed amount | Income above 640,000 a year | Yes: the composed pipeline | `additional-tax-threshold-is-the-statute-s-nominal-figure` |
 | The high-income exclusion from child allowance looks at the wrong parent | Couples with one parent above the threshold | Yes: the composed pipeline | `composed-capstone-does-not-apply-nii-67-or-68b-c` |
 | Child allowance stays at the printed 150, 188 and 140 | Most families from 2018 on, and all from 2019 | Yes: §68, and the pipeline's nominal line. The pipeline's main figure uses supplied amounts | `nii-section-1-update-rule-not-encoded` |
-| Every employee is charged the full National Insurance rate | Household workers, pensioners, minors, controlling shareholders, non-residents | No | `nii-section-337-charges-every-employee-the-full-rate` |
+| Every employee is charged the full National Insurance rate | Household workers, old-age and disability pensioners, minors, controlling shareholders, non-residents | No | `nii-section-337-charges-every-employee-the-full-rate` |
 | A child with only one parent is counted with nobody | Widowed and other lone parents | No | `nii-section-67-counts-a-lone-parent-s-child-with-nobody` |
-| Today's contribution rates are given for earlier years | Employees in 2019 to 2023, the self-employed before 2017 | Not for those years | `nii-schedule-j-rates-are-dated-before-they-began` |
+| Contribution rates start in the wrong year | Employees in 2019 to 2023 get the older, lower rate. The self-employed before 2017 get the newer one | Not for those years | `nii-schedule-j-rates-have-wrong-start-dates` |
 | The 2% tax on capital income is charged before 2025 | Capital income above the threshold | Not for those years | `section-121b-a1-capital-charge-not-dated-from-2025` |
 | Other rules answer for years before they began | Child credit points before 2024, child allowance before 2015, and others | Only §68, which reads the §1 amounts | `effective-from-is-not-commencement` |
 
@@ -40,9 +40,18 @@ words and the printed branch rates give:
 |---|---|---|---|
 | Household worker insured under chapter 11 | §340א(א)(1): "על אף האמור בסעיפים 337 ו־340", 7.85% in 2025 and 2026 | 7.85% | 392.50 |
 | Controlling shareholder of a close company (חברת מעטים) | §335(ה) and (ו), unemployment and insolvency: "למעט בעל שליטה בחברת מעטים" | 5.48% | 274.00 |
-| Neither a resident nor a temporary resident (תושב ארעי) | §335(א): maternity. Work injury and insolvency cover every employee | 0.85% | 42.50 |
+| Neither a resident nor a temporary resident (תושב ארעי) | §335(א): maternity. Work injury (§75) and insolvency (§§180, 181) do not ask for residence | 0.85% | 42.50 |
 | Draws an old-age pension | §351(ב): "לא ישולמו דמי ביטוח לפי סעיף 335(ב), (ה), (ז), (ח) ו־(ט)". Accident insurance ends at retirement age (§150) | 0.61% | 30.50 |
+| Draws a pension for a stable disability (§105 or §200) | §351(ד) leaves only work injury and insolvency, "אף אם יש לו הכנסה אחרת" | 0.61% | 30.50 |
 | Under 18 | §§150, 158, 195 and 240 insure from 18. Work injury and insolvency remain | 0.61% | 30.50 |
+
+The Institute's employee-rates page prints the same 5.48% for a controlling shareholder and 0.61% for an
+old-age pensioner and a minor. We found no page that prints the rate for a non-resident.
+
+The table is not a full list. Employees past retirement age who draw no pension miss some branches too.
+§75(א)(1) leaves police officers, prison officers and security-service employees out of work injury. And
+§340א(ב) sets 3.6% for a household worker who is not insured under chapter 11, or to whom §351(ב) or (ד)
+applies.
 
 No merged file reads this rule. The figures cover employer and employee together. The rules for permit
 workers in other laws were not checked.
@@ -61,27 +70,30 @@ gets 150 a month at the printed amount, and a caller who relies on this module g
 for a mother whose child has no legal father.
 
 Two cases are less clear. If only one of two parents is insured, we read §66 the same way. But a person who
-lives in Israel is often insured for this chapter under §65(א)(2), so the case is rare. And §67 does not
-address two mothers who live with their child; the module counts that child with neither.
+lives in Israel is often insured for this chapter under §65(א)(2), so the case is rare. And §67(ב) does
+not say which of two mothers counts a child who lives with both. Entered simply as a child with two parents,
+that child is counted by the module with neither.
 
 No merged file reads this rule. The composed pipeline assumes that every child is in the modelled
 parent's count.
 **Resolution:** an encoder run that asks whether each parent exists and is insured. With one insured
 parent, the child is in that parent's count. Use the widower as a test.
 
-### `nii-schedule-j-rates-are-dated-before-they-began`
+### `nii-schedule-j-rates-have-wrong-start-dates`
 The module starts the rates of לוח י׳ on 1 April 2011, from the heading "בעד אפריל שנת 2011 ואילך". Later
-acts changed some of them, so the heading is not the start of each printed rate. Three changes are
+acts changed some of them, so the heading is not the start of each printed rate. Some rates start too early
+in the module, and one rise starts too late. Three changes are
 known. The first two are in the National Insurance Institute's
 [annual report for 2024](https://www.btl.gov.il/Publications/Skira_shnatit/2024/Documents/chap-4-geviya.pdf)
 (chapter 4, table 2).
 * **Employees, 2019.** The total rose by 0.1 of a point in both bands. The module has the rise only from
-  2024. For July 2020 and 10,000 of pay above the bracket it gives 1,450, against 1,460.
+  2024, so for 2019 to 2023 it gives the older rate. For July 2020 and 10,000 of pay above the bracket it gives 1,450, against 1,460.
 * **The self-employed, 2017.** The lower rate fell from 6.72% to 2.87%, and the upper rate rose. For 2016
   and 5,000 of income in the lower band the module gives 143.50, against 336.00.
 * **Maternity for people who do not work, 2026.** ס״ח 3347 prints 0.17% for the lower band. ס״ח 3384,
   §§20(1) and 21, makes it 0.16% from 1 January 2026. The module has 0.16% from 2025, so on 5,000 it gives
-  8.00 for 2025, against 8.50. The column's total is right.
+  8.00 for 2025, against 8.50. The column's total, 6.92, is right. It already fits 0.16, so the 0.17 may have
+  been a misprint.
 
 §337 reads only the totals, and only from 2026, so no merged file gives these answers. Rates before
 2016 were not checked.
@@ -89,6 +101,9 @@ known. The first two are in the National Insurance Institute's
 for earlier years.
 
 ## Parts of the law found missing in the same reading
+
+No module holds these rules. Where one of them applies, a module or the composed pipeline can also give a
+figure that the law does not. The examples show it.
 
 ### `ito-section-66-registered-spouse-route-not-encoded`
 The rule on who may ask for separate calculation requires `person_is_nonregistered_spouse`. That is right
@@ -173,10 +188,11 @@ would not.
 
 ### `nii-rounding-regulations-not-encoded`
 §381 lets the Minister set the rounding of every sum the Institute pays or collects. The
-[1985 rounding regulations](https://olaw.org.il/takanot/takanot-4888.pdf) (ק״ת 4888, p. 331) do so.
+[1985 rounding regulations](https://olaw.org.il/takanot/takanot-4888.pdf) (ק״ת 4888, pp. 330 and 331) do so.
 Regulation 2 rounds "קיצבת ילדים בעד כל ילד" to whole shekels. Regulation 3 rounds a sum used to set a
 benefit's rate. Regulation 5(ב) rounds contributions, and an employer's total deduction from its workers.
-Half a shekel rounds up. No module has a rounding step.
+Regulation 1 drops a remainder under 50 agorot and counts one over 50 as a shekel. It does not say what to do
+with exactly 50. No module has a rounding step.
 
 Example: 70% of 140 is 98, so §68(ג) is not wrong today. With the 162 of 2026 it will be 113.4, which is
 paid as 113. A contribution of 5,010 × 5.55% = 278.055 is 278. Later changes to the regulations were not
@@ -185,7 +201,8 @@ checked.
 
 ### `nii-temporary-rates-may-be-extended-to-2027`
 The higher lower-band rates of 2025 and 2026 end in the module on 31 December 2026. ס״ח 3347, §7(ב), lets the
-Finance Minister "להאריך, בצו, את תקופת הוראת השעה" for 2027 and for 2028, one year at a time. We did not look
+Finance Minister "להאריך, בצו, את תקופת הוראת השעה" for 2027 and for 2028, one year at a time. Under
+§7(ג) the order must reach the Knesset committee at least two months before the year starts. We did not look
 for an order.
 
 Example: pay of 5,000 in January 2027. The module gives 5,000 × 3.95% = 197.50. If the 2026 rates were
@@ -339,8 +356,9 @@ allowance base amounts are not exercised by a companion case in their own module
 exercised where they are consumed: the composed pipeline's fixtures assert the §1 base amounts
 through `statutory_nominal_monthly_child_allowance_ils`, and every proof atom on those
 parameters is checked verbatim against the corpus body. The rates of לוח י׳ are exercised only where §337
-reads two of them, the employee's totals. No case covers the rates for the self-employed, for people who
-do not work, or for the deduction from the wage.
+reads two of them, the employee's totals. The [official cases](official-cases.md) also check the two totals of
+the deduction from the wage, for 2025 and 2026. Nothing here checks the rates for the self-employed or for
+people who do not work.
 **Resolution:** upstream, decide whether a parameter module should keep a value case; this
 pilot does not work around the repair.
 
@@ -377,6 +395,9 @@ at `046ccdc` it checked the proofs of all 19 module files and ran the 106 compan
 Passing says that a module matches its own quotes and tests. It does not say that the module matches the
 law: the wrong answers at the top of this file all pass.
 
+A comment in `known-validation-gaps.yaml` still says that `validate` cannot run here. That file's digest is
+pinned in `.axiom/toolchain.toml`, so the comment can change only together with that pin.
+
 ### `effective-from-is-not-commencement`
 Most module versions carry `effective_from: 0001-01-01`. That is the encoder saying the
 captured consolidation states no commencement date for the provision — the consolidations
@@ -398,6 +419,8 @@ Three modules are dated properly, from the gazette rather than from the consolid
 * **ITO §120ב** — `2025-01-01`, because §120ב(ה)(1) names the tax years it suspends
   indexation for.
 
+The main rules of NII §§334 and 337 also start on `2026-01-01`, the first year §334 updates its amount.
+
 These start dates are known and not yet encoded. A direct request for an earlier period gets a wrong
 answer. None reaches the composed pipeline, which starts in 2026.
 
@@ -410,7 +433,7 @@ answer. None reaches the composed pipeline, which starts in 2026.
 | NII §1(2), child allowance amounts | 2015 for 150 and 188 | ס״ח 2405, §56(1), set 140 for every child in 2013. The Institute's annual report dates 150 and 188 from May 2015 | March 2014, two children: 150 + 188 = 338, where the law gave 140 + 140 = 280 |
 | NII §66, the high-income exclusion | 1 January 2014 | ס״ח 2405, §58(ב) | December 2013, parent with additional tax: not entitled, where the law had no exclusion |
 
-The contribution rates have their own entry, `nii-schedule-j-rates-are-dated-before-they-began`.
+The contribution rates have their own entry, `nii-schedule-j-rates-have-wrong-start-dates`.
 
 `tests/test_fixture_periods_are_in_force.py` is the standing guard: no companion case, in any
 module, may be dated before the commencement of a rule it asserts — including rules in other
@@ -497,8 +520,12 @@ The law itself orders the indexing: §120א counts "הכנסה החייבת במ
 amounts that §120ב adjusts. So this is a wrong answer for every income above 640,000, and not a narrower
 claim. The pipeline's own fixture shows its size. A mother of two earns 60,000 a month, 720,000 a year.
 The fixture expects 43,419.30 net. With the threshold at 721,560 no additional tax is due and the
-allowance is paid, so the result is 44,011.30, which is 592 a month more. The summary inside the pipeline file still calls
-the 640,000 the safer figure. It can change only when that file is assembled again.
+allowance is paid, so the result is 44,011.30, which is 592 a month more.
+
+Three statements in the summary inside the pipeline file are out of date. It calls the 640,000 the safer
+figure. It says that no il-rulespec release exists. And it says that nobody can tell whether the high-income
+exclusion ever came into force; ס״ח 2405 starts it on 1 January 2014. They can change only when that file is
+assembled again.
 **Resolution:** capture a Tax Authority עדכון סכומים notice and encode the current threshold
 as a policy amount.
 
@@ -803,8 +830,8 @@ residence requirement and the encoding does not add one.
 
 Two sections change who gets the points of §§34 and 36, and no module has them. §48 lets the Minister apply
 them to residents of the Area who are not Israeli citizens "כאילו היו תושבי ישראל", and the consolidated text
-notes a 1995 order that does. A literal "not resident" gives such a worker 0 points, where the law gives
-2.25. §48א lets the Minister cut or remove credits for a foreign worker, "אף אם רואים אותו כתושב". We did not
+notes a 1995 order that does. A literal "not resident" gives a man among them 0 points from
+these sections, where the law, by that note, gives 2.25. §48א lets the Minister cut or remove credits for a foreign worker, "אף אם רואים אותו כתושב". We did not
 read the 1995 order or the 2014 regulations under §48א.
 **Resolution:** ingest and encode both. Until then the residence input has to be answered with them in
 mind.
@@ -1044,8 +1071,8 @@ request. What it found:
   (TaxBEN's 50% band above 721,560, encoded from the 640,000 §121ב prints), because nothing
   here computes indexation.
 
-Every difference is a fact about the statute or about what the corpus holds, not a defect in
-either the description or the encoding — see `corpus-holds-one-expression-per-provision` and
+The band edges differ because the years differ: see `corpus-holds-one-expression-per-provision`. The
+additional-tax difference is a wrong answer in the encoding: see
 `additional-tax-threshold-is-the-statute-s-nominal-figure`. The credit-point VALUE (2,904) is
 absent from that comparison on purpose: it is supplied FROM TaxBEN, and a number taken from a
 reference cannot then check the encoding.

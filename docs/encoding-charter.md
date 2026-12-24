@@ -39,16 +39,18 @@ Chartered 2026-09-06 as a bounded Israel proof of concept.
    handed back to the encoder for a repair round, and the composed pipeline,
    which is assembled rather than encoded.
 
-Step 3 has not completed. The pilot therefore encodes from, and validates
-against, the corpus ingest branch rather than a signed release; the encoder used
-is a local bootstrap build, because the pinned ref refuses to run without one;
-and the apply manifests are signed with a throwaway local key, which is why the
-shared generated-content guard stays off until the release exists. Each of those
-is written up in `docs/ENCODING-GAPS.md` rather than papered over.
+All five steps have run, but not in this order. The first modules were encoded
+from the corpus ingest branch, before the first release was signed, by a local
+bootstrap build of the encoder. Their apply manifests are signed with a throwaway
+local key. Since then CI checks the modules against the signed release named in
+`.axiom/toolchain.toml`, and the shared generated-content guard is on for any
+module a pull request changes. Each of those is written up in
+`docs/ENCODING-GAPS.md` rather than papered over.
 
 ## Deliberately out of scope
 
-National Insurance and health contributions (§335 NII Law, §14 Health Insurance
-Law), the pension-contribution credit, שכר מינימום interactions, מס הכנסה שלילי
+Take-home pay after National Insurance and health contributions (§14 Health
+Insurance Law is not encoded; parts of the National Insurance rules now are), the
+pension-contribution credit, שכר מינימום interactions, מס הכנסה שלילי
 (EITC), and every other instrument. A pilot that quietly grows into a claim of
 coverage is worse than a pilot that stays small.

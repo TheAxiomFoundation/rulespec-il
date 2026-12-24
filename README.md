@@ -53,7 +53,7 @@ against the Hebrew statute:
 | `il/statutes/national-insurance-law-1995/section-67.yaml` | §67 | which of two parents a child is counted with — §67(ב)'s father limb and its `זולת אם` exception, the natural/other-parent limb with its `והם מבוטחים` condition, and §67(א)'s one-parent-at-a-time limit. **Wrong** for a child with only one parent: see `docs/ENCODING-GAPS.md` | 3 | `d1f0cc50` / gpt-6-astra |
 | `il/statutes/national-insurance-law-1995/section-68.yaml` | §68 | the monthly allowance per child, the pre-June-2003 fourth/fifth-child multipliers, and the §68(ג) income-support increment | 8 | `bbcab920` / gpt-5.6-terra |
 | `il/statutes/national-insurance-law-1995/section-334.yaml` | §334 | מדרגת הגבייה המופחתת — the reduced collection bracket, 7,522 ILS updated each 1 January by the price-index ratio (2026–2028) or the average-wage ratio (from 2029), and §334(ב)'s deeming of a statutory-salary holder as an employee | 6 | `7674bd8a` / gpt-6-astra |
-| `il/statutes/national-insurance-law-1995/section-337.yaml` | §337 | the §337(א)(1) monthly contribution for an employee: the לוח י׳ טור ג׳ total rates (5.55% / 14.6% in 2025–2026) on the income up to the bracket and above it. That is employer and employee together, not the employee's own deduction (טור ד׳), whatever the output name `employee_monthly_insurance_contributions` suggests. **Wrong** for household workers, pensioners, minors, controlling shareholders and non-residents: see `docs/ENCODING-GAPS.md` | 2 | `1f07bdc9` / gpt-6-astra, imports re-pinned by `repair-proof-import-hashes` |
+| `il/statutes/national-insurance-law-1995/section-337.yaml` | §337 | the §337(א)(1) monthly contribution for an employee: the לוח י׳ טור ג׳ total rates (5.55% / 14.6% in 2025–2026) on the income up to the bracket and above it. That is employer and employee together, not the employee's own deduction (טור ד׳), whatever the output name `employee_monthly_insurance_contributions` suggests. **Wrong** for household workers, old-age and disability pensioners, minors, controlling shareholders and non-residents: see `docs/ENCODING-GAPS.md` | 2 | `1f07bdc9` / gpt-6-astra, imports re-pinned by `repair-proof-import-hashes` |
 | `il/statutes/national-insurance-law-1995/section-342.yaml` | §342 | the §342(א) self-payer judgment, the §342(ד) multiple-employer shortfall and refund, and §342(ג)(2)'s cessation age for a man (70). The §342(ג)(1) employee deduction itself is deferred by the encoder, for want of Schedule A1 Part D (`docs/ENCODING-GAPS.md`, `nii-schedule-a1-part-d-not-encoded`) | 4 | `ba681bc7` / gpt-6-astra |
 | `il/statutes/national-insurance-law-1995/section-348.yaml` | §348 | the §348(א) maximum on the income contributions are levied on, and the §348(א1) exclusion of small non-work income | 4 | `acd42bb2` / gpt-6-astra, imports re-pinned by `repair-proof-import-hashes` |
 | `il/statutes/national-insurance-law-1995/schedule-j/sign-1.yaml` | לוח י׳ | the contribution and deduction rate table (טור ג׳ and ד׳), by branch and in total, for employees, the self-employed and others, with its dated temporary rates. טור ה׳, the Treasury allocation, is deferred as a rate, because its heading prints no unit; its figures are kept as printed | 19 | `1d4a7a99` / gpt-6-astra |
@@ -65,7 +65,7 @@ Every module that reads a fact has a companion `.test.yaml` in which **every** l
 §33א, NII §1 and לוח י׳, which are nothing but the amounts and rates their provisions print — have an empty
 companion file, because the encoder deterministically empties the companion file of a
 parameter-only module. The amounts are exercised in the composed pipeline's fixtures. Of the rates in
-לוח י׳, only the two that §337 reads are exercised. See `docs/ENCODING-GAPS.md`,
+לוח י׳, companion cases exercise only the two that §337 reads. See `docs/ENCODING-GAPS.md`,
 `parameter-only-modules-carry-no-companion-cases`.
 
 ## Hebrew is the only authentic language
@@ -145,8 +145,8 @@ state something the sources do not support. It is a gap, and dating each of them
 gazette act the way §121 is now dated is the resolution. Until then a direct request for an
 earlier year can get a wrong answer; the gaps file lists the start dates found so far. The exceptions
 are ITO §120ב, at `2025-01-01`, because §120ב(ה)(1) names the tax years it suspends indexation for;
-NII §§334 and 337, whose main rules start in 2026; and לוח י׳, which starts on 1 April 2011, too early for
-some of its rates. See
+NII §§334 and 337, whose main rules start in 2026; and לוח י׳, which starts most rates on 1 April 2011, the
+wrong date for some of them. See
 `docs/ENCODING-GAPS.md`, `effective-from-is-not-commencement`.
 
 ## Amounts that are NOT in this repository
