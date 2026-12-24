@@ -32,7 +32,7 @@
       "id": "oecd-taxben-calculator",
       "name": "OECD TaxBEN web calculator",
       "url": "https://taxben.oecd.org",
-      "role": "Candidate household-level oracle. NOT wired: no automated comparison runs against it, and no fixture in this repository was produced by it.",
+      "role": "Candidate household-level oracle. NOT wired: no automated comparison runs against it, and no fixture in this repository was produced by it. The terms for reusing its results are not confirmed, so the official cases hold none.",
       "coverage": [
         "income_tax",
         "child_allowance"
@@ -50,6 +50,23 @@
       ],
       "kind": "candidate_oracle",
       "executable": false
+    },
+    {
+      "id": "official-published-cases",
+      "name": "Official published cases for Israel, tax years 2025 and 2026",
+      "url": "https://github.com/TheAxiomFoundation/rulespec-il/blob/main/data/oracles/official-cases.json",
+      "role": "Figures printed by the Israel Tax Authority, the National Insurance Institute, the Ministry of Finance and the Knesset research center, each with its page and file digest. src/rulespec_il/official_cases.py compares them with what the encoded modules compute. They are evidence, not law, and no module takes an amount from them.",
+      "coverage": [
+        "income_tax",
+        "tax_credits",
+        "additional_tax",
+        "national_insurance_contributions",
+        "child_allowance"
+      ],
+      "kind": "reference",
+      "executable": false,
+      "document": "data/oracles/official-cases.json",
+      "retrieved_at": "2026-12-23"
     }
   ],
   "notes": "policyengine-il does not exist and is not planned. Divergences from any reference above are recorded in docs/ENCODING-GAPS.md as unexplained, with both numbers; no issue is ever filed against an external reference."

@@ -106,7 +106,8 @@ file can reach. See `docs/ENCODING-GAPS.md`.
    amounts. None has been ingested as an `il/policy` corpus scope, so none is encoded
    here; the current-year amounts the composed pipeline uses are **supplied inputs**,
    labelled case by case.
-6. Oracles are never law. See `data/oracles/oracle-index.json`.
+6. Oracles are never law. See `data/oracles/oracle-index.json`. How the modules compare with
+   figures official sources print is in [official cases](docs/official-cases.md).
 
 Statutes carry no copyright in Israel (Copyright Act 2007 §6). The editorial
 apparatus of a consolidation belongs to its publisher; only statutory text is
@@ -148,9 +149,9 @@ mechanism this repository does not implement, and the National Insurance Law sta
 child-allowance basic amounts as a nominal 150 / 188 / 140. All of those nominal figures
 ARE encoded, with proofs.
 
-What is not here is any **current-year** figure. The Israel corpus ingest is
+No module holds a **current-year** figure. The Israel corpus ingest is
 statute-only — no `il/policy` scope exists for a Tax Authority עדכון סכומים notice or a
-National Insurance Institute rate table — and this repository carries no hand-made
+National Insurance Institute rate table — and no module rests on a hand-made
 capture either, because every module here is encoder-generated from a corpus citation.
 The composed pipeline therefore takes the current credit-point value and the current
 child-allowance base amounts as **supplied inputs**, and every fixture states where its

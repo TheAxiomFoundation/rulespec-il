@@ -1,0 +1,4317 @@
+{
+ "schema_version": 1,
+ "jurisdiction": "il",
+ "title": "Official published cases for Israel, tax years 2025 and 2026",
+ "prepared": "2026-12-23",
+ "rules": "printed holds only values a publisher prints. facts holds what the source says about the case. assumed holds facts the engine needs and the source does not state. supplied holds amounts given to the engine that the encoded rules should derive but do not.",
+ "units": {
+  "ILS": "new Israeli shekels, for the basis (month or year) given",
+  "credit_points": "credit points for the tax year",
+  "percent_of_pay": "percent of monthly pay"
+ },
+ "selection": [
+  "2025 annual tax table: 12 of its rows: the top of every bracket and at least one row inside each.",
+  "Family tax thresholds, additional-tax examples, credit points other than those for reserve duty, 2026 pay levels and worked examples: every one found with a printed amount for the final law of its year.",
+  "Reserve-duty credit points: one of the 15 bands in the table for 2026 and 2027, the top one. No encoded rule reads Income Tax Ordinance §39ב, so each other band would only add one more figure that is not covered.",
+  "Contribution calculator: pay of 3,000, 10,000 and 20,000, both sides of the reduced-rate ceiling, the maximum income and one level above it. For 2025 also January, when the full health rate was lower.",
+  "Child allowance calculator: 1, 2, 3, 5 and 8 children without a subsistence benefit, and 2, 3 and 4 children with one."
+ ],
+ "not_used": [
+  {
+   "figure": "2026 tax amounts for the brackets of January 2026",
+   "why": "The law of 31 March 2026 replaced them from 1 January 2026."
+  },
+  {
+   "figure": "2025 tax threshold for a resident of Kiryat Shmona (23,813)",
+   "why": "It does not fit the locality income ceiling that the Israel Tax Authority prints for the same year."
+  },
+  {
+   "figure": "2.5 basic credit points for men in an October 2026 brochure",
+   "why": "Three other official sources print 2.25."
+  },
+  {
+   "figure": "Change in tax against the earlier schedule, and the working steps of the 8,000 example",
+   "why": "They restate a printed result; they are not a result for the case."
+  },
+  {
+   "figure": "Average wage for contributions",
+   "why": "A published statistic that the law reads, not a result of it."
+  },
+  {
+   "figure": "Minimum health contribution and the savings plan for children",
+   "why": "They belong to no case here. No module covers either."
+  },
+  {
+   "figure": "Results of the OECD's TaxBEN web calculator",
+   "why": "We could not confirm the terms for reusing them. The calculator links to the OECD's terms page, which we could not read."
+  },
+  {
+   "figure": "Full employee health rate of 5.16% in the Ministry of Finance wage sheet for April 2026",
+   "why": "The National Insurance Institute's circular 1522 prints 5.17%, and so does National Health Insurance Law §14(ב)(1). The Institute's calculator prints 608.46 on pay of 10,000, which fits 5.17% and not 5.16%."
+  },
+  {
+   "figure": "The other 14 bands of the reserve-duty table for 2026 and 2027, the band of 0 to 29 days on the attached army form, and the table from 2028",
+   "why": "See the selection note. The table from 2028 is for later years."
+  }
+ ],
+ "cases": [
+  {
+   "id": "il-2025-annual-36000",
+   "year": 2025,
+   "kind": "annual_income_tax_table",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+   },
+   "facts": {
+    "annual_taxable_income": 36000
+   },
+   "assumed": [
+    {
+     "fact": "under_60",
+     "value": true,
+     "why": "The table for income from work is the same at any age; the source does not state one."
+    },
+    {
+     "fact": "income_requires_books_not_kept",
+     "value": false,
+     "why": "The source does not mention it. The reduced rates are withdrawn only in that case."
+    }
+   ],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "income_tax_before_credits_income_from_work",
+     "value": 3600,
+     "unit": "ILS",
+     "basis": "year",
+     "source_rounding": 1
+    },
+    {
+     "output": "income_tax_before_credits_other_income",
+     "value": 11160,
+     "unit": "ILS",
+     "basis": "year",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "Israel Tax Authority",
+    "title": "דע זכויותיך וחובותיך 2025 (guide to the 2025 individual annual return)",
+    "url": "https://www.gov.il/BlobFolder/generalpage/income-tax-guide-knowyourright/he/Guides_IncomeTax_da-2025.pdf",
+    "page": "PDF page 99; printed page 97; טבלה ב (table B), chapter 7",
+    "sha256": "5012033e55e0c415a3b50a797acb2d5b5ddae06e2bdbe16c466c78baec9960d0",
+    "published": "2026 (PDF last modified 2026-04-27)",
+    "retrieved": "2026-12-23"
+   }
+  },
+  {
+   "id": "il-2025-annual-84120",
+   "year": 2025,
+   "kind": "annual_income_tax_table",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+   },
+   "facts": {
+    "annual_taxable_income": 84120
+   },
+   "assumed": [
+    {
+     "fact": "under_60",
+     "value": true,
+     "why": "The table for income from work is the same at any age; the source does not state one."
+    },
+    {
+     "fact": "income_requires_books_not_kept",
+     "value": false,
+     "why": "The source does not mention it. The reduced rates are withdrawn only in that case."
+    }
+   ],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "income_tax_before_credits_income_from_work",
+     "value": 8412,
+     "unit": "ILS",
+     "basis": "year",
+     "source_rounding": 1
+    },
+    {
+     "output": "income_tax_before_credits_other_income",
+     "value": 26077,
+     "unit": "ILS",
+     "basis": "year",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "Israel Tax Authority",
+    "title": "דע זכויותיך וחובותיך 2025 (guide to the 2025 individual annual return)",
+    "url": "https://www.gov.il/BlobFolder/generalpage/income-tax-guide-knowyourright/he/Guides_IncomeTax_da-2025.pdf",
+    "page": "PDF page 101; printed page 99; טבלה ב (table B), chapter 7",
+    "sha256": "5012033e55e0c415a3b50a797acb2d5b5ddae06e2bdbe16c466c78baec9960d0",
+    "published": "2026 (PDF last modified 2026-04-27)",
+    "retrieved": "2026-12-23"
+   }
+  },
+  {
+   "id": "il-2025-annual-100000",
+   "year": 2025,
+   "kind": "annual_income_tax_table",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+   },
+   "facts": {
+    "annual_taxable_income": 100000
+   },
+   "assumed": [
+    {
+     "fact": "under_60",
+     "value": true,
+     "why": "The table for income from work is the same at any age; the source does not state one."
+    },
+    {
+     "fact": "income_requires_books_not_kept",
+     "value": false,
+     "why": "The source does not mention it. The reduced rates are withdrawn only in that case."
+    }
+   ],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "income_tax_before_credits_income_from_work",
+     "value": 10635,
+     "unit": "ILS",
+     "basis": "year",
+     "source_rounding": 1
+    },
+    {
+     "output": "income_tax_before_credits_other_income",
+     "value": 31000,
+     "unit": "ILS",
+     "basis": "year",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "Israel Tax Authority",
+    "title": "דע זכויותיך וחובותיך 2025 (guide to the 2025 individual annual return)",
+    "url": "https://www.gov.il/BlobFolder/generalpage/income-tax-guide-knowyourright/he/Guides_IncomeTax_da-2025.pdf",
+    "page": "PDF page 101; printed page 99; טבלה ב (table B), chapter 7",
+    "sha256": "5012033e55e0c415a3b50a797acb2d5b5ddae06e2bdbe16c466c78baec9960d0",
+    "published": "2026 (PDF last modified 2026-04-27)",
+    "retrieved": "2026-12-23"
+   }
+  },
+  {
+   "id": "il-2025-annual-120720",
+   "year": 2025,
+   "kind": "annual_income_tax_table",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+   },
+   "facts": {
+    "annual_taxable_income": 120720
+   },
+   "assumed": [
+    {
+     "fact": "under_60",
+     "value": true,
+     "why": "The table for income from work is the same at any age; the source does not state one."
+    },
+    {
+     "fact": "income_requires_books_not_kept",
+     "value": false,
+     "why": "The source does not mention it. The reduced rates are withdrawn only in that case."
+    }
+   ],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "income_tax_before_credits_income_from_work",
+     "value": 13536,
+     "unit": "ILS",
+     "basis": "year",
+     "source_rounding": 1
+    },
+    {
+     "output": "income_tax_before_credits_other_income",
+     "value": 37423,
+     "unit": "ILS",
+     "basis": "year",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "Israel Tax Authority",
+    "title": "דע זכויותיך וחובותיך 2025 (guide to the 2025 individual annual return)",
+    "url": "https://www.gov.il/BlobFolder/generalpage/income-tax-guide-knowyourright/he/Guides_IncomeTax_da-2025.pdf",
+    "page": "PDF page 102; printed page 100; טבלה ב (table B), chapter 7",
+    "sha256": "5012033e55e0c415a3b50a797acb2d5b5ddae06e2bdbe16c466c78baec9960d0",
+    "published": "2026 (PDF last modified 2026-04-27)",
+    "retrieved": "2026-12-23"
+   }
+  },
+  {
+   "id": "il-2025-annual-150000",
+   "year": 2025,
+   "kind": "annual_income_tax_table",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+   },
+   "facts": {
+    "annual_taxable_income": 150000
+   },
+   "assumed": [
+    {
+     "fact": "under_60",
+     "value": true,
+     "why": "The table for income from work is the same at any age; the source does not state one."
+    },
+    {
+     "fact": "income_requires_books_not_kept",
+     "value": false,
+     "why": "The source does not mention it. The reduced rates are withdrawn only in that case."
+    }
+   ],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "income_tax_before_credits_income_from_work",
+     "value": 19392,
+     "unit": "ILS",
+     "basis": "year",
+     "source_rounding": 1
+    },
+    {
+     "output": "income_tax_before_credits_other_income",
+     "value": 46500,
+     "unit": "ILS",
+     "basis": "year",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "Israel Tax Authority",
+    "title": "דע זכויותיך וחובותיך 2025 (guide to the 2025 individual annual return)",
+    "url": "https://www.gov.il/BlobFolder/generalpage/income-tax-guide-knowyourright/he/Guides_IncomeTax_da-2025.pdf",
+    "page": "PDF page 103; printed page 101; טבלה ב (table B), chapter 7",
+    "sha256": "5012033e55e0c415a3b50a797acb2d5b5ddae06e2bdbe16c466c78baec9960d0",
+    "published": "2026 (PDF last modified 2026-04-27)",
+    "retrieved": "2026-12-23"
+   }
+  },
+  {
+   "id": "il-2025-annual-193800",
+   "year": 2025,
+   "kind": "annual_income_tax_table",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+   },
+   "facts": {
+    "annual_taxable_income": 193800
+   },
+   "assumed": [
+    {
+     "fact": "under_60",
+     "value": true,
+     "why": "The table for income from work is the same at any age; the source does not state one."
+    },
+    {
+     "fact": "income_requires_books_not_kept",
+     "value": false,
+     "why": "The source does not mention it. The reduced rates are withdrawn only in that case."
+    }
+   ],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "income_tax_before_credits_income_from_work",
+     "value": 28152,
+     "unit": "ILS",
+     "basis": "year",
+     "source_rounding": 1
+    },
+    {
+     "output": "income_tax_before_credits_other_income",
+     "value": 60078,
+     "unit": "ILS",
+     "basis": "year",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "Israel Tax Authority",
+    "title": "דע זכויותיך וחובותיך 2025 (guide to the 2025 individual annual return)",
+    "url": "https://www.gov.il/BlobFolder/generalpage/income-tax-guide-knowyourright/he/Guides_IncomeTax_da-2025.pdf",
+    "page": "PDF page 104; printed page 102; טבלה ב (table B), chapter 7",
+    "sha256": "5012033e55e0c415a3b50a797acb2d5b5ddae06e2bdbe16c466c78baec9960d0",
+    "published": "2026 (PDF last modified 2026-04-27)",
+    "retrieved": "2026-12-23"
+   }
+  },
+  {
+   "id": "il-2025-annual-228000",
+   "year": 2025,
+   "kind": "annual_income_tax_table",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+   },
+   "facts": {
+    "annual_taxable_income": 228000
+   },
+   "assumed": [
+    {
+     "fact": "under_60",
+     "value": true,
+     "why": "The table for income from work is the same at any age; the source does not state one."
+    },
+    {
+     "fact": "income_requires_books_not_kept",
+     "value": false,
+     "why": "The source does not mention it. The reduced rates are withdrawn only in that case."
+    }
+   ],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "income_tax_before_credits_income_from_work",
+     "value": 38754,
+     "unit": "ILS",
+     "basis": "year",
+     "source_rounding": 1
+    },
+    {
+     "output": "income_tax_before_credits_other_income",
+     "value": 70680,
+     "unit": "ILS",
+     "basis": "year",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "Israel Tax Authority",
+    "title": "דע זכויותיך וחובותיך 2025 (guide to the 2025 individual annual return)",
+    "url": "https://www.gov.il/BlobFolder/generalpage/income-tax-guide-knowyourright/he/Guides_IncomeTax_da-2025.pdf",
+    "page": "PDF page 105; printed page 103; טבלה ב (table B), chapter 7",
+    "sha256": "5012033e55e0c415a3b50a797acb2d5b5ddae06e2bdbe16c466c78baec9960d0",
+    "published": "2026 (PDF last modified 2026-04-27)",
+    "retrieved": "2026-12-23"
+   }
+  },
+  {
+   "id": "il-2025-annual-269280",
+   "year": 2025,
+   "kind": "annual_income_tax_table",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+   },
+   "facts": {
+    "annual_taxable_income": 269280
+   },
+   "assumed": [
+    {
+     "fact": "under_60",
+     "value": true,
+     "why": "The table for income from work is the same at any age; the source does not state one."
+    },
+    {
+     "fact": "income_requires_books_not_kept",
+     "value": false,
+     "why": "The source does not mention it. The reduced rates are withdrawn only in that case."
+    }
+   ],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "income_tax_before_credits_income_from_work",
+     "value": 51551,
+     "unit": "ILS",
+     "basis": "year",
+     "source_rounding": 1
+    },
+    {
+     "output": "income_tax_before_credits_other_income",
+     "value": 83477,
+     "unit": "ILS",
+     "basis": "year",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "Israel Tax Authority",
+    "title": "דע זכויותיך וחובותיך 2025 (guide to the 2025 individual annual return)",
+    "url": "https://www.gov.il/BlobFolder/generalpage/income-tax-guide-knowyourright/he/Guides_IncomeTax_da-2025.pdf",
+    "page": "PDF page 107; printed page 105; טבלה ב (table B), chapter 7",
+    "sha256": "5012033e55e0c415a3b50a797acb2d5b5ddae06e2bdbe16c466c78baec9960d0",
+    "published": "2026 (PDF last modified 2026-04-27)",
+    "retrieved": "2026-12-23"
+   }
+  },
+  {
+   "id": "il-2025-annual-300000",
+   "year": 2025,
+   "kind": "annual_income_tax_table",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+   },
+   "facts": {
+    "annual_taxable_income": 300000
+   },
+   "assumed": [
+    {
+     "fact": "under_60",
+     "value": true,
+     "why": "The table for income from work is the same at any age; the source does not state one."
+    },
+    {
+     "fact": "income_requires_books_not_kept",
+     "value": false,
+     "why": "The source does not mention it. The reduced rates are withdrawn only in that case."
+    }
+   ],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "income_tax_before_credits_income_from_work",
+     "value": 62303,
+     "unit": "ILS",
+     "basis": "year",
+     "source_rounding": 1
+    },
+    {
+     "output": "income_tax_before_credits_other_income",
+     "value": 94229,
+     "unit": "ILS",
+     "basis": "year",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "Israel Tax Authority",
+    "title": "דע זכויותיך וחובותיך 2025 (guide to the 2025 individual annual return)",
+    "url": "https://www.gov.il/BlobFolder/generalpage/income-tax-guide-knowyourright/he/Guides_IncomeTax_da-2025.pdf",
+    "page": "PDF page 108; printed page 106; טבלה ב (table B), chapter 7",
+    "sha256": "5012033e55e0c415a3b50a797acb2d5b5ddae06e2bdbe16c466c78baec9960d0",
+    "published": "2026 (PDF last modified 2026-04-27)",
+    "retrieved": "2026-12-23"
+   }
+  },
+  {
+   "id": "il-2025-annual-450000",
+   "year": 2025,
+   "kind": "annual_income_tax_table",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+   },
+   "facts": {
+    "annual_taxable_income": 450000
+   },
+   "assumed": [
+    {
+     "fact": "under_60",
+     "value": true,
+     "why": "The table for income from work is the same at any age; the source does not state one."
+    },
+    {
+     "fact": "income_requires_books_not_kept",
+     "value": false,
+     "why": "The source does not mention it. The reduced rates are withdrawn only in that case."
+    }
+   ],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "income_tax_before_credits_income_from_work",
+     "value": 114803,
+     "unit": "ILS",
+     "basis": "year",
+     "source_rounding": 1
+    },
+    {
+     "output": "income_tax_before_credits_other_income",
+     "value": 146729,
+     "unit": "ILS",
+     "basis": "year",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "Israel Tax Authority",
+    "title": "דע זכויותיך וחובותיך 2025 (guide to the 2025 individual annual return)",
+    "url": "https://www.gov.il/BlobFolder/generalpage/income-tax-guide-knowyourright/he/Guides_IncomeTax_da-2025.pdf",
+    "page": "PDF page 112; printed page 110; טבלה ב (table B), chapter 7",
+    "sha256": "5012033e55e0c415a3b50a797acb2d5b5ddae06e2bdbe16c466c78baec9960d0",
+    "published": "2026 (PDF last modified 2026-04-27)",
+    "retrieved": "2026-12-23"
+   }
+  },
+  {
+   "id": "il-2025-annual-560280",
+   "year": 2025,
+   "kind": "annual_income_tax_table",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+   },
+   "facts": {
+    "annual_taxable_income": 560280
+   },
+   "assumed": [
+    {
+     "fact": "under_60",
+     "value": true,
+     "why": "The table for income from work is the same at any age; the source does not state one."
+    },
+    {
+     "fact": "income_requires_books_not_kept",
+     "value": false,
+     "why": "The source does not mention it. The reduced rates are withdrawn only in that case."
+    }
+   ],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "income_tax_before_credits_income_from_work",
+     "value": 153401,
+     "unit": "ILS",
+     "basis": "year",
+     "source_rounding": 1
+    },
+    {
+     "output": "income_tax_before_credits_other_income",
+     "value": 185327,
+     "unit": "ILS",
+     "basis": "year",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "Israel Tax Authority",
+    "title": "דע זכויותיך וחובותיך 2025 (guide to the 2025 individual annual return)",
+    "url": "https://www.gov.il/BlobFolder/generalpage/income-tax-guide-knowyourright/he/Guides_IncomeTax_da-2025.pdf",
+    "page": "PDF page 116; printed page 114; טבלה ב (table B), chapter 7",
+    "sha256": "5012033e55e0c415a3b50a797acb2d5b5ddae06e2bdbe16c466c78baec9960d0",
+    "published": "2026 (PDF last modified 2026-04-27)",
+    "retrieved": "2026-12-23"
+   }
+  },
+  {
+   "id": "il-2025-annual-561400",
+   "year": 2025,
+   "kind": "annual_income_tax_table",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+   },
+   "facts": {
+    "annual_taxable_income": 561400
+   },
+   "assumed": [
+    {
+     "fact": "under_60",
+     "value": true,
+     "why": "The table for income from work is the same at any age; the source does not state one."
+    },
+    {
+     "fact": "income_requires_books_not_kept",
+     "value": false,
+     "why": "The source does not mention it. The reduced rates are withdrawn only in that case."
+    }
+   ],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "income_tax_before_credits_income_from_work",
+     "value": 153927,
+     "unit": "ILS",
+     "basis": "year",
+     "source_rounding": 1
+    },
+    {
+     "output": "income_tax_before_credits_other_income",
+     "value": 185853,
+     "unit": "ILS",
+     "basis": "year",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "Israel Tax Authority",
+    "title": "דע זכויותיך וחובותיך 2025 (guide to the 2025 individual annual return)",
+    "url": "https://www.gov.il/BlobFolder/generalpage/income-tax-guide-knowyourright/he/Guides_IncomeTax_da-2025.pdf",
+    "page": "PDF page 116; printed page 114; טבלה ב (table B), chapter 7",
+    "sha256": "5012033e55e0c415a3b50a797acb2d5b5ddae06e2bdbe16c466c78baec9960d0",
+    "published": "2026 (PDF last modified 2026-04-27)",
+    "retrieved": "2026-12-23"
+   }
+  },
+  {
+   "id": "il-2025-tax-threshold-man-no-children",
+   "year": 2025,
+   "kind": "income_tax_threshold",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+   },
+   "facts": {
+    "sex": "man",
+    "children_ages": []
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "monthly_income_below_which_income_tax_is_zero",
+     "value": 5445,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "Ministry of Finance, State Revenue Administration",
+    "title": "State Revenue Administration report 2023-2024, chapter 4",
+    "url": "https://www.gov.il/he/pages/state-revenues-report-2023-2024",
+    "page": "PDF page 6; סף מס הכנסה חודשי לפי מאפיינים נבחרים, 2025",
+    "sha256": "5a4f5bc9fa5dff75b32076846831aa0bbc9065045f1361cae63f463723ca986b",
+    "published": "2026 (PDF created 2026-03-17)",
+    "retrieved": "2026-12-23",
+    "url_note": "The report landing page. The direct address of the chapter file was not recorded."
+   },
+   "notes": "The source leaves out the credit for employee pension contributions."
+  },
+  {
+   "id": "il-2025-tax-threshold-woman-no-children",
+   "year": 2025,
+   "kind": "income_tax_threshold",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+   },
+   "facts": {
+    "sex": "woman",
+    "children_ages": []
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "monthly_income_below_which_income_tax_is_zero",
+     "value": 6655,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "Ministry of Finance, State Revenue Administration",
+    "title": "State Revenue Administration report 2023-2024, chapter 4",
+    "url": "https://www.gov.il/he/pages/state-revenues-report-2023-2024",
+    "page": "PDF page 6; סף מס הכנסה חודשי לפי מאפיינים נבחרים, 2025",
+    "sha256": "5a4f5bc9fa5dff75b32076846831aa0bbc9065045f1361cae63f463723ca986b",
+    "published": "2026 (PDF created 2026-03-17)",
+    "retrieved": "2026-12-23",
+    "url_note": "The report landing page. The direct address of the chapter file was not recorded."
+   },
+   "notes": "The source leaves out the credit for employee pension contributions."
+  },
+  {
+   "id": "il-2025-tax-threshold-man-child-2",
+   "year": 2025,
+   "kind": "income_tax_threshold",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+   },
+   "facts": {
+    "sex": "man",
+    "children_ages": [
+     2
+    ]
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "monthly_income_below_which_income_tax_is_zero",
+     "value": 12588,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "Ministry of Finance, State Revenue Administration",
+    "title": "State Revenue Administration report 2023-2024, chapter 4",
+    "url": "https://www.gov.il/he/pages/state-revenues-report-2023-2024",
+    "page": "PDF page 6; סף מס הכנסה חודשי לפי מאפיינים נבחרים, 2025",
+    "sha256": "5a4f5bc9fa5dff75b32076846831aa0bbc9065045f1361cae63f463723ca986b",
+    "published": "2026 (PDF created 2026-03-17)",
+    "retrieved": "2026-12-23",
+    "url_note": "The report landing page. The direct address of the chapter file was not recorded."
+   },
+   "notes": "The source leaves out the credit for employee pension contributions."
+  },
+  {
+   "id": "il-2025-tax-threshold-woman-child-2",
+   "year": 2025,
+   "kind": "income_tax_threshold",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+   },
+   "facts": {
+    "sex": "woman",
+    "children_ages": [
+     2
+    ]
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "monthly_income_below_which_income_tax_is_zero",
+     "value": 13193,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "Ministry of Finance, State Revenue Administration",
+    "title": "State Revenue Administration report 2023-2024, chapter 4",
+    "url": "https://www.gov.il/he/pages/state-revenues-report-2023-2024",
+    "page": "PDF page 6; סף מס הכנסה חודשי לפי מאפיינים נבחרים, 2025",
+    "sha256": "5a4f5bc9fa5dff75b32076846831aa0bbc9065045f1361cae63f463723ca986b",
+    "published": "2026 (PDF created 2026-03-17)",
+    "retrieved": "2026-12-23",
+    "url_note": "The report landing page. The direct address of the chapter file was not recorded."
+   },
+   "notes": "The source leaves out the credit for employee pension contributions."
+  },
+  {
+   "id": "il-2025-tax-threshold-man-children-2-6",
+   "year": 2025,
+   "kind": "income_tax_threshold",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+   },
+   "facts": {
+    "sex": "man",
+    "children_ages": [
+     2,
+     6
+    ]
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "monthly_income_below_which_income_tax_is_zero",
+     "value": 13798,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "Ministry of Finance, State Revenue Administration",
+    "title": "State Revenue Administration report 2023-2024, chapter 4",
+    "url": "https://www.gov.il/he/pages/state-revenues-report-2023-2024",
+    "page": "PDF page 6; סף מס הכנסה חודשי לפי מאפיינים נבחרים, 2025",
+    "sha256": "5a4f5bc9fa5dff75b32076846831aa0bbc9065045f1361cae63f463723ca986b",
+    "published": "2026 (PDF created 2026-03-17)",
+    "retrieved": "2026-12-23",
+    "url_note": "The report landing page. The direct address of the chapter file was not recorded."
+   },
+   "notes": "The source leaves out the credit for employee pension contributions."
+  },
+  {
+   "id": "il-2025-tax-threshold-woman-children-2-6",
+   "year": 2025,
+   "kind": "income_tax_threshold",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+   },
+   "facts": {
+    "sex": "woman",
+    "children_ages": [
+     2,
+     6
+    ]
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "monthly_income_below_which_income_tax_is_zero",
+     "value": 15613,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "Ministry of Finance, State Revenue Administration",
+    "title": "State Revenue Administration report 2023-2024, chapter 4",
+    "url": "https://www.gov.il/he/pages/state-revenues-report-2023-2024",
+    "page": "PDF page 6; סף מס הכנסה חודשי לפי מאפיינים נבחרים, 2025",
+    "sha256": "5a4f5bc9fa5dff75b32076846831aa0bbc9065045f1361cae63f463723ca986b",
+    "published": "2026 (PDF created 2026-03-17)",
+    "retrieved": "2026-12-23",
+    "url_note": "The report landing page. The direct address of the chapter file was not recorded."
+   },
+   "notes": "The source leaves out the credit for employee pension contributions."
+  },
+  {
+   "id": "il-2025-tax-threshold-man-children-2-6-10",
+   "year": 2025,
+   "kind": "income_tax_threshold",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+   },
+   "facts": {
+    "sex": "man",
+    "children_ages": [
+     2,
+     6,
+     10
+    ]
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "monthly_income_below_which_income_tax_is_zero",
+     "value": 15008,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "Ministry of Finance, State Revenue Administration",
+    "title": "State Revenue Administration report 2023-2024, chapter 4",
+    "url": "https://www.gov.il/he/pages/state-revenues-report-2023-2024",
+    "page": "PDF page 6; סף מס הכנסה חודשי לפי מאפיינים נבחרים, 2025",
+    "sha256": "5a4f5bc9fa5dff75b32076846831aa0bbc9065045f1361cae63f463723ca986b",
+    "published": "2026 (PDF created 2026-03-17)",
+    "retrieved": "2026-12-23",
+    "url_note": "The report landing page. The direct address of the chapter file was not recorded."
+   },
+   "notes": "The source leaves out the credit for employee pension contributions."
+  },
+  {
+   "id": "il-2025-tax-threshold-woman-children-2-6-10",
+   "year": 2025,
+   "kind": "income_tax_threshold",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+   },
+   "facts": {
+    "sex": "woman",
+    "children_ages": [
+     2,
+     6,
+     10
+    ]
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "monthly_income_below_which_income_tax_is_zero",
+     "value": 17365,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "Ministry of Finance, State Revenue Administration",
+    "title": "State Revenue Administration report 2023-2024, chapter 4",
+    "url": "https://www.gov.il/he/pages/state-revenues-report-2023-2024",
+    "page": "PDF page 6; סף מס הכנסה חודשי לפי מאפיינים נבחרים, 2025",
+    "sha256": "5a4f5bc9fa5dff75b32076846831aa0bbc9065045f1361cae63f463723ca986b",
+    "published": "2026 (PDF created 2026-03-17)",
+    "retrieved": "2026-12-23",
+    "url_note": "The report landing page. The direct address of the chapter file was not recorded."
+   },
+   "notes": "The source leaves out the credit for employee pension contributions."
+  },
+  {
+   "id": "il-2025-tax-threshold-man-children-2-6-10-14",
+   "year": 2025,
+   "kind": "income_tax_threshold",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+   },
+   "facts": {
+    "sex": "man",
+    "children_ages": [
+     2,
+     6,
+     10,
+     14
+    ]
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "monthly_income_below_which_income_tax_is_zero",
+     "value": 16193,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "Ministry of Finance, State Revenue Administration",
+    "title": "State Revenue Administration report 2023-2024, chapter 4",
+    "url": "https://www.gov.il/he/pages/state-revenues-report-2023-2024",
+    "page": "PDF page 6; סף מס הכנסה חודשי לפי מאפיינים נבחרים, 2025",
+    "sha256": "5a4f5bc9fa5dff75b32076846831aa0bbc9065045f1361cae63f463723ca986b",
+    "published": "2026 (PDF created 2026-03-17)",
+    "retrieved": "2026-12-23",
+    "url_note": "The report landing page. The direct address of the chapter file was not recorded."
+   },
+   "notes": "The source leaves out the credit for employee pension contributions."
+  },
+  {
+   "id": "il-2025-tax-threshold-woman-children-2-6-10-14",
+   "year": 2025,
+   "kind": "income_tax_threshold",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+   },
+   "facts": {
+    "sex": "woman",
+    "children_ages": [
+     2,
+     6,
+     10,
+     14
+    ]
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "monthly_income_below_which_income_tax_is_zero",
+     "value": 18926,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "Ministry of Finance, State Revenue Administration",
+    "title": "State Revenue Administration report 2023-2024, chapter 4",
+    "url": "https://www.gov.il/he/pages/state-revenues-report-2023-2024",
+    "page": "PDF page 6; סף מס הכנסה חודשי לפי מאפיינים נבחרים, 2025",
+    "sha256": "5a4f5bc9fa5dff75b32076846831aa0bbc9065045f1361cae63f463723ca986b",
+    "published": "2026 (PDF created 2026-03-17)",
+    "retrieved": "2026-12-23",
+    "url_note": "The report landing page. The direct address of the chapter file was not recorded."
+   },
+   "notes": "The source leaves out the credit for employee pension contributions."
+  },
+  {
+   "id": "il-2025-basic-credit-points",
+   "year": 2025,
+   "kind": "basic_credit_points",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+   },
+   "facts": {
+    "israeli_resident": true
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "resident_points",
+     "value": 2,
+     "unit": "credit_points",
+     "basis": "year",
+     "source_rounding": 0.25
+    },
+    {
+     "output": "travel_points",
+     "value": 0.25,
+     "unit": "credit_points",
+     "basis": "year",
+     "source_rounding": 0.25
+    },
+    {
+     "output": "woman_points",
+     "value": 0.5,
+     "unit": "credit_points",
+     "basis": "year",
+     "source_rounding": 0.25
+    },
+    {
+     "output": "single_parent_points",
+     "value": 1,
+     "unit": "credit_points",
+     "basis": "year",
+     "source_rounding": 0.25
+    },
+    {
+     "output": "youth_16_17_points",
+     "value": 1,
+     "unit": "credit_points",
+     "basis": "year",
+     "source_rounding": 0.25
+    },
+    {
+     "output": "credit_point_value",
+     "value": 2904,
+     "unit": "ILS",
+     "basis": "year",
+     "source_rounding": 1
+    },
+    {
+     "output": "travel_points_value",
+     "value": 726,
+     "unit": "ILS",
+     "basis": "year",
+     "source_rounding": 1
+    },
+    {
+     "output": "woman_points_value",
+     "value": 1452,
+     "unit": "ILS",
+     "basis": "year",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "Israel Tax Authority",
+    "title": "דע זכויותיך וחובותיך 2025 (guide to the 2025 individual annual return)",
+    "url": "https://www.gov.il/BlobFolder/generalpage/income-tax-guide-knowyourright/he/Guides_IncomeTax_da-2025.pdf",
+    "page": "PDF page 66, 93-95; printed page 64, 91-93",
+    "sha256": "5012033e55e0c415a3b50a797acb2d5b5ddae06e2bdbe16c466c78baec9960d0",
+    "published": "2026 (PDF last modified 2026-04-27)",
+    "retrieved": "2026-12-23"
+   }
+  },
+  {
+   "id": "il-2025-child-credit-points-birth-year",
+   "year": 2025,
+   "kind": "child_credit_points",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+   },
+   "facts": {
+    "child_ages_in_tax_year": [
+     0
+    ],
+    "parents": "married"
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "married_man_points",
+     "value": 2.5,
+     "unit": "credit_points",
+     "basis": "year",
+     "source_rounding": 0.25
+    },
+    {
+     "output": "married_woman_points",
+     "value": 2.5,
+     "unit": "credit_points",
+     "basis": "year",
+     "source_rounding": 0.25
+    }
+   ],
+   "source": {
+    "publisher": "Israel Tax Authority",
+    "title": "דע זכויותיך וחובותיך 2025 (guide to the 2025 individual annual return)",
+    "url": "https://www.gov.il/BlobFolder/generalpage/income-tax-guide-knowyourright/he/Guides_IncomeTax_da-2025.pdf",
+    "page": "PDF page 67; printed page 65; section 64",
+    "sha256": "5012033e55e0c415a3b50a797acb2d5b5ddae06e2bdbe16c466c78baec9960d0",
+    "published": "2026 (PDF last modified 2026-04-27)",
+    "retrieved": "2026-12-23"
+   }
+  },
+  {
+   "id": "il-2025-child-credit-points-age-1-2",
+   "year": 2025,
+   "kind": "child_credit_points",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+   },
+   "facts": {
+    "child_ages_in_tax_year": [
+     1,
+     2
+    ],
+    "parents": "married"
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "married_man_points",
+     "value": 4.5,
+     "unit": "credit_points",
+     "basis": "year",
+     "source_rounding": 0.25
+    },
+    {
+     "output": "married_woman_points",
+     "value": 4.5,
+     "unit": "credit_points",
+     "basis": "year",
+     "source_rounding": 0.25
+    }
+   ],
+   "source": {
+    "publisher": "Israel Tax Authority",
+    "title": "דע זכויותיך וחובותיך 2025 (guide to the 2025 individual annual return)",
+    "url": "https://www.gov.il/BlobFolder/generalpage/income-tax-guide-knowyourright/he/Guides_IncomeTax_da-2025.pdf",
+    "page": "PDF page 67; printed page 65; section 64",
+    "sha256": "5012033e55e0c415a3b50a797acb2d5b5ddae06e2bdbe16c466c78baec9960d0",
+    "published": "2026 (PDF last modified 2026-04-27)",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "The printed band is scored at its first and last age."
+  },
+  {
+   "id": "il-2025-child-credit-points-age-3",
+   "year": 2025,
+   "kind": "child_credit_points",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+   },
+   "facts": {
+    "child_ages_in_tax_year": [
+     3
+    ],
+    "parents": "married"
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "married_man_points",
+     "value": 3.5,
+     "unit": "credit_points",
+     "basis": "year",
+     "source_rounding": 0.25
+    },
+    {
+     "output": "married_woman_points",
+     "value": 3.5,
+     "unit": "credit_points",
+     "basis": "year",
+     "source_rounding": 0.25
+    }
+   ],
+   "source": {
+    "publisher": "Israel Tax Authority",
+    "title": "דע זכויותיך וחובותיך 2025 (guide to the 2025 individual annual return)",
+    "url": "https://www.gov.il/BlobFolder/generalpage/income-tax-guide-knowyourright/he/Guides_IncomeTax_da-2025.pdf",
+    "page": "PDF page 67; printed page 65; section 64",
+    "sha256": "5012033e55e0c415a3b50a797acb2d5b5ddae06e2bdbe16c466c78baec9960d0",
+    "published": "2026 (PDF last modified 2026-04-27)",
+    "retrieved": "2026-12-23"
+   }
+  },
+  {
+   "id": "il-2025-child-credit-points-age-4-5",
+   "year": 2025,
+   "kind": "child_credit_points",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+   },
+   "facts": {
+    "child_ages_in_tax_year": [
+     4,
+     5
+    ],
+    "parents": "married"
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "married_man_points",
+     "value": 2.5,
+     "unit": "credit_points",
+     "basis": "year",
+     "source_rounding": 0.25
+    },
+    {
+     "output": "married_woman_points",
+     "value": 2.5,
+     "unit": "credit_points",
+     "basis": "year",
+     "source_rounding": 0.25
+    }
+   ],
+   "source": {
+    "publisher": "Israel Tax Authority",
+    "title": "דע זכויותיך וחובותיך 2025 (guide to the 2025 individual annual return)",
+    "url": "https://www.gov.il/BlobFolder/generalpage/income-tax-guide-knowyourright/he/Guides_IncomeTax_da-2025.pdf",
+    "page": "PDF page 67; printed page 65; section 64",
+    "sha256": "5012033e55e0c415a3b50a797acb2d5b5ddae06e2bdbe16c466c78baec9960d0",
+    "published": "2026 (PDF last modified 2026-04-27)",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "The printed band is scored at its first and last age."
+  },
+  {
+   "id": "il-2025-child-credit-points-age-6-17",
+   "year": 2025,
+   "kind": "child_credit_points",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+   },
+   "facts": {
+    "child_ages_in_tax_year": [
+     6,
+     17
+    ],
+    "parents": "married"
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "married_man_points",
+     "value": 1,
+     "unit": "credit_points",
+     "basis": "year",
+     "source_rounding": 0.25
+    },
+    {
+     "output": "married_woman_points",
+     "value": 2,
+     "unit": "credit_points",
+     "basis": "year",
+     "source_rounding": 0.25
+    }
+   ],
+   "source": {
+    "publisher": "Israel Tax Authority",
+    "title": "דע זכויותיך וחובותיך 2025 (guide to the 2025 individual annual return)",
+    "url": "https://www.gov.il/BlobFolder/generalpage/income-tax-guide-knowyourright/he/Guides_IncomeTax_da-2025.pdf",
+    "page": "PDF page 67; printed page 65; section 64",
+    "sha256": "5012033e55e0c415a3b50a797acb2d5b5ddae06e2bdbe16c466c78baec9960d0",
+    "published": "2026 (PDF last modified 2026-04-27)",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "The printed band is scored at its first and last age."
+  },
+  {
+   "id": "il-2025-child-credit-points-age-18",
+   "year": 2025,
+   "kind": "child_credit_points",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+   },
+   "facts": {
+    "child_ages_in_tax_year": [
+     18
+    ],
+    "parents": "married"
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "married_man_points",
+     "value": 0,
+     "unit": "credit_points",
+     "basis": "year",
+     "source_rounding": 0.25
+    },
+    {
+     "output": "married_woman_points",
+     "value": 0.5,
+     "unit": "credit_points",
+     "basis": "year",
+     "source_rounding": 0.25
+    }
+   ],
+   "source": {
+    "publisher": "Israel Tax Authority",
+    "title": "דע זכויותיך וחובותיך 2025 (guide to the 2025 individual annual return)",
+    "url": "https://www.gov.il/BlobFolder/generalpage/income-tax-guide-knowyourright/he/Guides_IncomeTax_da-2025.pdf",
+    "page": "PDF page 67; printed page 65; section 64",
+    "sha256": "5012033e55e0c415a3b50a797acb2d5b5ddae06e2bdbe16c466c78baec9960d0",
+    "published": "2026 (PDF last modified 2026-04-27)",
+    "retrieved": "2026-12-23"
+   }
+  },
+  {
+   "id": "il-2025-surtax-example-3.1",
+   "year": 2025,
+   "kind": "additional_tax_example",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+   },
+   "facts": {
+    "salary_or_business_income": 400000,
+    "dividend": 200000,
+    "foreign_interest": 100000,
+    "total_income": 700000
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "additional_tax_3_percent",
+     "value": 0,
+     "unit": "ILS",
+     "basis": "year",
+     "source_rounding": 1
+    },
+    {
+     "output": "additional_tax_2_percent",
+     "value": 0,
+     "unit": "ILS",
+     "basis": "year",
+     "source_rounding": 1
+    },
+    {
+     "output": "additional_tax_total",
+     "value": 0,
+     "unit": "ILS",
+     "basis": "year",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "Israel Tax Authority",
+    "title": "הוראת ביצוע 5/2025, tax on high incomes, section 121B",
+    "url": "https://www.gov.il/BlobFolder/policy/inst-05-2025/he/IncomeTax_inst-05-2025.pdf",
+    "page": "PDF page 3; 3.1",
+    "sha256": "f31aa82bcf2983ba0706cb8a007a77c24a30c8dea0e94040569c9af0f6d73e31",
+    "published": "2025-02-25",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "The source says in words that no additional tax applies; 0 stands for that sentence."
+  },
+  {
+   "id": "il-2025-surtax-example-3.2",
+   "year": 2025,
+   "kind": "additional_tax_example",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+   },
+   "facts": {
+    "salary_or_business_income": 400000,
+    "dividend": 400000,
+    "foreign_interest": 300000,
+    "total_income": 1100000
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "income_above_threshold",
+     "value": 378440,
+     "unit": "ILS",
+     "basis": "year",
+     "source_rounding": 1
+    },
+    {
+     "output": "additional_tax_3_percent",
+     "value": 11353,
+     "unit": "ILS",
+     "basis": "year",
+     "source_rounding": 1
+    },
+    {
+     "output": "additional_tax_2_percent",
+     "value": 0,
+     "unit": "ILS",
+     "basis": "year",
+     "source_rounding": 1
+    },
+    {
+     "output": "additional_tax_total",
+     "value": 11353,
+     "unit": "ILS",
+     "basis": "year",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "Israel Tax Authority",
+    "title": "הוראת ביצוע 5/2025, tax on high incomes, section 121B",
+    "url": "https://www.gov.il/BlobFolder/policy/inst-05-2025/he/IncomeTax_inst-05-2025.pdf",
+    "page": "PDF page 3; 3.2",
+    "sha256": "f31aa82bcf2983ba0706cb8a007a77c24a30c8dea0e94040569c9af0f6d73e31",
+    "published": "2025-02-25",
+    "retrieved": "2026-12-23"
+   }
+  },
+  {
+   "id": "il-2025-surtax-example-3.3",
+   "year": 2025,
+   "kind": "additional_tax_example",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+   },
+   "facts": {
+    "salary_or_business_income": 400000,
+    "dividend": 500000,
+    "foreign_interest": 600000,
+    "total_income": 1500000
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "additional_tax_3_percent",
+     "value": 23353,
+     "unit": "ILS",
+     "basis": "year",
+     "source_rounding": 1
+    },
+    {
+     "output": "additional_tax_2_percent",
+     "value": 7569,
+     "unit": "ILS",
+     "basis": "year",
+     "source_rounding": 1
+    },
+    {
+     "output": "additional_tax_total",
+     "value": 30922,
+     "unit": "ILS",
+     "basis": "year",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "Israel Tax Authority",
+    "title": "הוראת ביצוע 5/2025, tax on high incomes, section 121B",
+    "url": "https://www.gov.il/BlobFolder/policy/inst-05-2025/he/IncomeTax_inst-05-2025.pdf",
+    "page": "PDF page 3-4; 3.3",
+    "sha256": "f31aa82bcf2983ba0706cb8a007a77c24a30c8dea0e94040569c9af0f6d73e31",
+    "published": "2025-02-25",
+    "retrieved": "2026-12-23"
+   }
+  },
+  {
+   "id": "ni-calculator-2025-01-10000",
+   "year": 2025,
+   "kind": "employee_contributions",
+   "period": {
+    "period_kind": "month",
+    "start": "2025-01-01",
+    "end": "2025-01-31"
+   },
+   "facts": {
+    "monthly_gross_pay": 10000,
+    "employee": "18 or over, below retirement age; one main job; not a controlling shareholder"
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "employee_national_insurance_and_health_contributions",
+     "value": 622.51,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 0.01
+    }
+   ],
+   "source": {
+    "publisher": "National Insurance Institute of Israel",
+    "title": "Calculator: contributions deducted from an employee",
+    "url": "https://www.btl.gov.il/Simulators/Pages/BituahCalculator.aspx",
+    "page": "step 3, results table, total row",
+    "sha256": "fc5724d4edbbe0d354d7f7bd5a42b1b277c2a3fd9ed65512f49deb1cae3aef12",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "A run of the publisher's public calculator."
+  },
+  {
+   "id": "ni-calculator-2025-06-3000",
+   "year": 2025,
+   "kind": "employee_contributions",
+   "period": {
+    "period_kind": "month",
+    "start": "2025-06-01",
+    "end": "2025-06-30"
+   },
+   "facts": {
+    "monthly_gross_pay": 3000,
+    "employee": "18 or over, below retirement age; one main job; not a controlling shareholder"
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "employee_national_insurance_and_health_contributions",
+     "value": 128.1,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 0.01
+    }
+   ],
+   "source": {
+    "publisher": "National Insurance Institute of Israel",
+    "title": "Calculator: contributions deducted from an employee",
+    "url": "https://www.btl.gov.il/Simulators/Pages/BituahCalculator.aspx",
+    "page": "step 3, results table, total row",
+    "sha256": "75cce3c7398e24bcf20c9aa5a8a520ea7fd2ebd4b11513ccbbce44b55ba888ec",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "A run of the publisher's public calculator."
+  },
+  {
+   "id": "ni-calculator-2025-06-7522",
+   "year": 2025,
+   "kind": "employee_contributions",
+   "period": {
+    "period_kind": "month",
+    "start": "2025-06-01",
+    "end": "2025-06-30"
+   },
+   "facts": {
+    "monthly_gross_pay": 7522,
+    "employee": "18 or over, below retirement age; one main job; not a controlling shareholder"
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "employee_national_insurance_and_health_contributions",
+     "value": 321.19,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 0.01
+    }
+   ],
+   "source": {
+    "publisher": "National Insurance Institute of Israel",
+    "title": "Calculator: contributions deducted from an employee",
+    "url": "https://www.btl.gov.il/Simulators/Pages/BituahCalculator.aspx",
+    "page": "step 3, results table, total row",
+    "sha256": "eeee948e6f8ff2dd0c3b2582f2f141e3f5a70a6f740b414d9c19a88c54a75662",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "A run of the publisher's public calculator."
+  },
+  {
+   "id": "ni-calculator-2025-06-7523",
+   "year": 2025,
+   "kind": "employee_contributions",
+   "period": {
+    "period_kind": "month",
+    "start": "2025-06-01",
+    "end": "2025-06-30"
+   },
+   "facts": {
+    "monthly_gross_pay": 7523,
+    "employee": "18 or over, below retirement age; one main job; not a controlling shareholder"
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "employee_national_insurance_and_health_contributions",
+     "value": 321.31,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 0.01
+    }
+   ],
+   "source": {
+    "publisher": "National Insurance Institute of Israel",
+    "title": "Calculator: contributions deducted from an employee",
+    "url": "https://www.btl.gov.il/Simulators/Pages/BituahCalculator.aspx",
+    "page": "step 3, results table, total row",
+    "sha256": "b942da582e7a11a3bf7fa5e13f121d190099a33605b02243ded057fb7b9f098a",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "A run of the publisher's public calculator."
+  },
+  {
+   "id": "ni-calculator-2025-06-10000",
+   "year": 2025,
+   "kind": "employee_contributions",
+   "period": {
+    "period_kind": "month",
+    "start": "2025-06-01",
+    "end": "2025-06-30"
+   },
+   "facts": {
+    "monthly_gross_pay": 10000,
+    "employee": "18 or over, below retirement age; one main job; not a controlling shareholder"
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "employee_national_insurance_and_health_contributions",
+     "value": 622.76,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 0.01
+    }
+   ],
+   "source": {
+    "publisher": "National Insurance Institute of Israel",
+    "title": "Calculator: contributions deducted from an employee",
+    "url": "https://www.btl.gov.il/Simulators/Pages/BituahCalculator.aspx",
+    "page": "step 3, results table, total row",
+    "sha256": "a56d727a88536cbfa899420ddd9f7720919cad37ca04719a047ca58a4c50f733",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "A run of the publisher's public calculator."
+  },
+  {
+   "id": "ni-calculator-2025-06-20000",
+   "year": 2025,
+   "kind": "employee_contributions",
+   "period": {
+    "period_kind": "month",
+    "start": "2025-06-01",
+    "end": "2025-06-30"
+   },
+   "facts": {
+    "monthly_gross_pay": 20000,
+    "employee": "18 or over, below retirement age; one main job; not a controlling shareholder"
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "employee_national_insurance_and_health_contributions",
+     "value": 1840,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "National Insurance Institute of Israel",
+    "title": "Calculator: contributions deducted from an employee",
+    "url": "https://www.btl.gov.il/Simulators/Pages/BituahCalculator.aspx",
+    "page": "step 3, results table, total row",
+    "sha256": "c4ce76253c743b3bd2813c2cbaf1797d7f34eb2ecdbada982661f8e4d0e8dad3",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "A run of the publisher's public calculator."
+  },
+  {
+   "id": "ni-calculator-2025-06-50695",
+   "year": 2025,
+   "kind": "employee_contributions",
+   "period": {
+    "period_kind": "month",
+    "start": "2025-06-01",
+    "end": "2025-06-30"
+   },
+   "facts": {
+    "monthly_gross_pay": 50695,
+    "employee": "18 or over, below retirement age; one main job; not a controlling shareholder"
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "employee_national_insurance_and_health_contributions",
+     "value": 5575,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "National Insurance Institute of Israel",
+    "title": "Calculator: contributions deducted from an employee",
+    "url": "https://www.btl.gov.il/Simulators/Pages/BituahCalculator.aspx",
+    "page": "step 3, results table, total row",
+    "sha256": "f50ee7974a96cf63acd096264a8837abfd264624d59627a061a381e2bc1c2544",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "A run of the publisher's public calculator."
+  },
+  {
+   "id": "ni-calculator-2025-06-60000",
+   "year": 2025,
+   "kind": "employee_contributions",
+   "period": {
+    "period_kind": "month",
+    "start": "2025-06-01",
+    "end": "2025-06-30"
+   },
+   "facts": {
+    "monthly_gross_pay": 60000,
+    "employee": "18 or over, below retirement age; one main job; not a controlling shareholder"
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "employee_national_insurance_and_health_contributions",
+     "value": 5575,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "National Insurance Institute of Israel",
+    "title": "Calculator: contributions deducted from an employee",
+    "url": "https://www.btl.gov.il/Simulators/Pages/BituahCalculator.aspx",
+    "page": "step 3, results table, total row",
+    "sha256": "0ec9e6c0b235a8e5f1cb6c08201d97697290d0ea9c7370c84c2d074bc3408ebb",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "A run of the publisher's public calculator."
+  },
+  {
+   "id": "ni-rates-2025-01",
+   "year": 2025,
+   "kind": "contribution_rates",
+   "period": {
+    "period_kind": "month",
+    "start": "2025-01-01",
+    "end": "2025-01-31"
+   },
+   "facts": {
+    "insured_person": "Israeli resident employee aged 18 or over, below retirement age (form 102 column 1)"
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "employee_national_insurance_reduced_rate",
+     "value": 1.04,
+     "unit": "percent_of_pay",
+     "basis": "month",
+     "source_rounding": 0.01
+    },
+    {
+     "output": "employee_health_reduced_rate",
+     "value": 3.23,
+     "unit": "percent_of_pay",
+     "basis": "month",
+     "source_rounding": 0.01
+    },
+    {
+     "output": "employee_total_reduced_rate",
+     "value": 4.27,
+     "unit": "percent_of_pay",
+     "basis": "month",
+     "source_rounding": 0.01
+    },
+    {
+     "output": "employee_national_insurance_full_rate",
+     "value": 7.0,
+     "unit": "percent_of_pay",
+     "basis": "month",
+     "source_rounding": 0.01
+    },
+    {
+     "output": "employee_health_full_rate",
+     "value": 5.16,
+     "unit": "percent_of_pay",
+     "basis": "month",
+     "source_rounding": 0.01
+    },
+    {
+     "output": "employee_total_full_rate",
+     "value": 12.16,
+     "unit": "percent_of_pay",
+     "basis": "month",
+     "source_rounding": 0.01
+    },
+    {
+     "output": "employer_national_insurance_reduced_rate",
+     "value": 4.51,
+     "unit": "percent_of_pay",
+     "basis": "month",
+     "source_rounding": 0.01
+    },
+    {
+     "output": "employer_national_insurance_full_rate",
+     "value": 7.6,
+     "unit": "percent_of_pay",
+     "basis": "month",
+     "source_rounding": 0.01
+    }
+   ],
+   "source": {
+    "publisher": "National Insurance Institute of Israel",
+    "title": "Employer circular 1514, dated 01/01/2025, contribution rates for January 2025 only",
+    "url": "https://www.btl.gov.il/Insurance/HozrimBituah/Hozrim/%D7%A9%D7%99%D7%A0%D7%95%D7%99%20%D7%91%D7%AA%D7%A9%D7%9C%D7%95%D7%9D%20%D7%93%D7%9E%D7%99%20%D7%91%D7%99%D7%98%D7%95%D7%97%20%D7%9C%D7%90%D7%95%D7%9E%D7%99%20%D7%95%D7%93%D7%9E%D7%99%20%D7%91%D7%99%D7%98%D7%95%D7%97%20%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA%20%D7%91%D7%97%D7%95%D7%93%D7%A9%20%D7%99%D7%A0%D7%95%D7%90%D7%A8%202025.pdf",
+    "page": "p. 5 table, first row, and p. 18 table by branch",
+    "sha256": "437378a72967ecf3466924327f801279a3d19c62215a8c8878cd1046c10efa13",
+    "retrieved": "2026-12-23"
+   }
+  },
+  {
+   "id": "ni-rates-2025-02",
+   "year": 2025,
+   "kind": "contribution_rates",
+   "period": {
+    "period_kind": "month",
+    "start": "2025-02-01",
+    "end": "2025-02-28"
+   },
+   "facts": {
+    "insured_person": "Israeli resident employee aged 18 or over, below retirement age (form 102 column 1)"
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "employee_national_insurance_reduced_rate",
+     "value": 1.04,
+     "unit": "percent_of_pay",
+     "basis": "month",
+     "source_rounding": 0.01
+    },
+    {
+     "output": "employee_health_reduced_rate",
+     "value": 3.23,
+     "unit": "percent_of_pay",
+     "basis": "month",
+     "source_rounding": 0.01
+    },
+    {
+     "output": "employee_total_reduced_rate",
+     "value": 4.27,
+     "unit": "percent_of_pay",
+     "basis": "month",
+     "source_rounding": 0.01
+    },
+    {
+     "output": "employee_national_insurance_full_rate",
+     "value": 7.0,
+     "unit": "percent_of_pay",
+     "basis": "month",
+     "source_rounding": 0.01
+    },
+    {
+     "output": "employee_health_full_rate",
+     "value": 5.17,
+     "unit": "percent_of_pay",
+     "basis": "month",
+     "source_rounding": 0.01
+    },
+    {
+     "output": "employee_total_full_rate",
+     "value": 12.17,
+     "unit": "percent_of_pay",
+     "basis": "month",
+     "source_rounding": 0.01
+    },
+    {
+     "output": "employer_national_insurance_reduced_rate",
+     "value": 4.51,
+     "unit": "percent_of_pay",
+     "basis": "month",
+     "source_rounding": 0.01
+    },
+    {
+     "output": "employer_national_insurance_full_rate",
+     "value": 7.6,
+     "unit": "percent_of_pay",
+     "basis": "month",
+     "source_rounding": 0.01
+    }
+   ],
+   "source": {
+    "publisher": "National Insurance Institute of Israel",
+    "title": "Employer circular 1515, dated 01/01/2025, contribution rates from February 2025",
+    "url": "https://www.btl.gov.il/Insurance/HozrimBituah/Hozrim/%D7%A9%D7%99%D7%A0%D7%95%D7%99%20%D7%91%D7%AA%D7%A9%D7%9C%D7%95%D7%9D%20%D7%93%D7%9E%D7%99%20%D7%91%D7%99%D7%98%D7%95%D7%97%20%D7%9C%D7%90%D7%95%D7%9E%D7%99%20%D7%95%D7%93%D7%9E%D7%99%20%D7%91%D7%99%D7%98%D7%95%D7%97%20%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA%20%D7%9C%D7%A9%D7%A0%D7%AA%202025%20%D7%94%D7%97%D7%9C%20%D7%9E%D7%97%D7%95%D7%93%D7%A9%20%D7%A4%D7%91%D7%A8%D7%95%D7%90%D7%A8%202025.pdf",
+    "page": "p. 5 table, first row, and p. 18 table by branch",
+    "sha256": "38cca39e75ad02cbd27aa003008fc8f3cdab673f6fbcb07e8bd0ebd97b3aeb48",
+    "retrieved": "2026-12-23"
+   }
+  },
+  {
+   "id": "ni-bounds-2025",
+   "year": 2025,
+   "kind": "contribution_bounds",
+   "period": {
+    "period_kind": "month",
+    "start": "2025-01-01",
+    "end": "2025-01-31"
+   },
+   "facts": {
+    "insured_person": "employee"
+   },
+   "assumed": [],
+   "supplied": [
+    {
+     "input": "basic_amount_under_section_1_definition_paragraph_3",
+     "value": 10139,
+     "unit": "ILS a month",
+     "should_come_from": "National Insurance Law §1, \"basic amount\" paragraph (3) (a nominal 6,964 with indexation)",
+     "source": {
+      "publisher": "National Insurance Institute of Israel",
+      "title": "Benefit rates, January 2025 (Research and Planning Administration)",
+      "url": "https://www.btl.gov.il/Publications/benefits_update/Documents/shiur25.pdf",
+      "page": "p. 4",
+      "sha256": "416456bc01412f413f63f151e1edfaa734a16da7a564e59e417ca1465be74837",
+      "retrieved": "2026-12-23"
+     }
+    }
+   ],
+   "printed": [
+    {
+     "output": "maximum_income_for_contributions",
+     "value": 50695,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    },
+    {
+     "output": "reduced_rate_ceiling",
+     "value": 7522,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "National Insurance Institute of Israel",
+    "title": "Employer circular 1514, dated 01/01/2025, contribution rates for January 2025 only",
+    "url": "https://www.btl.gov.il/Insurance/HozrimBituah/Hozrim/%D7%A9%D7%99%D7%A0%D7%95%D7%99%20%D7%91%D7%AA%D7%A9%D7%9C%D7%95%D7%9D%20%D7%93%D7%9E%D7%99%20%D7%91%D7%99%D7%98%D7%95%D7%97%20%D7%9C%D7%90%D7%95%D7%9E%D7%99%20%D7%95%D7%93%D7%9E%D7%99%20%D7%91%D7%99%D7%98%D7%95%D7%97%20%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA%20%D7%91%D7%97%D7%95%D7%93%D7%A9%20%D7%99%D7%A0%D7%95%D7%90%D7%A8%202025.pdf",
+    "page": "p. 4",
+    "sha256": "437378a72967ecf3466924327f801279a3d19c62215a8c8878cd1046c10efa13",
+    "retrieved": "2026-12-23"
+   }
+  },
+  {
+   "id": "child-allowance-by-order-2025",
+   "year": 2025,
+   "kind": "child_allowance_by_order",
+   "period": {
+    "period_kind": "month",
+    "start": "2025-01-01",
+    "end": "2025-01-31"
+   },
+   "facts": {
+    "child_born_before_1_june_2003": false
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "allowance_child_1",
+     "value": 169,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    },
+    {
+     "output": "allowance_child_2",
+     "value": 214,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    },
+    {
+     "output": "allowance_child_3",
+     "value": 214,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    },
+    {
+     "output": "allowance_child_4",
+     "value": 214,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    },
+    {
+     "output": "allowance_child_5",
+     "value": 169,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    },
+    {
+     "output": "allowance_child_6",
+     "value": 169,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    },
+    {
+     "output": "allowance_child_7_and_later",
+     "value": 169,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "National Insurance Institute of Israel",
+    "title": "Benefit rates, January 2025 (Research and Planning Administration)",
+    "url": "https://www.btl.gov.il/Publications/benefits_update/Documents/shiur25.pdf",
+    "page": "p. 28 (printed XXVIII)",
+    "sha256": "416456bc01412f413f63f151e1edfaa734a16da7a564e59e417ca1465be74837",
+    "retrieved": "2026-12-23"
+   }
+  },
+  {
+   "id": "child-allowance-supplement-2025",
+   "year": 2025,
+   "kind": "child_allowance_supplement",
+   "period": {
+    "period_kind": "month",
+    "start": "2025-01-01",
+    "end": "2025-01-31"
+   },
+   "facts": {
+    "receives_income_support_or_maintenance": true
+   },
+   "assumed": [
+    {
+     "fact": "parent_entitled_to_child_allowance",
+     "value": true,
+     "why": "The supplement is paid on top of the allowance."
+    }
+   ],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "supplement_family_with_three_children",
+     "value": 111,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    },
+    {
+     "output": "supplement_family_with_four_or_more_children",
+     "value": 222,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "National Insurance Institute of Israel",
+    "title": "Benefit rates, January 2025 (Research and Planning Administration)",
+    "url": "https://www.btl.gov.il/Publications/benefits_update/Documents/shiur25.pdf",
+    "page": "p. 28",
+    "sha256": "416456bc01412f413f63f151e1edfaa734a16da7a564e59e417ca1465be74837",
+    "retrieved": "2026-12-23"
+   }
+  },
+  {
+   "id": "il-2026-child-credit-points-birth-year",
+   "year": 2026,
+   "kind": "child_credit_points",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+   },
+   "facts": {
+    "child_ages_in_tax_year": [
+     0
+    ],
+    "parents": "married"
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "married_man_points",
+     "value": 2.5,
+     "unit": "credit_points",
+     "basis": "year",
+     "source_rounding": 0.25
+    },
+    {
+     "output": "married_woman_points",
+     "value": 2.5,
+     "unit": "credit_points",
+     "basis": "year",
+     "source_rounding": 0.25
+    },
+    {
+     "output": "married_man_points_value",
+     "value": 605,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    },
+    {
+     "output": "married_woman_points_value",
+     "value": 605,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "Knesset Research and Information Center",
+    "title": "תיאור וניתוח ההצעה לריווח מדרגות מס הכנסה החל משנת 2026",
+    "url": "https://fs.knesset.gov.il/globaldocs/MMM/a4622f6b-9905-f111-a13e-005056aa7c52/2_a4622f6b-9905-f111-a13e-005056aa7c52_11_21431.pdf",
+    "page": "PDF page 2; לוח 2 (table 2)",
+    "sha256": "b7e18223263f3d9e18cb6e07fd5550a59f223af4f0ca10f2ca6831a12c9461f0",
+    "published": "2026-02-09",
+    "retrieved": "2026-12-23"
+   }
+  },
+  {
+   "id": "il-2026-child-credit-points-age-1-2",
+   "year": 2026,
+   "kind": "child_credit_points",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+   },
+   "facts": {
+    "child_ages_in_tax_year": [
+     1,
+     2
+    ],
+    "parents": "married"
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "married_man_points",
+     "value": 4.5,
+     "unit": "credit_points",
+     "basis": "year",
+     "source_rounding": 0.25
+    },
+    {
+     "output": "married_woman_points",
+     "value": 4.5,
+     "unit": "credit_points",
+     "basis": "year",
+     "source_rounding": 0.25
+    },
+    {
+     "output": "married_man_points_value",
+     "value": 1089,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    },
+    {
+     "output": "married_woman_points_value",
+     "value": 1089,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "Knesset Research and Information Center",
+    "title": "תיאור וניתוח ההצעה לריווח מדרגות מס הכנסה החל משנת 2026",
+    "url": "https://fs.knesset.gov.il/globaldocs/MMM/a4622f6b-9905-f111-a13e-005056aa7c52/2_a4622f6b-9905-f111-a13e-005056aa7c52_11_21431.pdf",
+    "page": "PDF page 2; לוח 2 (table 2)",
+    "sha256": "b7e18223263f3d9e18cb6e07fd5550a59f223af4f0ca10f2ca6831a12c9461f0",
+    "published": "2026-02-09",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "The printed band is scored at its first and last age."
+  },
+  {
+   "id": "il-2026-child-credit-points-age-3",
+   "year": 2026,
+   "kind": "child_credit_points",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+   },
+   "facts": {
+    "child_ages_in_tax_year": [
+     3
+    ],
+    "parents": "married"
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "married_man_points",
+     "value": 3.5,
+     "unit": "credit_points",
+     "basis": "year",
+     "source_rounding": 0.25
+    },
+    {
+     "output": "married_woman_points",
+     "value": 3.5,
+     "unit": "credit_points",
+     "basis": "year",
+     "source_rounding": 0.25
+    },
+    {
+     "output": "married_man_points_value",
+     "value": 847,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    },
+    {
+     "output": "married_woman_points_value",
+     "value": 847,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "Knesset Research and Information Center",
+    "title": "תיאור וניתוח ההצעה לריווח מדרגות מס הכנסה החל משנת 2026",
+    "url": "https://fs.knesset.gov.il/globaldocs/MMM/a4622f6b-9905-f111-a13e-005056aa7c52/2_a4622f6b-9905-f111-a13e-005056aa7c52_11_21431.pdf",
+    "page": "PDF page 2; לוח 2 (table 2)",
+    "sha256": "b7e18223263f3d9e18cb6e07fd5550a59f223af4f0ca10f2ca6831a12c9461f0",
+    "published": "2026-02-09",
+    "retrieved": "2026-12-23"
+   }
+  },
+  {
+   "id": "il-2026-child-credit-points-age-4-5",
+   "year": 2026,
+   "kind": "child_credit_points",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+   },
+   "facts": {
+    "child_ages_in_tax_year": [
+     4,
+     5
+    ],
+    "parents": "married"
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "married_man_points",
+     "value": 2.5,
+     "unit": "credit_points",
+     "basis": "year",
+     "source_rounding": 0.25
+    },
+    {
+     "output": "married_woman_points",
+     "value": 2.5,
+     "unit": "credit_points",
+     "basis": "year",
+     "source_rounding": 0.25
+    },
+    {
+     "output": "married_man_points_value",
+     "value": 605,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    },
+    {
+     "output": "married_woman_points_value",
+     "value": 605,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "Knesset Research and Information Center",
+    "title": "תיאור וניתוח ההצעה לריווח מדרגות מס הכנסה החל משנת 2026",
+    "url": "https://fs.knesset.gov.il/globaldocs/MMM/a4622f6b-9905-f111-a13e-005056aa7c52/2_a4622f6b-9905-f111-a13e-005056aa7c52_11_21431.pdf",
+    "page": "PDF page 2; לוח 2 (table 2)",
+    "sha256": "b7e18223263f3d9e18cb6e07fd5550a59f223af4f0ca10f2ca6831a12c9461f0",
+    "published": "2026-02-09",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "The printed band is scored at its first and last age."
+  },
+  {
+   "id": "il-2026-child-credit-points-age-6-17",
+   "year": 2026,
+   "kind": "child_credit_points",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+   },
+   "facts": {
+    "child_ages_in_tax_year": [
+     6,
+     17
+    ],
+    "parents": "married"
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "married_man_points",
+     "value": 1,
+     "unit": "credit_points",
+     "basis": "year",
+     "source_rounding": 0.25
+    },
+    {
+     "output": "married_woman_points",
+     "value": 2,
+     "unit": "credit_points",
+     "basis": "year",
+     "source_rounding": 0.25
+    },
+    {
+     "output": "married_man_points_value",
+     "value": 242,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    },
+    {
+     "output": "married_woman_points_value",
+     "value": 484,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "Knesset Research and Information Center",
+    "title": "תיאור וניתוח ההצעה לריווח מדרגות מס הכנסה החל משנת 2026",
+    "url": "https://fs.knesset.gov.il/globaldocs/MMM/a4622f6b-9905-f111-a13e-005056aa7c52/2_a4622f6b-9905-f111-a13e-005056aa7c52_11_21431.pdf",
+    "page": "PDF page 2; לוח 2 (table 2)",
+    "sha256": "b7e18223263f3d9e18cb6e07fd5550a59f223af4f0ca10f2ca6831a12c9461f0",
+    "published": "2026-02-09",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "The printed band is scored at its first and last age."
+  },
+  {
+   "id": "il-2026-child-credit-points-age-18",
+   "year": 2026,
+   "kind": "child_credit_points",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+   },
+   "facts": {
+    "child_ages_in_tax_year": [
+     18
+    ],
+    "parents": "married"
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "married_man_points",
+     "value": 0,
+     "unit": "credit_points",
+     "basis": "year",
+     "source_rounding": 0.25
+    },
+    {
+     "output": "married_woman_points",
+     "value": 0.5,
+     "unit": "credit_points",
+     "basis": "year",
+     "source_rounding": 0.25
+    },
+    {
+     "output": "married_man_points_value",
+     "value": 0,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    },
+    {
+     "output": "married_woman_points_value",
+     "value": 121,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "Knesset Research and Information Center",
+    "title": "תיאור וניתוח ההצעה לריווח מדרגות מס הכנסה החל משנת 2026",
+    "url": "https://fs.knesset.gov.il/globaldocs/MMM/a4622f6b-9905-f111-a13e-005056aa7c52/2_a4622f6b-9905-f111-a13e-005056aa7c52_11_21431.pdf",
+    "page": "PDF page 2; לוח 2 (table 2)",
+    "sha256": "b7e18223263f3d9e18cb6e07fd5550a59f223af4f0ca10f2ca6831a12c9461f0",
+    "published": "2026-02-09",
+    "retrieved": "2026-12-23"
+   }
+  },
+  {
+   "id": "il-2026-monthly-7010",
+   "year": 2026,
+   "kind": "monthly_income_tax",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+   },
+   "facts": {
+    "monthly_gross_pay": 7010
+   },
+   "assumed": [
+    {
+     "fact": "under_60",
+     "value": true,
+     "why": "The table for income from work is the same at any age; the source does not state one."
+    },
+    {
+     "fact": "income_requires_books_not_kept",
+     "value": false,
+     "why": "The source does not mention it. The reduced rates are withdrawn only in that case."
+    }
+   ],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "income_tax_before_credits",
+     "value": 701,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "Ministry of Finance, Wage and Labour Agreements Division",
+    "title": "מדרגות מס הכנסה, ביטוח לאומי, ביטוח בריאות, מס ארגון ועלויות מעסיק: אפריל 2026",
+    "url": "https://www.gov.il/BlobFolder/reports/press-income-tax-brackets/he/SalaryDataDetails_tax_bracket_2026.pdf",
+    "page": "PDF page 1; מס הכנסה, column סכום מצטבר",
+    "sha256": "c0b7a0babad6d37ced1da1d3f34d1b7f2f726e9a39c23086772152d80b902524",
+    "published": "2026-04 (PDF created 2026-04-13)",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "Top of a bracket."
+  },
+  {
+   "id": "il-2026-monthly-10060",
+   "year": 2026,
+   "kind": "monthly_income_tax",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+   },
+   "facts": {
+    "monthly_gross_pay": 10060
+   },
+   "assumed": [
+    {
+     "fact": "under_60",
+     "value": true,
+     "why": "The table for income from work is the same at any age; the source does not state one."
+    },
+    {
+     "fact": "income_requires_books_not_kept",
+     "value": false,
+     "why": "The source does not mention it. The reduced rates are withdrawn only in that case."
+    }
+   ],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "income_tax_before_credits",
+     "value": 1128,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "Ministry of Finance, Wage and Labour Agreements Division",
+    "title": "מדרגות מס הכנסה, ביטוח לאומי, ביטוח בריאות, מס ארגון ועלויות מעסיק: אפריל 2026",
+    "url": "https://www.gov.il/BlobFolder/reports/press-income-tax-brackets/he/SalaryDataDetails_tax_bracket_2026.pdf",
+    "page": "PDF page 1; מס הכנסה, column סכום מצטבר",
+    "sha256": "c0b7a0babad6d37ced1da1d3f34d1b7f2f726e9a39c23086772152d80b902524",
+    "published": "2026-04 (PDF created 2026-04-13)",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "Top of a bracket."
+  },
+  {
+   "id": "il-2026-monthly-19000",
+   "year": 2026,
+   "kind": "monthly_income_tax",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+   },
+   "facts": {
+    "monthly_gross_pay": 19000
+   },
+   "assumed": [
+    {
+     "fact": "under_60",
+     "value": true,
+     "why": "The table for income from work is the same at any age; the source does not state one."
+    },
+    {
+     "fact": "income_requires_books_not_kept",
+     "value": false,
+     "why": "The source does not mention it. The reduced rates are withdrawn only in that case."
+    }
+   ],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "income_tax_before_credits",
+     "value": 2916,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "Ministry of Finance, Wage and Labour Agreements Division",
+    "title": "מדרגות מס הכנסה, ביטוח לאומי, ביטוח בריאות, מס ארגון ועלויות מעסיק: אפריל 2026",
+    "url": "https://www.gov.il/BlobFolder/reports/press-income-tax-brackets/he/SalaryDataDetails_tax_bracket_2026.pdf",
+    "page": "PDF page 1; מס הכנסה, column סכום מצטבר",
+    "sha256": "c0b7a0babad6d37ced1da1d3f34d1b7f2f726e9a39c23086772152d80b902524",
+    "published": "2026-04 (PDF created 2026-04-13)",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "Top of a bracket."
+  },
+  {
+   "id": "il-2026-monthly-25100",
+   "year": 2026,
+   "kind": "monthly_income_tax",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+   },
+   "facts": {
+    "monthly_gross_pay": 25100
+   },
+   "assumed": [
+    {
+     "fact": "under_60",
+     "value": true,
+     "why": "The table for income from work is the same at any age; the source does not state one."
+    },
+    {
+     "fact": "income_requires_books_not_kept",
+     "value": false,
+     "why": "The source does not mention it. The reduced rates are withdrawn only in that case."
+    }
+   ],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "income_tax_before_credits",
+     "value": 4807,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "Ministry of Finance, Wage and Labour Agreements Division",
+    "title": "מדרגות מס הכנסה, ביטוח לאומי, ביטוח בריאות, מס ארגון ועלויות מעסיק: אפריל 2026",
+    "url": "https://www.gov.il/BlobFolder/reports/press-income-tax-brackets/he/SalaryDataDetails_tax_bracket_2026.pdf",
+    "page": "PDF page 1; מס הכנסה, column סכום מצטבר",
+    "sha256": "c0b7a0babad6d37ced1da1d3f34d1b7f2f726e9a39c23086772152d80b902524",
+    "published": "2026-04 (PDF created 2026-04-13)",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "Top of a bracket."
+  },
+  {
+   "id": "il-2026-monthly-46690",
+   "year": 2026,
+   "kind": "monthly_income_tax",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+   },
+   "facts": {
+    "monthly_gross_pay": 46690
+   },
+   "assumed": [
+    {
+     "fact": "under_60",
+     "value": true,
+     "why": "The table for income from work is the same at any age; the source does not state one."
+    },
+    {
+     "fact": "income_requires_books_not_kept",
+     "value": false,
+     "why": "The source does not mention it. The reduced rates are withdrawn only in that case."
+    }
+   ],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "income_tax_before_credits",
+     "value": 12364,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "Ministry of Finance, Wage and Labour Agreements Division",
+    "title": "מדרגות מס הכנסה, ביטוח לאומי, ביטוח בריאות, מס ארגון ועלויות מעסיק: אפריל 2026",
+    "url": "https://www.gov.il/BlobFolder/reports/press-income-tax-brackets/he/SalaryDataDetails_tax_bracket_2026.pdf",
+    "page": "PDF page 1; מס הכנסה, column סכום מצטבר",
+    "sha256": "c0b7a0babad6d37ced1da1d3f34d1b7f2f726e9a39c23086772152d80b902524",
+    "published": "2026-04 (PDF created 2026-04-13)",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "Top of a bracket."
+  },
+  {
+   "id": "il-2026-monthly-60130",
+   "year": 2026,
+   "kind": "monthly_income_tax",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+   },
+   "facts": {
+    "monthly_gross_pay": 60130
+   },
+   "assumed": [
+    {
+     "fact": "under_60",
+     "value": true,
+     "why": "The table for income from work is the same at any age; the source does not state one."
+    },
+    {
+     "fact": "income_requires_books_not_kept",
+     "value": false,
+     "why": "The source does not mention it. The reduced rates are withdrawn only in that case."
+    }
+   ],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "income_tax_before_credits",
+     "value": 18680,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "Ministry of Finance, Wage and Labour Agreements Division",
+    "title": "מדרגות מס הכנסה, ביטוח לאומי, ביטוח בריאות, מס ארגון ועלויות מעסיק: אפריל 2026",
+    "url": "https://www.gov.il/BlobFolder/reports/press-income-tax-brackets/he/SalaryDataDetails_tax_bracket_2026.pdf",
+    "page": "PDF page 1; מס הכנסה, column סכום מצטבר",
+    "sha256": "c0b7a0babad6d37ced1da1d3f34d1b7f2f726e9a39c23086772152d80b902524",
+    "published": "2026-04 (PDF created 2026-04-13)",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "Top of a bracket."
+  },
+  {
+   "id": "il-2026-monthly-ric-6248",
+   "year": 2026,
+   "kind": "monthly_income_tax",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+   },
+   "facts": {
+    "monthly_gross_pay": 6248
+   },
+   "assumed": [
+    {
+     "fact": "under_60",
+     "value": true,
+     "why": "The table for income from work is the same at any age; the source does not state one."
+    },
+    {
+     "fact": "income_requires_books_not_kept",
+     "value": false,
+     "why": "The source does not mention it. The reduced rates are withdrawn only in that case."
+    }
+   ],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "income_tax_before_credits",
+     "value": 624.8,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 0.1
+    }
+   ],
+   "source": {
+    "publisher": "Knesset Research and Information Center",
+    "title": "תיאור וניתוח ההצעה לריווח מדרגות מס הכנסה החל משנת 2026",
+    "url": "https://fs.knesset.gov.il/globaldocs/MMM/a4622f6b-9905-f111-a13e-005056aa7c52/2_a4622f6b-9905-f111-a13e-005056aa7c52_11_21431.pdf",
+    "page": "PDF page 5; לוח 5 (table 5)",
+    "sha256": "b7e18223263f3d9e18cb6e07fd5550a59f223af4f0ca10f2ca6831a12c9461f0",
+    "published": "2026-02-09",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "The paper describes the bill. The law of 31 March 2026 enacted the same brackets."
+  },
+  {
+   "id": "il-2026-monthly-ric-12496",
+   "year": 2026,
+   "kind": "monthly_income_tax",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+   },
+   "facts": {
+    "monthly_gross_pay": 12496
+   },
+   "assumed": [
+    {
+     "fact": "under_60",
+     "value": true,
+     "why": "The table for income from work is the same at any age; the source does not state one."
+    },
+    {
+     "fact": "income_requires_books_not_kept",
+     "value": false,
+     "why": "The source does not mention it. The reduced rates are withdrawn only in that case."
+    }
+   ],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "income_tax_before_credits",
+     "value": 1615.2,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 0.1
+    }
+   ],
+   "source": {
+    "publisher": "Knesset Research and Information Center",
+    "title": "תיאור וניתוח ההצעה לריווח מדרגות מס הכנסה החל משנת 2026",
+    "url": "https://fs.knesset.gov.il/globaldocs/MMM/a4622f6b-9905-f111-a13e-005056aa7c52/2_a4622f6b-9905-f111-a13e-005056aa7c52_11_21431.pdf",
+    "page": "PDF page 5; לוח 5 (table 5)",
+    "sha256": "b7e18223263f3d9e18cb6e07fd5550a59f223af4f0ca10f2ca6831a12c9461f0",
+    "published": "2026-02-09",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "The paper describes the bill. The law of 31 March 2026 enacted the same brackets."
+  },
+  {
+   "id": "il-2026-monthly-ric-14349",
+   "year": 2026,
+   "kind": "monthly_income_tax",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+   },
+   "facts": {
+    "monthly_gross_pay": 14349
+   },
+   "assumed": [
+    {
+     "fact": "under_60",
+     "value": true,
+     "why": "The table for income from work is the same at any age; the source does not state one."
+    },
+    {
+     "fact": "income_requires_books_not_kept",
+     "value": false,
+     "why": "The source does not mention it. The reduced rates are withdrawn only in that case."
+    }
+   ],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "income_tax_before_credits",
+     "value": 1985.8,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 0.1
+    }
+   ],
+   "source": {
+    "publisher": "Knesset Research and Information Center",
+    "title": "תיאור וניתוח ההצעה לריווח מדרגות מס הכנסה החל משנת 2026",
+    "url": "https://fs.knesset.gov.il/globaldocs/MMM/a4622f6b-9905-f111-a13e-005056aa7c52/2_a4622f6b-9905-f111-a13e-005056aa7c52_11_21431.pdf",
+    "page": "PDF page 5; לוח 5 (table 5)",
+    "sha256": "b7e18223263f3d9e18cb6e07fd5550a59f223af4f0ca10f2ca6831a12c9461f0",
+    "published": "2026-02-09",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "The paper describes the bill. The law of 31 March 2026 enacted the same brackets."
+  },
+  {
+   "id": "il-2026-monthly-ric-16150",
+   "year": 2026,
+   "kind": "monthly_income_tax",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+   },
+   "facts": {
+    "monthly_gross_pay": 16150
+   },
+   "assumed": [
+    {
+     "fact": "under_60",
+     "value": true,
+     "why": "The table for income from work is the same at any age; the source does not state one."
+    },
+    {
+     "fact": "income_requires_books_not_kept",
+     "value": false,
+     "why": "The source does not mention it. The reduced rates are withdrawn only in that case."
+    }
+   ],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "income_tax_before_credits",
+     "value": 2346.0,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 0.1
+    }
+   ],
+   "source": {
+    "publisher": "Knesset Research and Information Center",
+    "title": "תיאור וניתוח ההצעה לריווח מדרגות מס הכנסה החל משנת 2026",
+    "url": "https://fs.knesset.gov.il/globaldocs/MMM/a4622f6b-9905-f111-a13e-005056aa7c52/2_a4622f6b-9905-f111-a13e-005056aa7c52_11_21431.pdf",
+    "page": "PDF page 5; לוח 5 (table 5)",
+    "sha256": "b7e18223263f3d9e18cb6e07fd5550a59f223af4f0ca10f2ca6831a12c9461f0",
+    "published": "2026-02-09",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "The paper describes the bill. The law of 31 March 2026 enacted the same brackets."
+  },
+  {
+   "id": "il-2026-monthly-ric-20625",
+   "year": 2026,
+   "kind": "monthly_income_tax",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+   },
+   "facts": {
+    "monthly_gross_pay": 20625
+   },
+   "assumed": [
+    {
+     "fact": "under_60",
+     "value": true,
+     "why": "The table for income from work is the same at any age; the source does not state one."
+    },
+    {
+     "fact": "income_requires_books_not_kept",
+     "value": false,
+     "why": "The source does not mention it. The reduced rates are withdrawn only in that case."
+    }
+   ],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "income_tax_before_credits",
+     "value": 3419.8,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 0.1
+    }
+   ],
+   "source": {
+    "publisher": "Knesset Research and Information Center",
+    "title": "תיאור וניתוח ההצעה לריווח מדרגות מס הכנסה החל משנת 2026",
+    "url": "https://fs.knesset.gov.il/globaldocs/MMM/a4622f6b-9905-f111-a13e-005056aa7c52/2_a4622f6b-9905-f111-a13e-005056aa7c52_11_21431.pdf",
+    "page": "PDF page 5; לוח 5 (table 5)",
+    "sha256": "b7e18223263f3d9e18cb6e07fd5550a59f223af4f0ca10f2ca6831a12c9461f0",
+    "published": "2026-02-09",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "The paper describes the bill. The law of 31 March 2026 enacted the same brackets."
+  },
+  {
+   "id": "il-2026-monthly-ric-25100",
+   "year": 2026,
+   "kind": "monthly_income_tax",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+   },
+   "facts": {
+    "monthly_gross_pay": 25100
+   },
+   "assumed": [
+    {
+     "fact": "under_60",
+     "value": true,
+     "why": "The table for income from work is the same at any age; the source does not state one."
+    },
+    {
+     "fact": "income_requires_books_not_kept",
+     "value": false,
+     "why": "The source does not mention it. The reduced rates are withdrawn only in that case."
+    }
+   ],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "income_tax_before_credits",
+     "value": 4807.0,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 0.1
+    }
+   ],
+   "source": {
+    "publisher": "Knesset Research and Information Center",
+    "title": "תיאור וניתוח ההצעה לריווח מדרגות מס הכנסה החל משנת 2026",
+    "url": "https://fs.knesset.gov.il/globaldocs/MMM/a4622f6b-9905-f111-a13e-005056aa7c52/2_a4622f6b-9905-f111-a13e-005056aa7c52_11_21431.pdf",
+    "page": "PDF page 5; לוח 5 (table 5)",
+    "sha256": "b7e18223263f3d9e18cb6e07fd5550a59f223af4f0ca10f2ca6831a12c9461f0",
+    "published": "2026-02-09",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "The paper describes the bill. The law of 31 March 2026 enacted the same brackets."
+  },
+  {
+   "id": "il-2026-monthly-ric-28698",
+   "year": 2026,
+   "kind": "monthly_income_tax",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+   },
+   "facts": {
+    "monthly_gross_pay": 28698
+   },
+   "assumed": [
+    {
+     "fact": "under_60",
+     "value": true,
+     "why": "The table for income from work is the same at any age; the source does not state one."
+    },
+    {
+     "fact": "income_requires_books_not_kept",
+     "value": false,
+     "why": "The source does not mention it. The reduced rates are withdrawn only in that case."
+    }
+   ],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "income_tax_before_credits",
+     "value": 6066.3,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 0.1
+    }
+   ],
+   "source": {
+    "publisher": "Knesset Research and Information Center",
+    "title": "תיאור וניתוח ההצעה לריווח מדרגות מס הכנסה החל משנת 2026",
+    "url": "https://fs.knesset.gov.il/globaldocs/MMM/a4622f6b-9905-f111-a13e-005056aa7c52/2_a4622f6b-9905-f111-a13e-005056aa7c52_11_21431.pdf",
+    "page": "PDF page 5; לוח 5 (table 5)",
+    "sha256": "b7e18223263f3d9e18cb6e07fd5550a59f223af4f0ca10f2ca6831a12c9461f0",
+    "published": "2026-02-09",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "The paper describes the bill. The law of 31 March 2026 enacted the same brackets."
+  },
+  {
+   "id": "il-2026-example-8000-man",
+   "year": 2026,
+   "kind": "monthly_income_tax_with_credits",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+   },
+   "facts": {
+    "monthly_gross_pay": 8000,
+    "sex": "man",
+    "children_ages": [],
+    "israeli_resident": true
+   },
+   "assumed": [
+    {
+     "fact": "under_60",
+     "value": true,
+     "why": "The table for income from work is the same at any age; the source does not state one."
+    },
+    {
+     "fact": "income_requires_books_not_kept",
+     "value": false,
+     "why": "The source does not mention it. The reduced rates are withdrawn only in that case."
+    }
+   ],
+   "supplied": [
+    {
+     "input": "credit_point_value_for_tax_year_ils",
+     "value": 2904,
+     "unit": "ILS a year",
+     "should_come_from": "Income Tax Ordinance §33א with §120א and §120ב (a nominal 504 with indexation)",
+     "source": {
+      "publisher": "Knesset Research and Information Center",
+      "title": "תיאור וניתוח ההצעה לריווח מדרגות מס הכנסה החל משנת 2026",
+      "url": "https://fs.knesset.gov.il/globaldocs/MMM/a4622f6b-9905-f111-a13e-005056aa7c52/2_a4622f6b-9905-f111-a13e-005056aa7c52_11_21431.pdf",
+      "page": "PDF page 2",
+      "sha256": "b7e18223263f3d9e18cb6e07fd5550a59f223af4f0ca10f2ca6831a12c9461f0",
+      "published": "2026-02-09",
+      "retrieved": "2026-12-23"
+     }
+    }
+   ],
+   "printed": [
+    {
+     "output": "income_tax_before_credits",
+     "value": 839.6,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 0.1
+    },
+    {
+     "output": "basic_credit_points",
+     "value": 2.25,
+     "unit": "credit_points",
+     "basis": "year",
+     "source_rounding": 0.25
+    },
+    {
+     "output": "income_tax_after_credits",
+     "value": 295.1,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 0.1
+    }
+   ],
+   "source": {
+    "publisher": "Knesset Research and Information Center",
+    "title": "תיאור וניתוח ההצעה לריווח מדרגות מס הכנסה החל משנת 2026",
+    "url": "https://fs.knesset.gov.il/globaldocs/MMM/a4622f6b-9905-f111-a13e-005056aa7c52/2_a4622f6b-9905-f111-a13e-005056aa7c52_11_21431.pdf",
+    "page": "PDF page 2; 1.1-1.2",
+    "sha256": "b7e18223263f3d9e18cb6e07fd5550a59f223af4f0ca10f2ca6831a12c9461f0",
+    "published": "2026-02-09",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "Basic credit points only; the source leaves out the credit for pension contributions."
+  },
+  {
+   "id": "il-2026-example-8000-woman",
+   "year": 2026,
+   "kind": "monthly_income_tax_with_credits",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+   },
+   "facts": {
+    "monthly_gross_pay": 8000,
+    "sex": "woman",
+    "children_ages": [],
+    "israeli_resident": true
+   },
+   "assumed": [
+    {
+     "fact": "under_60",
+     "value": true,
+     "why": "The table for income from work is the same at any age; the source does not state one."
+    },
+    {
+     "fact": "income_requires_books_not_kept",
+     "value": false,
+     "why": "The source does not mention it. The reduced rates are withdrawn only in that case."
+    }
+   ],
+   "supplied": [
+    {
+     "input": "credit_point_value_for_tax_year_ils",
+     "value": 2904,
+     "unit": "ILS a year",
+     "should_come_from": "Income Tax Ordinance §33א with §120א and §120ב (a nominal 504 with indexation)",
+     "source": {
+      "publisher": "Knesset Research and Information Center",
+      "title": "תיאור וניתוח ההצעה לריווח מדרגות מס הכנסה החל משנת 2026",
+      "url": "https://fs.knesset.gov.il/globaldocs/MMM/a4622f6b-9905-f111-a13e-005056aa7c52/2_a4622f6b-9905-f111-a13e-005056aa7c52_11_21431.pdf",
+      "page": "PDF page 2",
+      "sha256": "b7e18223263f3d9e18cb6e07fd5550a59f223af4f0ca10f2ca6831a12c9461f0",
+      "published": "2026-02-09",
+      "retrieved": "2026-12-23"
+     }
+    }
+   ],
+   "printed": [
+    {
+     "output": "income_tax_before_credits",
+     "value": 839.6,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 0.1
+    },
+    {
+     "output": "woman_points",
+     "value": 0.5,
+     "unit": "credit_points",
+     "basis": "year",
+     "source_rounding": 0.25
+    },
+    {
+     "output": "income_tax_after_credits",
+     "value": 174.1,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 0.1
+    }
+   ],
+   "source": {
+    "publisher": "Knesset Research and Information Center",
+    "title": "תיאור וניתוח ההצעה לריווח מדרגות מס הכנסה החל משנת 2026",
+    "url": "https://fs.knesset.gov.il/globaldocs/MMM/a4622f6b-9905-f111-a13e-005056aa7c52/2_a4622f6b-9905-f111-a13e-005056aa7c52_11_21431.pdf",
+    "page": "PDF page 2; 1.1-1.2",
+    "sha256": "b7e18223263f3d9e18cb6e07fd5550a59f223af4f0ca10f2ca6831a12c9461f0",
+    "published": "2026-02-09",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "Basic credit points only; the source leaves out the credit for pension contributions."
+  },
+  {
+   "id": "il-2026-reserve-duty-credit-points-110-days",
+   "year": 2026,
+   "kind": "reserve_duty_credit_points",
+   "period": {
+    "period_kind": "tax_year",
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+   },
+   "facts": {
+    "combat_reserve_days_in_2025": 110
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "reserve_duty_points",
+     "value": 4,
+     "unit": "credit_points",
+     "basis": "year",
+     "source_rounding": 0.25
+    }
+   ],
+   "source": {
+    "publisher": "Israel Tax Authority",
+    "title": "Letter to employers: section 39B, credit points for reserve duty as a combat soldier",
+    "url": "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/employers-info161225-1/he/IncomeTax_employers-info161225-1.pdf",
+    "page": "PDF page 1, table under point 3",
+    "sha256": "54f0f4168a95b74ab32dda2c1f6b490663fd375dacde78ae4c86670aa4648f31",
+    "published": "2025-12-16",
+    "retrieved": "2026-12-23"
+   }
+  },
+  {
+   "id": "ni-calculator-2026-06-3000",
+   "year": 2026,
+   "kind": "employee_contributions",
+   "period": {
+    "period_kind": "month",
+    "start": "2026-06-01",
+    "end": "2026-06-30"
+   },
+   "facts": {
+    "monthly_gross_pay": 3000,
+    "employee": "18 or over, below retirement age; one main job; not a controlling shareholder"
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "employee_national_insurance_and_health_contributions",
+     "value": 128.1,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 0.01
+    }
+   ],
+   "source": {
+    "publisher": "National Insurance Institute of Israel",
+    "title": "Calculator: contributions deducted from an employee",
+    "url": "https://www.btl.gov.il/Simulators/Pages/BituahCalculator.aspx",
+    "page": "step 3, results table, total row",
+    "sha256": "7b7522d5d0ef8c9b91ace35d4021059f2d02d1f7d27c3b64792531b062f84b9d",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "A run of the publisher's public calculator."
+  },
+  {
+   "id": "ni-calculator-2026-06-7703",
+   "year": 2026,
+   "kind": "employee_contributions",
+   "period": {
+    "period_kind": "month",
+    "start": "2026-06-01",
+    "end": "2026-06-30"
+   },
+   "facts": {
+    "monthly_gross_pay": 7703,
+    "employee": "18 or over, below retirement age; one main job; not a controlling shareholder"
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "employee_national_insurance_and_health_contributions",
+     "value": 328.92,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 0.01
+    }
+   ],
+   "source": {
+    "publisher": "National Insurance Institute of Israel",
+    "title": "Calculator: contributions deducted from an employee",
+    "url": "https://www.btl.gov.il/Simulators/Pages/BituahCalculator.aspx",
+    "page": "step 3, results table, total row",
+    "sha256": "f4e178ff25852baf055d840abd1f7d2420f44e58602eed2ebb683f9f9ed5a82c",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "A run of the publisher's public calculator."
+  },
+  {
+   "id": "ni-calculator-2026-06-7704",
+   "year": 2026,
+   "kind": "employee_contributions",
+   "period": {
+    "period_kind": "month",
+    "start": "2026-06-01",
+    "end": "2026-06-30"
+   },
+   "facts": {
+    "monthly_gross_pay": 7704,
+    "employee": "18 or over, below retirement age; one main job; not a controlling shareholder"
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "employee_national_insurance_and_health_contributions",
+     "value": 329.04,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 0.01
+    }
+   ],
+   "source": {
+    "publisher": "National Insurance Institute of Israel",
+    "title": "Calculator: contributions deducted from an employee",
+    "url": "https://www.btl.gov.il/Simulators/Pages/BituahCalculator.aspx",
+    "page": "step 3, results table, total row",
+    "sha256": "aa7381c543190d7cafdcc2cb0e817e3708bfa1e3a9080e58e39168d064c1005b",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "A run of the publisher's public calculator."
+  },
+  {
+   "id": "ni-calculator-2026-06-10000",
+   "year": 2026,
+   "kind": "employee_contributions",
+   "period": {
+    "period_kind": "month",
+    "start": "2026-06-01",
+    "end": "2026-06-30"
+   },
+   "facts": {
+    "monthly_gross_pay": 10000,
+    "employee": "18 or over, below retirement age; one main job; not a controlling shareholder"
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "employee_national_insurance_and_health_contributions",
+     "value": 608.46,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 0.01
+    }
+   ],
+   "source": {
+    "publisher": "National Insurance Institute of Israel",
+    "title": "Calculator: contributions deducted from an employee",
+    "url": "https://www.btl.gov.il/Simulators/Pages/BituahCalculator.aspx",
+    "page": "step 3, results table, total row",
+    "sha256": "538de45a3e3a68500cd279613ff182ddbf4e446b68f4b18b1ec8d4aafe2116e3",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "A run of the publisher's public calculator."
+  },
+  {
+   "id": "ni-calculator-2026-06-20000",
+   "year": 2026,
+   "kind": "employee_contributions",
+   "period": {
+    "period_kind": "month",
+    "start": "2026-06-01",
+    "end": "2026-06-30"
+   },
+   "facts": {
+    "monthly_gross_pay": 20000,
+    "employee": "18 or over, below retirement age; one main job; not a controlling shareholder"
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "employee_national_insurance_and_health_contributions",
+     "value": 1825,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "National Insurance Institute of Israel",
+    "title": "Calculator: contributions deducted from an employee",
+    "url": "https://www.btl.gov.il/Simulators/Pages/BituahCalculator.aspx",
+    "page": "step 3, results table, total row",
+    "sha256": "9bc683c5ebecf6a08a6b1cae31d75cdbc0a35727835de705d6bb568cd1d408a5",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "A run of the publisher's public calculator."
+  },
+  {
+   "id": "ni-calculator-2026-06-51910",
+   "year": 2026,
+   "kind": "employee_contributions",
+   "period": {
+    "period_kind": "month",
+    "start": "2026-06-01",
+    "end": "2026-06-30"
+   },
+   "facts": {
+    "monthly_gross_pay": 51910,
+    "employee": "18 or over, below retirement age; one main job; not a controlling shareholder"
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "employee_national_insurance_and_health_contributions",
+     "value": 5709,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "National Insurance Institute of Israel",
+    "title": "Calculator: contributions deducted from an employee",
+    "url": "https://www.btl.gov.il/Simulators/Pages/BituahCalculator.aspx",
+    "page": "step 3, results table, total row",
+    "sha256": "dbfe66f338247013a9c8d2ee36a8b210bc52856d6cda82d4ad6fe97782ad6c3d",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "A run of the publisher's public calculator."
+  },
+  {
+   "id": "ni-calculator-2026-06-60000",
+   "year": 2026,
+   "kind": "employee_contributions",
+   "period": {
+    "period_kind": "month",
+    "start": "2026-06-01",
+    "end": "2026-06-30"
+   },
+   "facts": {
+    "monthly_gross_pay": 60000,
+    "employee": "18 or over, below retirement age; one main job; not a controlling shareholder"
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "employee_national_insurance_and_health_contributions",
+     "value": 5709,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "National Insurance Institute of Israel",
+    "title": "Calculator: contributions deducted from an employee",
+    "url": "https://www.btl.gov.il/Simulators/Pages/BituahCalculator.aspx",
+    "page": "step 3, results table, total row",
+    "sha256": "b238f0c2b5af1e2985344b5c69cb7e652c97368bc15e04230c7d9b19bdfcbe76",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "A run of the publisher's public calculator."
+  },
+  {
+   "id": "ni-rates-2026",
+   "year": 2026,
+   "kind": "contribution_rates",
+   "period": {
+    "period_kind": "month",
+    "start": "2026-01-01",
+    "end": "2026-01-31"
+   },
+   "facts": {
+    "insured_person": "Israeli resident employee aged 18 or over, below retirement age (form 102 column 1)"
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "employee_national_insurance_reduced_rate",
+     "value": 1.04,
+     "unit": "percent_of_pay",
+     "basis": "month",
+     "source_rounding": 0.01
+    },
+    {
+     "output": "employee_health_reduced_rate",
+     "value": 3.23,
+     "unit": "percent_of_pay",
+     "basis": "month",
+     "source_rounding": 0.01
+    },
+    {
+     "output": "employee_total_reduced_rate",
+     "value": 4.27,
+     "unit": "percent_of_pay",
+     "basis": "month",
+     "source_rounding": 0.01
+    },
+    {
+     "output": "employee_national_insurance_full_rate",
+     "value": 7.0,
+     "unit": "percent_of_pay",
+     "basis": "month",
+     "source_rounding": 0.01
+    },
+    {
+     "output": "employee_health_full_rate",
+     "value": 5.17,
+     "unit": "percent_of_pay",
+     "basis": "month",
+     "source_rounding": 0.01
+    },
+    {
+     "output": "employee_total_full_rate",
+     "value": 12.17,
+     "unit": "percent_of_pay",
+     "basis": "month",
+     "source_rounding": 0.01
+    },
+    {
+     "output": "employer_national_insurance_reduced_rate",
+     "value": 4.51,
+     "unit": "percent_of_pay",
+     "basis": "month",
+     "source_rounding": 0.01
+    },
+    {
+     "output": "employer_national_insurance_full_rate",
+     "value": 7.6,
+     "unit": "percent_of_pay",
+     "basis": "month",
+     "source_rounding": 0.01
+    }
+   ],
+   "source": {
+    "publisher": "National Insurance Institute of Israel",
+    "title": "Employer circular 1522, dated 01/04/2026, contribution rates for 2026",
+    "url": "https://www.btl.gov.il/Insurance/HozrimBituah/Hozrim/%D7%A9%D7%99%D7%A0%D7%95%D7%99%20%D7%91%D7%AA%D7%A9%D7%9C%D7%95%D7%9D%20%D7%93%D7%9E%D7%99%20%D7%91%D7%99%D7%98%D7%95%D7%97%20%D7%9C%D7%90%D7%95%D7%9E%D7%99%20%D7%95%D7%93%D7%9E%D7%99%20%D7%91%D7%99%D7%98%D7%95%D7%97%20%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA%20%D7%9C%D7%A9%D7%A0%D7%AA%202026.pdf",
+    "page": "p. 5 table, first row, and p. 18 table by branch",
+    "sha256": "df4176c00304ac0c59e33672ae88f64346c46532c1af64509f8e5d02f48f7bd6",
+    "retrieved": "2026-12-23"
+   }
+  },
+  {
+   "id": "ni-bounds-2026",
+   "year": 2026,
+   "kind": "contribution_bounds",
+   "period": {
+    "period_kind": "month",
+    "start": "2026-01-01",
+    "end": "2026-01-31"
+   },
+   "facts": {
+    "insured_person": "employee"
+   },
+   "assumed": [
+    {
+     "fact": "price_index_update_applies",
+     "value": true,
+     "why": "The circular says the 2026 ceiling is 7,522 updated by the price index."
+    }
+   ],
+   "supplied": [
+    {
+     "input": "basic_amount_under_section_1_definition_paragraph_3",
+     "value": 10382,
+     "unit": "ILS a month",
+     "should_come_from": "National Insurance Law §1, \"basic amount\" paragraph (3) (a nominal 6,964 with indexation)",
+     "source": {
+      "publisher": "National Insurance Institute of Israel",
+      "title": "Benefits update, January 2026",
+      "url": "https://www.btl.gov.il/Publications/benefits_update/Documents/hozerkizba2026.pdf",
+      "page": "p. 4",
+      "sha256": "1757f1a7b9ade74b16fcdfd271374f34b6da8e697eae71cb054c68b44e3ffe66",
+      "retrieved": "2026-12-23"
+     }
+    },
+    {
+     "input": "price_index_last_published_before_january_first",
+     "value": 103.6,
+     "unit": "index level, 2024 base",
+     "should_come_from": "The consumer price index of the Central Bureau of Statistics, which National Insurance Law §334 reads. The corpus does not hold it.",
+     "source": {
+      "publisher": "Bank of Israel",
+      "title": "Prices dataflow (PRI), series CP, the general consumer price index of the Central Bureau of Statistics",
+      "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/PRI/1.0/CP?startPeriod=2024-11-01&endPeriod=2025-11-30&format=csv",
+      "page": "row 2025-11, column OBS_VALUE",
+      "sha256": "5c422b8b943ce18ae865f8b8ff0031a866c8abcac63050788d831cd30a978ec2",
+      "retrieved": "2026-12-23"
+     }
+    },
+    {
+     "input": "price_index_last_published_before_previous_january_first",
+     "value": 101.210428215529,
+     "unit": "index level, 2024 base",
+     "should_come_from": "The consumer price index of the Central Bureau of Statistics, which National Insurance Law §334 reads. The corpus does not hold it.",
+     "source": {
+      "publisher": "Bank of Israel",
+      "title": "Prices dataflow (PRI), series CP, the general consumer price index of the Central Bureau of Statistics",
+      "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/PRI/1.0/CP?startPeriod=2024-11-01&endPeriod=2025-11-30&format=csv",
+      "page": "row 2024-11, column OBS_VALUE",
+      "sha256": "5c422b8b943ce18ae865f8b8ff0031a866c8abcac63050788d831cd30a978ec2",
+      "retrieved": "2026-12-23"
+     }
+    }
+   ],
+   "printed": [
+    {
+     "output": "maximum_income_for_contributions",
+     "value": 51910,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    },
+    {
+     "output": "reduced_rate_ceiling",
+     "value": 7703,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "National Insurance Institute of Israel",
+    "title": "Employer circular 1522, dated 01/04/2026, contribution rates for 2026",
+    "url": "https://www.btl.gov.il/Insurance/HozrimBituah/Hozrim/%D7%A9%D7%99%D7%A0%D7%95%D7%99%20%D7%91%D7%AA%D7%A9%D7%9C%D7%95%D7%9D%20%D7%93%D7%9E%D7%99%20%D7%91%D7%99%D7%98%D7%95%D7%97%20%D7%9C%D7%90%D7%95%D7%9E%D7%99%20%D7%95%D7%93%D7%9E%D7%99%20%D7%91%D7%99%D7%98%D7%95%D7%97%20%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA%20%D7%9C%D7%A9%D7%A0%D7%AA%202026.pdf",
+    "page": "p. 4",
+    "sha256": "df4176c00304ac0c59e33672ae88f64346c46532c1af64509f8e5d02f48f7bd6",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "The Institute prints the rise in the index as 2.4%. The two index levels go in instead, because the law reads them and the printed rise is already rounded."
+  },
+  {
+   "id": "child-allowance-by-order-2026",
+   "year": 2026,
+   "kind": "child_allowance_by_order",
+   "period": {
+    "period_kind": "month",
+    "start": "2026-01-01",
+    "end": "2026-01-31"
+   },
+   "facts": {
+    "child_born_before_1_june_2003": false
+   },
+   "assumed": [],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "allowance_child_1",
+     "value": 173,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    },
+    {
+     "output": "allowance_child_2",
+     "value": 219,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    },
+    {
+     "output": "allowance_child_3",
+     "value": 219,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    },
+    {
+     "output": "allowance_child_4",
+     "value": 219,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    },
+    {
+     "output": "allowance_child_5",
+     "value": 173,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    },
+    {
+     "output": "allowance_child_6",
+     "value": 173,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    },
+    {
+     "output": "allowance_child_7_and_later",
+     "value": 173,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "National Insurance Institute of Israel",
+    "title": "Benefits update, January 2026",
+    "url": "https://www.btl.gov.il/Publications/benefits_update/Documents/hozerkizba2026.pdf",
+    "page": "p. 26",
+    "sha256": "1757f1a7b9ade74b16fcdfd271374f34b6da8e697eae71cb054c68b44e3ffe66",
+    "retrieved": "2026-12-23"
+   }
+  },
+  {
+   "id": "child-allowance-supplement-2026",
+   "year": 2026,
+   "kind": "child_allowance_supplement",
+   "period": {
+    "period_kind": "month",
+    "start": "2026-01-01",
+    "end": "2026-01-31"
+   },
+   "facts": {
+    "receives_income_support_or_maintenance": true
+   },
+   "assumed": [
+    {
+     "fact": "parent_entitled_to_child_allowance",
+     "value": true,
+     "why": "The supplement is paid on top of the allowance."
+    }
+   ],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "supplement_family_with_three_children",
+     "value": 113,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    },
+    {
+     "output": "supplement_family_with_four_or_more_children",
+     "value": 226,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "National Insurance Institute of Israel",
+    "title": "Benefits update, January 2026",
+    "url": "https://www.btl.gov.il/Publications/benefits_update/Documents/hozerkizba2026.pdf",
+    "page": "p. 27",
+    "sha256": "1757f1a7b9ade74b16fcdfd271374f34b6da8e697eae71cb054c68b44e3ffe66",
+    "retrieved": "2026-12-23"
+   }
+  },
+  {
+   "id": "child-allowance-calculator-2026-n1",
+   "year": 2026,
+   "kind": "child_allowance_family_total",
+   "period": {
+    "period_kind": "month",
+    "start": "2026-12-01",
+    "end": "2026-12-31"
+   },
+   "facts": {
+    "children_under_18": 1,
+    "receives_subsistence_benefit": false
+   },
+   "assumed": [
+    {
+     "fact": "monthly_gross_wage",
+     "value": 0,
+     "why": "The calculator asks for no income. Any wage below the additional-tax threshold gives the same allowance."
+    },
+    {
+     "fact": "child_age_at_month",
+     "value": 10,
+     "why": "The calculator asks only for the number of children under 18."
+    },
+    {
+     "fact": "children_present_in_israel",
+     "value": true,
+     "why": "The calculator does not ask."
+    },
+    {
+     "fact": "insured_parent",
+     "value": true,
+     "why": "The calculator does not ask."
+    }
+   ],
+   "supplied": [
+    {
+     "input": "current_basic_amount_first_and_fifth_plus_ils",
+     "value": 173,
+     "unit": "ILS a month",
+     "should_come_from": "National Insurance Law §1, \"basic amount\" paragraph (2)(א) (a nominal 150 with indexation)",
+     "source": {
+      "publisher": "National Insurance Institute of Israel",
+      "title": "Benefits update, January 2026",
+      "url": "https://www.btl.gov.il/Publications/benefits_update/Documents/hozerkizba2026.pdf",
+      "page": "p. 26",
+      "sha256": "1757f1a7b9ade74b16fcdfd271374f34b6da8e697eae71cb054c68b44e3ffe66",
+      "retrieved": "2026-12-23"
+     }
+    },
+    {
+     "input": "current_basic_amount_second_third_fourth_ils",
+     "value": 219,
+     "unit": "ILS a month",
+     "should_come_from": "National Insurance Law §1, \"basic amount\" paragraph (2)(ב) (a nominal 188 with indexation)",
+     "source": {
+      "publisher": "National Insurance Institute of Israel",
+      "title": "Benefits update, January 2026",
+      "url": "https://www.btl.gov.il/Publications/benefits_update/Documents/hozerkizba2026.pdf",
+      "page": "p. 26",
+      "sha256": "1757f1a7b9ade74b16fcdfd271374f34b6da8e697eae71cb054c68b44e3ffe66",
+      "retrieved": "2026-12-23"
+     }
+    }
+   ],
+   "printed": [
+    {
+     "output": "family_child_allowance",
+     "value": 173,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "National Insurance Institute of Israel",
+    "title": "Calculator: child allowance",
+    "url": "https://www.btl.gov.il/benefits/children/Pages/Calculator.aspx",
+    "page": "step 2, results",
+    "sha256": "50aeb36693be9be604c0728a5f2bfb38ae247d8747e38b572624e75f3ee1e2b1",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "A run of the publisher's public calculator on 23 December 2026. It asks for no year and calls its results estimates."
+  },
+  {
+   "id": "child-allowance-calculator-2026-n2",
+   "year": 2026,
+   "kind": "child_allowance_family_total",
+   "period": {
+    "period_kind": "month",
+    "start": "2026-12-01",
+    "end": "2026-12-31"
+   },
+   "facts": {
+    "children_under_18": 2,
+    "receives_subsistence_benefit": false
+   },
+   "assumed": [
+    {
+     "fact": "monthly_gross_wage",
+     "value": 0,
+     "why": "The calculator asks for no income. Any wage below the additional-tax threshold gives the same allowance."
+    },
+    {
+     "fact": "child_age_at_month",
+     "value": 10,
+     "why": "The calculator asks only for the number of children under 18."
+    },
+    {
+     "fact": "children_present_in_israel",
+     "value": true,
+     "why": "The calculator does not ask."
+    },
+    {
+     "fact": "insured_parent",
+     "value": true,
+     "why": "The calculator does not ask."
+    }
+   ],
+   "supplied": [
+    {
+     "input": "current_basic_amount_first_and_fifth_plus_ils",
+     "value": 173,
+     "unit": "ILS a month",
+     "should_come_from": "National Insurance Law §1, \"basic amount\" paragraph (2)(א) (a nominal 150 with indexation)",
+     "source": {
+      "publisher": "National Insurance Institute of Israel",
+      "title": "Benefits update, January 2026",
+      "url": "https://www.btl.gov.il/Publications/benefits_update/Documents/hozerkizba2026.pdf",
+      "page": "p. 26",
+      "sha256": "1757f1a7b9ade74b16fcdfd271374f34b6da8e697eae71cb054c68b44e3ffe66",
+      "retrieved": "2026-12-23"
+     }
+    },
+    {
+     "input": "current_basic_amount_second_third_fourth_ils",
+     "value": 219,
+     "unit": "ILS a month",
+     "should_come_from": "National Insurance Law §1, \"basic amount\" paragraph (2)(ב) (a nominal 188 with indexation)",
+     "source": {
+      "publisher": "National Insurance Institute of Israel",
+      "title": "Benefits update, January 2026",
+      "url": "https://www.btl.gov.il/Publications/benefits_update/Documents/hozerkizba2026.pdf",
+      "page": "p. 26",
+      "sha256": "1757f1a7b9ade74b16fcdfd271374f34b6da8e697eae71cb054c68b44e3ffe66",
+      "retrieved": "2026-12-23"
+     }
+    }
+   ],
+   "printed": [
+    {
+     "output": "family_child_allowance",
+     "value": 392,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "National Insurance Institute of Israel",
+    "title": "Calculator: child allowance",
+    "url": "https://www.btl.gov.il/benefits/children/Pages/Calculator.aspx",
+    "page": "step 2, results",
+    "sha256": "b4f91ac53a9fd68cd3b4fc2c470ccf0d7bf79ab4a2937369daa59627e0decbd8",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "A run of the publisher's public calculator on 23 December 2026. It asks for no year and calls its results estimates."
+  },
+  {
+   "id": "child-allowance-calculator-2026-n3",
+   "year": 2026,
+   "kind": "child_allowance_family_total",
+   "period": {
+    "period_kind": "month",
+    "start": "2026-12-01",
+    "end": "2026-12-31"
+   },
+   "facts": {
+    "children_under_18": 3,
+    "receives_subsistence_benefit": false
+   },
+   "assumed": [
+    {
+     "fact": "monthly_gross_wage",
+     "value": 0,
+     "why": "The calculator asks for no income. Any wage below the additional-tax threshold gives the same allowance."
+    },
+    {
+     "fact": "child_age_at_month",
+     "value": 10,
+     "why": "The calculator asks only for the number of children under 18."
+    },
+    {
+     "fact": "children_present_in_israel",
+     "value": true,
+     "why": "The calculator does not ask."
+    },
+    {
+     "fact": "insured_parent",
+     "value": true,
+     "why": "The calculator does not ask."
+    }
+   ],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "family_child_allowance",
+     "value": 611,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "National Insurance Institute of Israel",
+    "title": "Calculator: child allowance",
+    "url": "https://www.btl.gov.il/benefits/children/Pages/Calculator.aspx",
+    "page": "step 2, results",
+    "sha256": "a7161611c6410a77f2b1962b023f3f5b1a317fd26f92935b886a2e4e21e06941",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "A run of the publisher's public calculator on 23 December 2026. It asks for no year and calls its results estimates."
+  },
+  {
+   "id": "child-allowance-calculator-2026-n5",
+   "year": 2026,
+   "kind": "child_allowance_family_total",
+   "period": {
+    "period_kind": "month",
+    "start": "2026-12-01",
+    "end": "2026-12-31"
+   },
+   "facts": {
+    "children_under_18": 5,
+    "receives_subsistence_benefit": false
+   },
+   "assumed": [
+    {
+     "fact": "monthly_gross_wage",
+     "value": 0,
+     "why": "The calculator asks for no income. Any wage below the additional-tax threshold gives the same allowance."
+    },
+    {
+     "fact": "child_age_at_month",
+     "value": 10,
+     "why": "The calculator asks only for the number of children under 18."
+    },
+    {
+     "fact": "children_present_in_israel",
+     "value": true,
+     "why": "The calculator does not ask."
+    },
+    {
+     "fact": "insured_parent",
+     "value": true,
+     "why": "The calculator does not ask."
+    }
+   ],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "family_child_allowance",
+     "value": 1003,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "National Insurance Institute of Israel",
+    "title": "Calculator: child allowance",
+    "url": "https://www.btl.gov.il/benefits/children/Pages/Calculator.aspx",
+    "page": "step 2, results",
+    "sha256": "7c4c92e3b0cd0af3920630df0f348afd22d66de8938156982cc0b5a85d694229",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "A run of the publisher's public calculator on 23 December 2026. It asks for no year and calls its results estimates."
+  },
+  {
+   "id": "child-allowance-calculator-2026-n8",
+   "year": 2026,
+   "kind": "child_allowance_family_total",
+   "period": {
+    "period_kind": "month",
+    "start": "2026-12-01",
+    "end": "2026-12-31"
+   },
+   "facts": {
+    "children_under_18": 8,
+    "receives_subsistence_benefit": false
+   },
+   "assumed": [
+    {
+     "fact": "monthly_gross_wage",
+     "value": 0,
+     "why": "The calculator asks for no income. Any wage below the additional-tax threshold gives the same allowance."
+    },
+    {
+     "fact": "child_age_at_month",
+     "value": 10,
+     "why": "The calculator asks only for the number of children under 18."
+    },
+    {
+     "fact": "children_present_in_israel",
+     "value": true,
+     "why": "The calculator does not ask."
+    },
+    {
+     "fact": "insured_parent",
+     "value": true,
+     "why": "The calculator does not ask."
+    }
+   ],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "family_child_allowance",
+     "value": 1522,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "National Insurance Institute of Israel",
+    "title": "Calculator: child allowance",
+    "url": "https://www.btl.gov.il/benefits/children/Pages/Calculator.aspx",
+    "page": "step 2, results",
+    "sha256": "2e96b87a3a345d28ce7fb7ee2e04deea06b18a6bd1aab3834595084ff047ab31",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "A run of the publisher's public calculator on 23 December 2026. It asks for no year and calls its results estimates."
+  },
+  {
+   "id": "child-allowance-calculator-2026-n2-with-supplement",
+   "year": 2026,
+   "kind": "child_allowance_family_total",
+   "period": {
+    "period_kind": "month",
+    "start": "2026-12-01",
+    "end": "2026-12-31"
+   },
+   "facts": {
+    "children_under_18": 2,
+    "receives_subsistence_benefit": true
+   },
+   "assumed": [
+    {
+     "fact": "monthly_gross_wage",
+     "value": 0,
+     "why": "The calculator asks for no income. Any wage below the additional-tax threshold gives the same allowance."
+    },
+    {
+     "fact": "child_age_at_month",
+     "value": 10,
+     "why": "The calculator asks only for the number of children under 18."
+    },
+    {
+     "fact": "children_present_in_israel",
+     "value": true,
+     "why": "The calculator does not ask."
+    },
+    {
+     "fact": "insured_parent",
+     "value": true,
+     "why": "The calculator does not ask."
+    }
+   ],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "family_child_allowance",
+     "value": 392,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "National Insurance Institute of Israel",
+    "title": "Calculator: child allowance",
+    "url": "https://www.btl.gov.il/benefits/children/Pages/Calculator.aspx",
+    "page": "step 2, results",
+    "sha256": "fcf7930d204676993b34f0b410adb7ecfd8897fa46f3a25674e0fc87a2fbef07",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "A run of the publisher's public calculator on 23 December 2026. It asks for no year and calls its results estimates."
+  },
+  {
+   "id": "child-allowance-calculator-2026-n3-with-supplement",
+   "year": 2026,
+   "kind": "child_allowance_family_total",
+   "period": {
+    "period_kind": "month",
+    "start": "2026-12-01",
+    "end": "2026-12-31"
+   },
+   "facts": {
+    "children_under_18": 3,
+    "receives_subsistence_benefit": true
+   },
+   "assumed": [
+    {
+     "fact": "monthly_gross_wage",
+     "value": 0,
+     "why": "The calculator asks for no income. Any wage below the additional-tax threshold gives the same allowance."
+    },
+    {
+     "fact": "child_age_at_month",
+     "value": 10,
+     "why": "The calculator asks only for the number of children under 18."
+    },
+    {
+     "fact": "children_present_in_israel",
+     "value": true,
+     "why": "The calculator does not ask."
+    },
+    {
+     "fact": "insured_parent",
+     "value": true,
+     "why": "The calculator does not ask."
+    }
+   ],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "family_child_allowance",
+     "value": 724,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "National Insurance Institute of Israel",
+    "title": "Calculator: child allowance",
+    "url": "https://www.btl.gov.il/benefits/children/Pages/Calculator.aspx",
+    "page": "step 2, results",
+    "sha256": "6bd3a4eb270f0a59f176f0e0a9b7999ca7f0fb321711a20b71421b9f64a57b62",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "A run of the publisher's public calculator on 23 December 2026. It asks for no year and calls its results estimates."
+  },
+  {
+   "id": "child-allowance-calculator-2026-n4-with-supplement",
+   "year": 2026,
+   "kind": "child_allowance_family_total",
+   "period": {
+    "period_kind": "month",
+    "start": "2026-12-01",
+    "end": "2026-12-31"
+   },
+   "facts": {
+    "children_under_18": 4,
+    "receives_subsistence_benefit": true
+   },
+   "assumed": [
+    {
+     "fact": "monthly_gross_wage",
+     "value": 0,
+     "why": "The calculator asks for no income. Any wage below the additional-tax threshold gives the same allowance."
+    },
+    {
+     "fact": "child_age_at_month",
+     "value": 10,
+     "why": "The calculator asks only for the number of children under 18."
+    },
+    {
+     "fact": "children_present_in_israel",
+     "value": true,
+     "why": "The calculator does not ask."
+    },
+    {
+     "fact": "insured_parent",
+     "value": true,
+     "why": "The calculator does not ask."
+    }
+   ],
+   "supplied": [],
+   "printed": [
+    {
+     "output": "family_child_allowance",
+     "value": 1056,
+     "unit": "ILS",
+     "basis": "month",
+     "source_rounding": 1
+    }
+   ],
+   "source": {
+    "publisher": "National Insurance Institute of Israel",
+    "title": "Calculator: child allowance",
+    "url": "https://www.btl.gov.il/benefits/children/Pages/Calculator.aspx",
+    "page": "step 2, results",
+    "sha256": "f9b77229ff26efff12de7068d89f334b0927f865968a25e58d2c83387c77c3de",
+    "retrieved": "2026-12-23"
+   },
+   "notes": "A run of the publisher's public calculator on 23 December 2026. It asks for no year and calls its results estimates."
+  }
+ ]
+}

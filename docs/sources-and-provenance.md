@@ -72,9 +72,10 @@ is encoder-generated from a corpus citation, and no `il/policy` scope has been
 ingested for the Institute's publication, so the current-year child-allowance
 amounts enter the composed pipeline as supplied inputs with their provenance
 stated in the fixtures. `btl.gov.il` answers a request carrying a browser
-User-Agent; `gov.il` (the Tax Authority) does not, so no Tax Authority
-עדכון סכומים notice was captured either, and the credit-point value is supplied
-the same way.
+User-Agent. `gov.il` (the Tax Authority) did not answer the pilot, so no Tax
+Authority עדכון סכומים notice was captured either, and the credit-point value is
+supplied the same way. On 2026-12-23 `gov.il` did serve its PDF files to a plain
+request, and the [official cases](official-cases.md) use several.
 
 ## From snapshot to corpus to encoding
 
