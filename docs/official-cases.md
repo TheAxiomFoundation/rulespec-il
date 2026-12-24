@@ -38,6 +38,8 @@ Build `axiom-rules-engine` at the commit in `.axiom/workflow-toolchain.toml`, co
 python src/rulespec_il/official_cases.py --engine /path/to/axiom-rules-engine
 ```
 
+The repository folder must be named `rulespec-il`, because the engine checks the name.
+
 The scoreboard names the engine binary by its digest. It also gives the commit of the checkout that
 holds the binary, and says whether that is the pinned one. The scorer does not prove that the binary
 was built from that commit.
@@ -66,7 +68,8 @@ steps 1 and 3 it is skipped.
   must be equal.
 - **Mismatch:** the engine answers with something else.
 - **Not covered:** no encoded rule gives the figure. The result names the missing provision. The
-  scorer checks that the provision is still missing and stops if it has been added.
+  scorer checks that no module exists for the whole section and stops if one has been added. It does
+  not look for a module of a single subsection.
 
 The scorer does no tax arithmetic. It changes units, and it adds the §121 tax and the §121ב
 additional tax where a source prints them as one figure. It does not add up children for a family,
