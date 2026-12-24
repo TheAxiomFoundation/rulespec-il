@@ -107,7 +107,7 @@ file can reach. See `docs/ENCODING-GAPS.md`.
    here; the current-year amounts the composed pipeline uses are **supplied inputs**,
    labelled case by case.
 6. Oracles are never law. See `data/oracles/oracle-index.json`. How the modules compare with
-   figures official sources print is in [official cases](docs/official-cases.md).
+   figures official sources state is in [official cases](docs/official-cases.md).
 
 Statutes carry no copyright in Israel (Copyright Act 2007 §6). The editorial
 apparatus of a consolidation belongs to its publisher; only statutory text is

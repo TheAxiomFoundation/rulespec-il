@@ -381,8 +381,8 @@ for 2025 and 2026. Without the yearly rounding the 2025 amounts would be 170, 21
 rounding matters. The rounding is inferred from the printed amounts; §1 does not state it.
 
 The table uses the full rise. A rise first rounded to one decimal gives the same amounts in every
-year, so these amounts do not show which one the Institute uses. Other amounts point to one decimal:
-see `nii-section-334-published-ceiling-uses-a-rounded-rise`. `tests/test_official_cases.py` repeats
+year, so these amounts do not show which one the Institute uses. Other amounts fit one decimal better:
+see `nii-section-334-ceiling-differs-from-the-published-figure`. `tests/test_official_cases.py` repeats
 the calculation both ways.
 **Resolution:** ingest the Institute's rate table for each year as an `il/policy` scope and encode
 the amounts from there, or re-encode §1 with update paragraph (3), its yearly index values and
@@ -415,7 +415,7 @@ came from. None is law as stated here.
 
 | Input | Statute's nominal figure, encoded | Supplied value in the fixtures | Where it came from |
 |---|---|---|---|
-| `credit_point_value_for_tax_year_ils` | ITO §33א: 504 ILS (`tax_credit_point_amount`) | 2,904 | OECD TaxBEN Israel 2025 — a reference, not a source of law. The Tax Authority's guide to the 2025 return prints the same 2,904, and so does the Knesset research center for 2026 |
+| `credit_point_value_for_tax_year_ils` | ITO §33א: 504 ILS (`tax_credit_point_amount`) | 2,904 | OECD TaxBEN Israel 2025 — a reference, not a source of law. The Tax Authority's guide to the 2025 return prints the same 2,904, and the Authority's payroll booklet for 2026 prints 242 a month, which is 2,904 a year by our calculation |
 | `current_basic_amount_first_and_fifth_plus_ils` | NII §1(2)(א): 150 ILS (`child_allowance_first_and_fifth_onward_base_amount`) | 173 | the National Insurance Institute's published rate table, effective 01.01.2026, read during this pilot. The Institute's benefits update for January 2026 (p. 26) prints the same amounts |
 | `current_basic_amount_second_third_fourth_ils` | NII §1(2)(ב): 188 ILS (`child_allowance_second_third_and_fourth_base_amount`) | 219 | the same two sources |
 
@@ -426,8 +426,9 @@ and the amount actually paid is visible in every fixture rather than quietly clo
 ### `credit-point-current-value-not-captured`
 ITO §33א states the credit point as 504 ILS a year, index-linked under §120א. The current
 value is not in the statute and no Tax Authority notice of it is in the corpus. The official cases
-hold the printed value: 2,904 for 2025, in the Tax Authority's guide to the 2025 return, and the same
-for 2026, in a Knesset research paper. This entry used to say that gov.il refuses a plain HTTP
+hold the printed value for 2025: 2,904, in the Tax Authority's guide to the 2025 return. For 2026 the
+Authority's payroll booklet (updated for April 2026, p. 12) prints 242 a month, and the cases supply
+242 × 12 = 2,904. This entry used to say that gov.il refuses a plain HTTP
 client. On 2026-12-23 it served its PDF files to one. Its page addresses return only a script.
 **Resolution:** ingest a Tax Authority publication of the amount as an `il/policy` scope, and encode
 it.
@@ -687,20 +688,21 @@ from the 7,522 base to the previous year's bracket on 2027-01-01. The text print
 follows from 2026 being the first update under paragraph (1).
 **Resolution:** check how the Institute treated the bracket in a year the index fell, and encode that.
 
-### `nii-section-334-published-ceiling-uses-a-rounded-rise`
+### `nii-section-334-ceiling-differs-from-the-published-figure` — `unexplained`
 §334(א)(1) raises the 7,522 "לפי שיעור עליית המדד". The module divides one index level by the other
 and rounds nothing. With the levels the Bank of Israel publishes, 101.2104 for November 2024 and 103.6
-for November 2025, it gives 7,699.59 for 2026. The National Insurance Institute prints 7,703.
+for November 2025, it gives 7,699.59 for 2026. The National Insurance Institute prints 7,703. No
+source we found accounts for the difference. `unexplained`.
 
-The Institute prints the rise as 2.4%, to one decimal. The levels give 2.361%. By our calculation
-7,522 raised by 2.4% is 7,702.5, which rounds to 7,703. The same 2.4% takes the Institute's 2025 basic
-amounts of 10,139 and 10,268 to 10,382 and 10,514, the amounts it prints for 2026. The unrounded rise
-would give 10,378 and 10,510. The year before shows the same: the Institute prints 9,930 for 2024,
-10,268 for 2025 and a rise of 3.4%. 9,930 raised by 3.4% is 10,267.6, and by the full 3.4253% it is
-10,270. The child allowance amounts fit either rise. So the Institute appears to round the rise to
-one decimal first. No source we found says so, and the text of §334 does not.
-**Resolution:** find the rule or practice that sets the rounding. If it is law, encode it. If not, keep
-§334 as the text has it and encode the Institute's ceiling as a policy amount.
+A hypothesis, not a cause: the Institute may round the rise to one decimal before it uses it. It
+prints the rise as 2.4%, and the levels give 2.361%. By our calculation 7,522 raised by 2.4% is
+7,702.5, which rounds to 7,703. The same 2.4% takes the Institute's 2025 basic amounts of 10,139 and
+10,268 to 10,382 and 10,514, the amounts it prints for 2026. The unrounded rise would give 10,378 and
+10,510. The year before fits too: the Institute prints 9,930 for 2024, 10,268 for 2025 and a rise of
+3.4%. 9,930 raised by 3.4% is 10,267.6, and by the full 3.4253% it is 10,270. The child allowance
+amounts fit either rise. The text of §334 does not mention rounding.
+**Resolution:** find the rule or practice that sets the published amount. If it is law, encode it. If
+not, keep §334 as the text has it and encode the Institute's ceiling as a policy amount.
 
 ### `schedule-k-monthly-minimum-and-section-348-b`
 Two loose ends around the employee's minimum insurable income (לוח י״א פרט 1, "לחודש – סכום השווה לשכר
@@ -738,11 +740,14 @@ not take-home pay and must not be presented as such.**
 Israel splits the employee's payroll deduction between two acts: the National Insurance Law's own
 rate table (לוח י׳, `il/statute/national-insurance-law-1995/schedule-j/sign-1`) and the National
 Health Insurance Law 1994 §14. The pinned release `il-rulespec-2026-09-29` holds both. What is
-missing is the encoding of §14 and of the deduction, not the source text. Encoding one without the
+missing is the encoding of §14 and of the deduction, not the current source text. January 2025 is
+the exception: the Institute's circular prints a full health rate of 5.16% for that month, and the
+release has it only in an editorial note. Encoding one without the
 other would produce a figure that looks even more like take-home pay than a figure that deducts
 neither, so this repository deducts neither and says so.
 **Resolution:** encode the National Health Insurance Law 1994 §14 and NII §342(ג)(1), and wire
-both into the pipeline in the same change.
+both into the pipeline in the same change. For January 2025 first ingest the provision that set
+5.16%.
 
 Also not encoded: the pension-contribution credit (§45א), מס הכנסה שלילי (EITC), ITO §40's
 single-parent and נקודות קיצבה schedules, and every other instrument.
@@ -751,7 +756,7 @@ single-parent and נקודות קיצבה schedules, and every other instrument.
 
 ### `no-executable-oracle`
 Nothing in this repository is machine-compared against an external model as it runs. Since
-2026-12-23 a scorer compares the modules with figures that official sources print, including a
+2026-12-23 a scorer compares the modules with figures that official sources state, including a
 few recorded runs of the National Insurance Institute's public calculators; see
 [official cases](official-cases.md).
 `oracle-coverage-pending.yaml` declares a ceiling of 0 rather than overstating coverage. The

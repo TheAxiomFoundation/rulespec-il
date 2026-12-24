@@ -1,7 +1,7 @@
-"""Score the encoded rules against cases that official publishers print.
+"""Score the encoded rules against cases that official publishers state.
 
-The cases are in ``data/oracles/official-cases.json``. For every printed output this
-module does one of two things:
+The cases are in ``data/oracles/official-cases.json``. For every figure this module does one
+of two things:
 
 * it asks the Axiom rules engine for the matching rule and compares the answer; or
 * it reports "not covered" and names the provision that is missing, after checking that
@@ -12,6 +12,7 @@ of unit (a year's tax to a month, a rate to a percentage) and one sum of two eng
 answers that a source prints as one figure. Both are written into each result row.
 
     python src/rulespec_il/official_cases.py --engine /path/to/axiom-rules-engine
+    python src/rulespec_il/official_cases.py --check
 """
 
 from __future__ import annotations
@@ -22,8 +23,9 @@ import hashlib
 import json
 import subprocess
 import tempfile
+from collections import Counter
 from collections.abc import Callable, Iterable
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from decimal import Decimal
 from pathlib import Path
 
@@ -46,11 +48,6 @@ ITO = "statutes/income-tax-ordinance"
 NII = "statutes/national-insurance-law-1995"
 HEALTH = "statutes/national-health-insurance-law-1994"
 PIPELINE = "statutes/composed/worker-with-children-monthly-net-pipeline"
-NO_VERSION = "has no formula version at"
-
-
-class EngineRefusal(Exception):
-    """The engine declined to answer; the message is its own."""
 
 
 class StaleGap(Exception):
@@ -101,7 +98,7 @@ class Engine:
             input=json.dumps(request), capture_output=True, text=True, check=False,
         )  # fmt: skip
         if done.returncode:
-            raise EngineRefusal(done.stderr.strip())
+            raise RuntimeError(f"the engine refused {module}: {done.stderr.strip()}")
         answers = json.loads(done.stdout)["results"][0]["outputs"]
         return {name: Decimal(str(answers[name]["value"]["value"])) for name in outputs}
 
@@ -119,32 +116,30 @@ def _wire(value) -> dict:
 
 @dataclass(frozen=True)
 class Route:
-    """Which rule answers a printed output, and what the engine is given.
+    """Which rule answers a figure, and what the engine is given.
 
-    ``inputs`` returns one set of inputs, or several when the source prints one figure
-    for a range of ages; every set must then reproduce the figure. ``supplied`` names the
-    supplied amounts the answer depends on. ``if_no_version`` names what is missing when
-    the engine says the rule has no version in force for the case's period.
+    ``inputs`` returns one set of inputs, or several when the source states one figure for
+    several situations; every set must then reproduce the figure. ``supplied`` names the
+    supplied amounts and classifications the answer depends on.
     """
 
     module: str
     outputs: tuple[str, ...]
     inputs: Callable[[dict], list[dict]]
-    supplied: bool = False
+    supplied: tuple[str, ...] = ()
     per_year_to_month: bool = False
     rate_to_percent: bool = False
-    if_no_version: str = ""
 
 
 @dataclass(frozen=True)
 class Gap:
-    """A printed output no encoded rule computes, with checks that this is still so."""
+    """A figure no encoded rule computes, with checks that this is still so."""
 
     missing: str
     not_modules: tuple[str, ...] = ()
     deferred: tuple[str, ...] = ()
     not_inputs: tuple[tuple[str, str], ...] = ()
-    no_version: tuple[str, ...] = field(default=())
+    no_version: tuple[str, ...] = ()
 
 
 def _module_yaml(module: str, root: Path = ROOT) -> dict:
@@ -172,10 +167,13 @@ def check_gap(gap: Gap, case: dict, root: Path = ROOT) -> None:
             raise StaleGap(f"{case['id']}: {module} now reads {name}")
     for output in gap.no_version:
         module, _, rule_name = output.removeprefix("il:").partition("#")
-        rule = next(r for r in _module_yaml(module, root)["rules"] if r["name"] == rule_name)
-        first = min(str(version["effective_from"]) for version in rule["versions"])
-        if first <= case["period"]["start"]:
-            raise StaleGap(f"{case['id']}: {output} has a version from {first}")
+        first = [
+            min(str(version["effective_from"]) for version in rule["versions"])
+            for rule in _module_yaml(module, root)["rules"]
+            if rule["name"] == rule_name
+        ]
+        if not first or first[0] <= case["period"]["start"]:
+            raise StaleGap(f"{case['id']}: {output} is gone, or has a version from {first}")
 
 
 def _supplied(case: dict) -> dict:
@@ -220,27 +218,18 @@ def _pay(case: dict) -> list[dict]:
 
 
 def _child_points(case: dict) -> list[dict]:
-    return [
-        {
-            "child_age_attained_in_tax_year": age,
-            "child_is_in_birth_year": age == 0,
-            "child_is_in_maturity_year": age == 18,
-            "child_is_before_maturity_year": age < 18,
-        }
-        for age in case["facts"]["child_ages_in_tax_year"]
-    ]
+    ages = case["facts"]["child_ages_in_tax_year"]
+    return [{"child_age_attained_in_tax_year": age} | _supplied(case) for age in ages]
 
 
 def _pipeline_child_points(woman: bool) -> Callable[[dict], list[dict]]:
     def inputs(case: dict) -> list[dict]:
+        classified = {
+            name.replace("child_", "child_1_", 1): value for name, value in _supplied(case).items()
+        }
         return [
-            {
-                "taxpayer_is_a_woman": woman,
-                "number_of_children": 1,
-                "child_1_age_years": age,
-                "child_1_is_in_birth_year": age == 0,
-                "child_1_is_in_maturity_year": age == 18,
-            }
+            {"taxpayer_is_a_woman": woman, "number_of_children": 1, "child_1_age_years": age}
+            | classified
             for age in case["facts"]["child_ages_in_tax_year"]
         ]
 
@@ -268,15 +257,16 @@ def _child_allowance(position: int) -> Callable[[dict], list[dict]]:
 
 
 def _supplement(case: dict) -> list[dict]:
+    """The source states one amount for either benefit, so each has to give it alone."""
+    assert case["facts"]["receives_income_support_or_maintenance"]
     return [{
         "parent_is_entitled_to_child_allowance_for_current_child":
             _assumed(case)["parent_entitled_to_child_allowance"],
-        "parent_receives_income_support_benefit":
-            case["facts"]["receives_income_support_or_maintenance"],
-        "parent_receives_monthly_maintenance_payment": False,
+        "parent_receives_income_support_benefit": income_support,
+        "parent_receives_monthly_maintenance_payment": maintenance,
         "parent_child_count": 3,
         "child_position_in_parent_child_count": 3,
-    }]  # fmt: skip
+    } for income_support, maintenance in ((True, False), (False, True), (True, True))]  # fmt: skip
 
 
 def _family(case: dict) -> list[dict]:
@@ -295,14 +285,8 @@ def _family(case: dict) -> list[dict]:
     return [inputs | _supplied(case)]
 
 
-def _ceiling(case: dict) -> list[dict]:
-    # The two published index levels. In 2025 there are none: the rule has no version then.
-    return [{name: value for name, value in _supplied(case).items() if name.startswith("price_")}]
-
-
-def _maximum(case: dict) -> list[dict]:
-    name = "basic_amount_under_section_1_definition_paragraph_3"
-    return [{name: _supplied(case)[name]}]
+def _only(*names: str) -> Callable[[dict], list[dict]]:
+    return lambda case: [{name: _supplied(case)[name] for name in names}]
 
 
 def _nothing(case: dict) -> list[dict]:
@@ -328,6 +312,17 @@ HEALTH_RATE = "National Health Insurance Law §14(ב)(1) and §14(ו1), the heal
 EMPLOYEE_DEDUCTION = f"il:{NII}/section-342/c/1#employee_wage_deduction"
 SECTION_14 = f"{HEALTH}/section-14"
 
+CLASSIFICATIONS = ("child_is_in_birth_year", "child_is_in_maturity_year")
+CHILD_AMOUNTS = (
+    "current_basic_amount_first_and_fifth_plus_ils",
+    "current_basic_amount_second_third_fourth_ils",
+)
+INDEX_LEVELS = (
+    "price_index_last_published_before_january_first",
+    "price_index_last_published_before_previous_january_first",
+)
+CONTRIBUTION_AMOUNT = "basic_amount_under_section_1_definition_paragraph_3"
+
 _deduction = Gap(DEDUCTION, not_modules=(SECTION_14,), deferred=(EMPLOYEE_DEDUCTION,))
 _health_rate = Gap(HEALTH_RATE, not_modules=(SECTION_14,))
 _point_value = Gap(POINT_VALUE, deferred=(f"il:{ITO}/section-33a#tax_credit_point_amount",))
@@ -350,6 +345,18 @@ _before_credits = (
 )
 
 
+_schedule_2025 = Gap(SCHEDULE_2025, no_version=_before_credits[:1])
+_ceiling_2025 = Gap(
+    "The rule for the reduced-rate ceiling in 2025, when the source defines it as 60% of a frozen "
+    "average wage. National Insurance Law §334 is encoded from 2026.",
+    no_version=(f"il:{NII}/section-334#reduced_collection_bracket",),
+)
+
+
+def _from_2026(route: Route, before: Gap) -> Callable[[dict], Route | Gap]:
+    return lambda case: route if case["year"] >= 2026 else before
+
+
 def _surtax(rule: str) -> Route:
     return Route(f"{ITO}/section-121b", (f"il:{ITO}/section-121b#{rule}",), _additional_tax)
 
@@ -359,8 +366,10 @@ def _rate(rule: str) -> Route:
     return Route(module, (f"il:{module}#{rule}",), _nothing, rate_to_percent=True)
 
 
-def _points(section: str, rule: str, inputs: Callable[[dict], list[dict]]) -> Route:
-    return Route(f"{ITO}/{section}", (f"il:{ITO}/{section}#{rule}",), inputs)
+def _points(
+    section: str, rule: str, inputs: Callable[[dict], list[dict]], supplied: tuple[str, ...] = ()
+) -> Route:
+    return Route(f"{ITO}/{section}", (f"il:{ITO}/{section}#{rule}",), inputs, supplied)
 
 
 def _allowance(position: int) -> Route:
@@ -378,7 +387,7 @@ def _threshold(case: dict) -> Gap:
     return Gap(
         SCHEDULE_2025 + also,
         not_inputs=not_inputs,
-        no_version=(f"il:{ITO}/section-121#income_tax",),
+        no_version=_before_credits[:1],
     )
 
 
@@ -387,31 +396,33 @@ def _family_total(case: dict) -> Route | Gap:
         return _family_supplement
     if case["facts"]["children_under_18"] > 2:
         return _two_children
-    return Route(PIPELINE, (f"il:{PIPELINE}#monthly_child_allowance_ils",), _family, supplied=True)
+    return Route(PIPELINE, (f"il:{PIPELINE}#monthly_child_allowance_ils",), _family, CHILD_AMOUNTS)
 
 
 def _child_table(woman: bool) -> Callable[[dict], Route]:
     def route(case: dict) -> Route:
         if case["year"] >= 2026:
             rule = "child_1_credit_points_under_section_66_schedule"
-            return Route(PIPELINE, (f"il:{PIPELINE}#{rule}",), _pipeline_child_points(woman))
+            inputs = _pipeline_child_points(woman)
+            return Route(PIPELINE, (f"il:{PIPELINE}#{rule}",), inputs, CLASSIFICATIONS)
         rule = (
             "woman_child_credit_points_before_birth_year_election"
             if woman
             else "man_credit_points_in_respect_of_child"
         )
-        return _points("section-66", rule, _child_points)
+        supplied = (*CLASSIFICATIONS, "child_is_before_maturity_year")
+        return _points("section-66", rule, _child_points, supplied)
 
     return route
 
 
-# (kind of case, printed output) -> a route, a gap, or a function of the case that picks one.
+# (kind of case, output) -> a route, a gap, or a function of the case that picks one.
 ROUTES: dict[tuple[str, str], Route | Gap | Callable[[dict], Route | Gap]] = {
-    ("annual_income_tax_table", "income_tax_before_credits_income_from_work"): Route(
-        f"{ITO}/section-121", _before_credits[:1], _tax_schedule(True), if_no_version=SCHEDULE_2025
+    ("annual_income_tax_table", "income_tax_before_credits_income_from_work"): _from_2026(
+        Route(f"{ITO}/section-121", _before_credits[:1], _tax_schedule(True)), _schedule_2025
     ),
-    ("annual_income_tax_table", "income_tax_before_credits_other_income"): Route(
-        f"{ITO}/section-121", _before_credits[:1], _tax_schedule(False), if_no_version=SCHEDULE_2025
+    ("annual_income_tax_table", "income_tax_before_credits_other_income"): _from_2026(
+        Route(f"{ITO}/section-121", _before_credits[:1], _tax_schedule(False)), _schedule_2025
     ),
     ("income_tax_threshold", "monthly_income_below_which_income_tax_is_zero"): _threshold,
     ("basic_credit_points", "resident_points"): _points(
@@ -441,6 +452,9 @@ ROUTES: dict[tuple[str, str], Route | Gap | Callable[[dict], Route | Gap]] = {
     ("additional_tax_example", "income_above_threshold"): _surtax(
         "taxable_income_excess_over_additional_tax_threshold"
     ),
+    ("additional_tax_example", "capital_income_above_threshold"): _surtax(
+        "capital_source_taxable_income_excess_over_additional_tax_threshold"
+    ),
     ("additional_tax_example", "additional_tax_3_percent"): _surtax("general_additional_tax"),
     ("additional_tax_example", "additional_tax_2_percent"): _surtax(
         "capital_source_additional_tax"
@@ -460,7 +474,7 @@ ROUTES: dict[tuple[str, str], Route | Gap | Callable[[dict], Route | Gap]] = {
     ),
     ("monthly_income_tax_with_credits", "income_tax_after_credits"): Route(
         PIPELINE, (f"il:{PIPELINE}#annual_income_tax_after_credits_ils",), _pay,
-        supplied=True, per_year_to_month=True,
+        ("credit_point_value_for_tax_year_ils",), per_year_to_month=True,
     ),
     ("reserve_duty_credit_points", "reserve_duty_points"): Gap(
         "Income Tax Ordinance §39ב, credit points for reserve duty as a combat soldier",
@@ -482,13 +496,14 @@ ROUTES: dict[tuple[str, str], Route | Gap | Callable[[dict], Route | Gap]] = {
     ("contribution_bounds", "maximum_income_for_contributions"): Route(
         f"{NII}/schedule-k/sign-1",
         (f"il:{NII}/schedule-k/sign-1#employee_monthly_maximum_insurable_income",),
-        _maximum, supplied=True,
+        _only(CONTRIBUTION_AMOUNT), (CONTRIBUTION_AMOUNT,),
     ),
-    ("contribution_bounds", "reduced_rate_ceiling"): Route(
-        f"{NII}/section-334", (f"il:{NII}/section-334#reduced_collection_bracket",), _ceiling,
-        supplied=True,
-        if_no_version="The rule for the reduced-rate ceiling in 2025, when the source defines it "
-        "as 60% of a frozen average wage. National Insurance Law §334 is encoded from 2026.",
+    ("contribution_bounds", "reduced_rate_ceiling"): _from_2026(
+        Route(
+            f"{NII}/section-334", (f"il:{NII}/section-334#reduced_collection_bracket",),
+            _only(*INDEX_LEVELS), INDEX_LEVELS,
+        ),
+        _ceiling_2025,
     ),
     ("child_allowance_supplement", "supplement_family_with_three_children"): Route(
         f"{NII}/section-68",
@@ -506,20 +521,14 @@ ROUTES |= {
     for name, position in [(str(n), n) for n in range(1, 7)] + [("7_and_later", 7)]
 }
 
-# Misses with a recorded cause. Each names its entry in docs/ENCODING-GAPS.md, the figure the source
-# prints and the exact answer the engine gives because of that gap, both in the printed unit. A miss
-# on another figure, against another printed figure or with another answer has some other cause, so
-# the scorer reports it as unexplained.
+# Misses with an entry in docs/ENCODING-GAPS.md. Each holds the figure the source states, in its own
+# unit, and then the unrounded answer of every rule the figure needs, in the engine's unit. A miss
+# with any other number has some other cause, so the scorer reports it without an entry.
 THRESHOLD_GAP = "additional-tax-threshold-is-the-statute-s-nominal-figure"
 UPDATE_GAP = "nii-section-1-update-rule-not-encoded"
-ROUNDED_RISE_GAP = "nii-section-334-published-ceiling-uses-a-rounded-rise"
-
-
-@dataclass(frozen=True)
-class KnownMiss:
-    gap: str
-    printed: Decimal
-    answer: Decimal
+CEILING_GAP = "nii-section-334-ceiling-differs-from-the-published-figure"
+# Entries that record both numbers and no established cause.
+UNEXPLAINED = frozenset({CEILING_GAP})
 
 
 def _allowances(first: str, second: str) -> dict[str, tuple[str, str]]:
@@ -530,9 +539,9 @@ def _allowances(first: str, second: str) -> dict[str, tuple[str, str]]:
     }
 
 
-# gap, case, {output: (printed, answer)}
-KNOWN_MISSES: dict[tuple[str, str], KnownMiss] = {
-    (case, output): KnownMiss(gap, Decimal(printed), Decimal(answer))
+# gap, case, {output: (stated figure, engine answers)}
+RECORDED_MISSES: dict[tuple[str, str], tuple[str, tuple[Decimal, ...]]] = {
+    (case, output): (gap, tuple(Decimal(number) for number in numbers))
     for gap, case, figures in (
         (THRESHOLD_GAP, "il-2025-surtax-example-3.1", {
             "additional_tax_3_percent": ("0", "1800"),
@@ -546,11 +555,13 @@ KNOWN_MISSES: dict[tuple[str, str], KnownMiss] = {
         }),
         (THRESHOLD_GAP, "il-2025-surtax-example-3.3", {
             "additional_tax_3_percent": ("23353", "25800"),
+            "capital_income_above_threshold": ("378440", "460000"),
             "additional_tax_2_percent": ("7569", "9200"),
             "additional_tax_total": ("30922", "35000"),
         }),
+        # Section 121 for the year, which is right, and section 121b, which is not.
         (THRESHOLD_GAP, "il-2026-monthly-60130", {
-            "income_tax_before_credits": ("18680", "18884.2"),
+            "income_tax_before_credits": ("18680", "224163.6", "2446.8"),
         }),
         (UPDATE_GAP, "child-allowance-by-order-2025", _allowances("169", "214")),
         (UPDATE_GAP, "child-allowance-by-order-2026", _allowances("173", "219")),
@@ -560,31 +571,31 @@ KNOWN_MISSES: dict[tuple[str, str], KnownMiss] = {
         (UPDATE_GAP, "child-allowance-supplement-2026", {
             "supplement_family_with_three_children": ("113", "98"),
         }),
-        (ROUNDED_RISE_GAP, "ni-bounds-2026", {"reduced_rate_ceiling": ("7703", "7699.5939")}),
+        (CEILING_GAP, "ni-bounds-2026", {
+            "reduced_rate_ceiling": ("7703", "7699.5939424395499758181660221"),
+        }),
     )
-    for output, (printed, answer) in figures.items()
+    for output, numbers in figures.items()
 }  # fmt: skip
 
 
-def known_gap(case_id: str, output: str, printed: float, computed: float) -> str | None:
-    """The recorded gap behind a miss, if it accounts for this printed figure and this answer."""
-    miss = KNOWN_MISSES.get((case_id, output))
-    found = (Decimal(str(printed)), Decimal(str(computed)))
-    return miss.gap if miss and (miss.printed, miss.answer) == found else None
+def recorded_gap(case_id: str, figure: dict, answers: list[dict[str, Decimal]]) -> str | None:
+    """The entry behind a miss, if it accounts for this figure and for every engine answer."""
+    gap, numbers = RECORDED_MISSES.get((case_id, figure["output"]), (None, ()))
+    stated = Decimal(str(figure["value"]))
+    return gap if all((stated, *each.values()) == numbers for each in answers) else None
 
 
 # -------------------------------------------------------------------------- scoring
 
 
-def compare(printed: dict, computed: Decimal) -> dict:
-    """Compare one engine answer, already in the printed unit, with the printed figure."""
-    value = Decimal(str(printed["value"]))
-    difference = computed - value
+def compare(figure: dict, computed: Decimal) -> dict:
+    """Compare one engine answer, already in the source's unit, with the source's figure."""
+    difference = computed - Decimal(str(figure["value"]))
     return {
-        "status": "match" if abs(difference) <= TOLERANCE[printed["unit"]] else "mismatch",
+        "status": "match" if abs(difference) <= TOLERANCE[figure["unit"]] else "mismatch",
         "computed": _plain(computed),
         "difference": _plain(difference),
-        "within_source_rounding": abs(difference) <= Decimal(str(printed["source_rounding"])) / 2,
     }
 
 
@@ -593,37 +604,39 @@ def _plain(value: Decimal) -> float | int:
     return int(value) if value == value.to_integral_value() else float(value)
 
 
-def score_output(case: dict, printed: dict, engine, root: Path = ROOT) -> dict:
+def find_target(case: dict, figure: dict) -> Route | Gap:
+    target = ROUTES[case["kind"], figure["output"]]
+    return target if isinstance(target, (Route, Gap)) else target(case)
+
+
+def score_figure(case: dict, figure: dict, engine, root: Path = ROOT) -> dict:
     row = {
         "case": case["id"], "year": case["year"], "kind": case["kind"],
-        "output": printed["output"], "printed": printed["value"], "unit": printed["unit"],
-        "basis": printed["basis"], "source_rounding": printed["source_rounding"],
+        "output": figure["output"], "stated": figure["value"], "stated_in": figure["stated_in"],
+        "unit": figure["unit"], "basis": figure["basis"],
     }  # fmt: skip
-    target = ROUTES[case["kind"], printed["output"]]
-    if not isinstance(target, (Route, Gap)):
-        target = target(case)
+    target = find_target(case, figure)
     if isinstance(target, Gap):
         check_gap(target, case, root)
         return row | {"status": "not_covered", "missing": target.missing}
 
-    computed = []
-    for inputs in target.inputs(case):
-        try:
-            answers = engine.run(target.module, inputs, target.outputs, case["period"])
-        except EngineRefusal as refusal:
-            if target.if_no_version and NO_VERSION in str(refusal):
-                return row | {"status": "not_covered", "missing": target.if_no_version,
-                              "engine_message": str(refusal)}  # fmt: skip
-            raise
+    def in_the_source_unit(answers: dict[str, Decimal]) -> Decimal:
         value = sum(answers.values(), Decimal(0))
-        if target.per_year_to_month:
-            value /= 12
-        if target.rate_to_percent:
-            value *= 100
-        computed.append(value)
-    farthest = max(computed, key=lambda value: abs(value - Decimal(str(printed["value"]))))
-    row |= compare(printed, farthest)
-    row["rules"] = list(target.outputs)
+        value = value / 12 if target.per_year_to_month else value
+        return value * 100 if target.rate_to_percent else value
+
+    # One answer for each set of inputs. The one farthest from the figure decides.
+    answers = [
+        engine.run(target.module, inputs, target.outputs, case["period"])
+        for inputs in target.inputs(case)
+    ]
+    stated = Decimal(str(figure["value"]))
+    row |= compare(figure, max(map(in_the_source_unit, answers), key=lambda v: abs(v - stated)))
+    row["answers"] = [
+        {rule: format(value, "f") for rule, value in each.items()}
+        for number, each in enumerate(answers)
+        if each not in answers[:number]
+    ]
     row["conversion"] = ", ".join(
         text for used, text in (
             (len(target.outputs) > 1, "sum of the two rules"),
@@ -631,34 +644,43 @@ def score_output(case: dict, printed: dict, engine, root: Path = ROOT) -> dict:
             (target.rate_to_percent, "rate to percent"),
         ) if used
     ) or None  # fmt: skip
-    row["amounts"] = "supplied" if target.supplied else "from the rules"
+    row["supplied"] = {name: _supplied(case)[name] for name in target.supplied}
     if row["status"] == "mismatch":
-        row["known_gap"] = known_gap(
-            case["id"], printed["output"], printed["value"], row["computed"]
-        )
+        row["gap"] = recorded_gap(case["id"], figure, answers)
+        row["explained"] = row["gap"] is not None and row["gap"] not in UNEXPLAINED
     return row
 
 
 def score(document: dict, engine, root: Path = ROOT) -> list[dict]:
     return [
-        score_output(case, printed, engine, root)
+        score_figure(case, figure, engine, root)
         for case in document["cases"]
-        for printed in case["printed"]
+        for figure in case["figures"]
     ]
 
 
 def summarise(rows: list[dict]) -> dict:
+    def supplied(row: dict, classification: bool) -> bool:
+        return any(isinstance(value, bool) == classification for value in row["supplied"].values())
+
     def count(subset: list[dict]) -> dict:
-        matches = [row for row in subset if row["status"] == "match"]
+        def number(status: str, also: Callable[[dict], bool] = lambda row: True) -> int:
+            return sum(row["status"] == status and also(row) for row in subset)
+
+        def in_words(row: dict) -> bool:
+            return row["stated_in"] == "words"
+
         return {
-            "printed_outputs": len(subset),
-            "match": len(matches),
-            "match_using_supplied_amounts": sum(r["amounts"] == "supplied" for r in matches),
-            "mismatch": sum(row["status"] == "mismatch" for row in subset),
-            "mismatch_unexplained": sum(
-                row["status"] == "mismatch" and row["known_gap"] is None for row in subset
-            ),
-            "not_covered": sum(row["status"] == "not_covered" for row in subset),
+            "figures": len(subset),
+            "stated_in_words": sum(map(in_words, subset)),
+            "match": number("match"),
+            "match_stated_in_words": number("match", in_words),
+            "match_using_supplied_amounts": number("match", lambda r: supplied(r, False)),
+            "match_using_supplied_classifications": number("match", lambda r: supplied(r, True)),
+            "mismatch": number("mismatch"),
+            "mismatch_stated_in_words": number("mismatch", in_words),
+            "mismatch_unexplained": number("mismatch", lambda row: not row["explained"]),
+            "not_covered": number("not_covered"),
         }
 
     def groups(*keys: str) -> list[dict]:
@@ -686,23 +708,43 @@ def _git(directory: Path, *arguments: str) -> str:
     return done.stdout.strip()
 
 
+def rules_digest(root: Path = ROOT) -> str:
+    """One digest for the content of every module, so any re-encode changes it."""
+    digest = hashlib.sha256()
+    for path in sorted((root / "il").rglob("*.yaml")):
+        if not path.name.endswith(".test.yaml"):
+            content = hashlib.sha256(path.read_bytes()).hexdigest()
+            digest.update(f"{path.relative_to(root).as_posix()} {content}\n".encode())
+    return digest.hexdigest()
+
+
+def pinned_engine(root: Path = ROOT) -> str:
+    pins = tomllib.loads((root / ".axiom/workflow-toolchain.toml").read_text())
+    return pins["workflow_toolchain"]["axiom_rules_engine_ref"]
+
+
+def out_of_date(marks: dict, root: Path = ROOT) -> list[str]:
+    """What has changed since the scoreboard with this stamp was written."""
+    reasons = []
+    if marks["rules_sha256"] != rules_digest(root):
+        reasons.append("the modules under il/ are not the ones scored")
+    if marks["engine_checkout_commit"] != pinned_engine(root):
+        reasons.append("the pinned engine is not the one used")
+    return reasons
+
+
 def stamp(binary: Path, root: Path = ROOT) -> dict:
     """Say which rules, engine and corpus release produced the results."""
     if _git(root, "status", "--porcelain", "--", "il"):
         raise SystemExit("il/ has uncommitted changes, so no commit names these rules")
-    engine_root = Path(_git(binary.parent, "rev-parse", "--show-toplevel"))
-    if _git(engine_root, "status", "--porcelain", "--untracked-files=no"):
-        raise SystemExit(f"{engine_root} has uncommitted changes, so no commit names this engine")
-    engine_commit = _git(engine_root, "rev-parse", "HEAD")
     toolchain = tomllib.loads((root / ".axiom/toolchain.toml").read_text())["toolchain"]
-    pins = tomllib.loads((root / ".axiom/workflow-toolchain.toml").read_text())
-    pinned = pins["workflow_toolchain"]["axiom_rules_engine_ref"]
+    engine_commit = _git(binary.parent, "rev-parse", "HEAD")
     return {
         "scored_at_utc": dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "rules_commit": _git(root, "log", "-1", "--format=%H", "--", "il"),
-        "rules_commit_note": "The last commit that changed il/.",
-        "engine_commit": engine_commit,
-        "engine_commit_is_the_pin": engine_commit == pinned,
+        "rules_sha256": rules_digest(root),
+        "engine_checkout_commit": engine_commit,
+        "engine_checkout_is_the_pin": engine_commit == pinned_engine(root),
         "engine_binary_sha256": hashlib.sha256(binary.read_bytes()).hexdigest(),
         "corpus_release": toolchain["axiom_corpus_release"],
         "corpus_release_content_sha256": toolchain["axiom_corpus_release_content_sha256"],
@@ -710,10 +752,31 @@ def stamp(binary: Path, root: Path = ROOT) -> dict:
     }
 
 
+def _table(headings: list[str], rows: Iterable[Iterable]) -> list[str]:
+    lines = [headings, ["---"] * len(headings), *rows]
+    return ["| " + " | ".join(str(cell) for cell in line) + " |" for line in lines]
+
+
 def render(board: dict) -> str:
     """The scoreboard as Markdown."""
-    marks, summary = board["stamp"], board["summary"]
+    marks, summary, rows = board["stamp"], board["summary"], board["results"]
     total = summary["all"]
+    matches = [row for row in rows if row["status"] == "match" and row["supplied"]]
+    missing = Counter(row["missing"] for row in rows if row["status"] == "not_covered")
+    short = {
+        "figures": "Figures", "stated_in_words": "of which in words", "match": "Match",
+        "match_using_supplied_amounts": "with supplied amounts",
+        "match_using_supplied_classifications": "with supplied classifications",
+        "mismatch": "Mismatch", "mismatch_unexplained": "of which unexplained",
+        "not_covered": "Not covered",
+    }  # fmt: skip
+    brief = ("figures", "match", "mismatch", "not_covered")
+
+    def cause(row: dict) -> str:
+        if not row["gap"]:
+            return "**unexplained, no entry**"
+        return f"`{row['gap']}`" + ("" if row["explained"] else " (**unexplained**)")
+
     lines = [
         "# Official cases scoreboard",
         "",
@@ -724,58 +787,82 @@ def render(board: dict) -> str:
         "",
         f"- Scored: {marks['scored_at_utc']}",
         f"- Rules: commit `{marks['rules_commit']}`, the last to change `il/`",
-        f"- Engine: axiom-rules-engine commit `{marks['engine_commit']}`"
-        + (" (the pinned commit)" if marks["engine_commit_is_the_pin"] else " (NOT the pin)"),
+        f"- Engine: a binary with SHA-256 `{marks['engine_binary_sha256']}`",
+        f"- Engine source: the checkout that holds the binary is at `{marks['engine_checkout_commit']}`"
+        + (", the pinned commit" if marks["engine_checkout_is_the_pin"] else ", NOT the pin")
+        + ". The scorer does not prove that the binary was built from it.",
         f"- Corpus release: `{marks['corpus_release']}`",
         "",
         (
-            f"The sources print {total['printed_outputs']} figures for {board['case_count']} cases. "
-            f"{total['match']} match, {total['mismatch']} do not match and {total['not_covered']} "
-            f"are not covered. Of the matches, {total['match_using_supplied_amounts']} use an amount "
-            "given to the engine that the rules should derive. Of the misses, "
-            f"{total['mismatch_unexplained']} are unexplained."
+            "These results hold for the rules and engine named here. "
+            "`python src/rulespec_il/official_cases.py --check` says if either has changed since."
+        ),
+        "",
+        (
+            f"The sources state {total['figures']} figures for {board['case_count']} cases: "
+            f"{total['figures'] - total['stated_in_words']} in digits and "
+            f"{total['stated_in_words']} in words. {total['match']} match, {total['mismatch']} do "
+            f"not match and {total['not_covered']} are not covered. The figures in words are "
+            f"{total['match_stated_in_words']} of the matches and "
+            f"{total['mismatch_stated_in_words']} of the misses. Of the matches, "
+            f"{total['match_using_supplied_amounts']} use an amount given to the engine that the "
+            f"rules should derive, and {total['match_using_supplied_classifications']} use a "
+            f"classification given to it. Unexplained misses: {total['mismatch_unexplained']}."
         ),
         "",
         "## By year",
         "",
-        "| Year | Printed figures | Match | of which with supplied amounts | Mismatch | Not covered |",
-        "|---|---|---|---|---|---|",
-    ]
-    cells = ("printed_outputs", "match", "match_using_supplied_amounts", "mismatch", "not_covered")
-
-    def counts(entry: dict) -> str:
-        return " | ".join(str(entry[cell]) for cell in cells)
-
-    lines += [f"| {entry['year']} | {counts(entry)} |" for entry in summary["by_year"]]
-    lines += [
-        "", "## By year and output", "",
-        ("| Year | Case type | Output | Printed figures | Match | of which with supplied amounts "
-        "| Mismatch | Not covered |"),
-        "|---|---|---|---|---|---|---|---|",
+        *_table(
+            ["Year", *short.values()],
+            ([entry["year"], *(entry[key] for key in short)] for entry in summary["by_year"]),
+        ),
+        "",
+        "## By year and output",
+        "",
+        *_table(
+            ["Year", "Case type", "Output", *(short[key] for key in brief)],
+            (
+                [e["year"], _words(e["kind"]), _words(e["output"]), *(e[key] for key in brief)]
+                for e in summary["by_year_and_output"]
+            ),
+        ),
+        "",
+        "## Misses",
+        "",
+        *_table(
+            ["Case", "Output", "Stated", "Computed", "Difference", "Basis", "Recorded entry"],
+            (
+                [
+                    f"`{r['case']}`", _words(r["output"]),
+                    f"{r['stated']:,}" + (" (in words)" if r["stated_in"] == "words" else ""),
+                    f"{r['computed']:,}", f"{r['difference']:+,}", f"{r['unit']} a {r['basis']}",
+                    cause(r),
+                ]
+                for r in rows
+                if r["status"] == "mismatch"
+            ),
+        ),
+        "",
+        "## Matches that rest on a supplied input",
+        "",
+        *_table(
+            ["Case", "Output", "Supplied"],
+            (
+                [f"`{r['case']}`", _words(r["output"]),
+                 ", ".join(f"{_words(name)}: {_shown(v)}" for name, v in r["supplied"].items())]
+                for r in matches
+            ),
+        ),
+        "",
+        "## Not covered, by missing provision",
+        "",
+        *_table(["Missing", "Figures"], missing.items()),
     ]  # fmt: skip
-    lines += [
-        f"| {e['year']} | {_words(e['kind'])} | {_words(e['output'])} | {counts(e)} |"
-        for e in summary["by_year_and_output"]
-    ]
-    lines += [
-        "", "## Misses", "",
-        "| Case | Output | Printed | Computed | Difference | Basis | Recorded cause |",
-        "|---|---|---|---|---|---|---|",
-    ]  # fmt: skip
-    lines += [
-        f"| `{r['case']}` | {_words(r['output'])} | {r['printed']:,} | {r['computed']:,} "
-        f"| {r['difference']:+,} | {r['unit']} a {r['basis']} "
-        f"| {'`' + r['known_gap'] + '`' if r['known_gap'] else '**unexplained**'} |"
-        for r in board["results"]
-        if r["status"] == "mismatch"
-    ]
-    lines += ["", "## Not covered, by missing provision", "", "| Missing | Figures |", "|---|---|"]
-    missing: dict[str, int] = {}
-    for row in board["results"]:
-        if row["status"] == "not_covered":
-            missing[row["missing"]] = missing.get(row["missing"], 0) + 1
-    lines += [f"| {text} | {number} |" for text, number in missing.items()]
     return "\n".join(lines) + "\n"
+
+
+def _shown(value) -> str:
+    return {True: "yes", False: "no"}[value] if isinstance(value, bool) else f"{value:,}"
 
 
 def _words(name: str) -> str:
@@ -784,8 +871,16 @@ def _words(name: str) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("--engine", type=Path, required=True, help="axiom-rules-engine binary")
-    binary = parser.parse_args().engine.resolve(strict=True)
+    action = parser.add_mutually_exclusive_group(required=True)
+    action.add_argument("--engine", type=Path, help="score with this axiom-rules-engine binary")
+    action.add_argument("--check", action="store_true", help="say if the scoreboard is out of date")
+    arguments = parser.parse_args()
+    if arguments.check:
+        reasons = out_of_date(json.loads(SCOREBOARD.read_text(encoding="utf-8"))["stamp"])
+        print("out of date: " + "; ".join(reasons) if reasons else "up to date")
+        raise SystemExit(bool(reasons))
+
+    binary = arguments.engine.resolve(strict=True)
     document = json.loads(CASES.read_text(encoding="utf-8"))
     marks = stamp(binary)
     with tempfile.TemporaryDirectory() as workdir:

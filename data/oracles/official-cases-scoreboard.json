@@ -2,15 +2,15 @@
  "schema_version": 1,
  "jurisdiction": "il",
  "stamp": {
-  "scored_at_utc": "2026-12-24T00:50:09Z",
+  "scored_at_utc": "2026-12-24T01:51:40Z",
   "rules_commit": "dfb188b20c0013d38ba6fc2d6c890a87f59499db",
-  "rules_commit_note": "The last commit that changed il/.",
-  "engine_commit": "363c6a6c56f7ad130996b63f7a09cfd4c3d9b021",
-  "engine_commit_is_the_pin": true,
+  "rules_sha256": "017bcf69d01d28e94ad9cf1116170a0538b5a617cac9b3a3cca5c105e4fbc92b",
+  "engine_checkout_commit": "363c6a6c56f7ad130996b63f7a09cfd4c3d9b021",
+  "engine_checkout_is_the_pin": true,
   "engine_binary_sha256": "db64f65ee4a064081701b7c9a3bd0bb8707643bb31061fbb65d24cecf7141903",
   "corpus_release": "il-rulespec-2026-09-29",
   "corpus_release_content_sha256": "28ecce4a009cc620ed38435a07bc4c50cf66410f30cecf919c9905e4503a2e5a",
-  "cases_sha256": "07b122ae9eaee059ec7ae3cafcf944aceab6170aa9c8a4d711b30f465bdfb4fc"
+  "cases_sha256": "a9235e78229fec9ec83cc7a0d80672ec923d01abae924baadd4557394fbf8129"
  },
  "tolerance": {
   "ILS": 1,
@@ -20,30 +20,42 @@
  "case_count": 86,
  "summary": {
   "all": {
-   "printed_outputs": 177,
+   "figures": 178,
+   "stated_in_words": 9,
    "match": 56,
+   "match_stated_in_words": 4,
    "match_using_supplied_amounts": 6,
-   "mismatch": 27,
-   "mismatch_unexplained": 0,
+   "match_using_supplied_classifications": 24,
+   "mismatch": 28,
+   "mismatch_stated_in_words": 3,
+   "mismatch_unexplained": 1,
    "not_covered": 94
   },
   "by_year": [
    {
     "year": 2025,
-    "printed_outputs": 99,
+    "figures": 100,
+    "stated_in_words": 8,
     "match": 21,
+    "match_stated_in_words": 3,
     "match_using_supplied_amounts": 1,
-    "mismatch": 17,
+    "match_using_supplied_classifications": 12,
+    "mismatch": 18,
+    "mismatch_stated_in_words": 3,
     "mismatch_unexplained": 0,
     "not_covered": 61
    },
    {
     "year": 2026,
-    "printed_outputs": 78,
+    "figures": 78,
+    "stated_in_words": 1,
     "match": 35,
+    "match_stated_in_words": 1,
     "match_using_supplied_amounts": 5,
+    "match_using_supplied_classifications": 12,
     "mismatch": 10,
-    "mismatch_unexplained": 0,
+    "mismatch_stated_in_words": 0,
+    "mismatch_unexplained": 1,
     "not_covered": 33
    }
   ],
@@ -52,10 +64,14 @@
     "year": 2025,
     "kind": "annual_income_tax_table",
     "output": "income_tax_before_credits_income_from_work",
-    "printed_outputs": 12,
+    "figures": 12,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 12
    },
@@ -63,10 +79,14 @@
     "year": 2025,
     "kind": "annual_income_tax_table",
     "output": "income_tax_before_credits_other_income",
-    "printed_outputs": 12,
+    "figures": 12,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 12
    },
@@ -74,10 +94,14 @@
     "year": 2025,
     "kind": "income_tax_threshold",
     "output": "monthly_income_below_which_income_tax_is_zero",
-    "printed_outputs": 10,
+    "figures": 10,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 10
    },
@@ -85,10 +109,14 @@
     "year": 2025,
     "kind": "basic_credit_points",
     "output": "resident_points",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 1,
     "match": 1,
+    "match_stated_in_words": 1,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 0
    },
@@ -96,10 +124,14 @@
     "year": 2025,
     "kind": "basic_credit_points",
     "output": "travel_points",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 0,
     "match": 1,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 0
    },
@@ -107,10 +139,14 @@
     "year": 2025,
     "kind": "basic_credit_points",
     "output": "woman_points",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 1,
     "match": 1,
+    "match_stated_in_words": 1,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 0
    },
@@ -118,10 +154,14 @@
     "year": 2025,
     "kind": "basic_credit_points",
     "output": "single_parent_points",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 1,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 1
    },
@@ -129,10 +169,14 @@
     "year": 2025,
     "kind": "basic_credit_points",
     "output": "youth_16_17_points",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 1,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 1
    },
@@ -140,10 +184,14 @@
     "year": 2025,
     "kind": "basic_credit_points",
     "output": "credit_point_value",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 1
    },
@@ -151,10 +199,14 @@
     "year": 2025,
     "kind": "basic_credit_points",
     "output": "travel_points_value",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 1
    },
@@ -162,10 +214,14 @@
     "year": 2025,
     "kind": "basic_credit_points",
     "output": "woman_points_value",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 1
    },
@@ -173,10 +229,14 @@
     "year": 2025,
     "kind": "child_credit_points",
     "output": "married_man_points",
-    "printed_outputs": 6,
+    "figures": 6,
+    "stated_in_words": 0,
     "match": 6,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 6,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 0
    },
@@ -184,10 +244,14 @@
     "year": 2025,
     "kind": "child_credit_points",
     "output": "married_woman_points",
-    "printed_outputs": 6,
+    "figures": 6,
+    "stated_in_words": 0,
     "match": 6,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 6,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 0
    },
@@ -195,10 +259,14 @@
     "year": 2025,
     "kind": "additional_tax_example",
     "output": "additional_tax_3_percent",
-    "printed_outputs": 3,
+    "figures": 3,
+    "stated_in_words": 1,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 3,
+    "mismatch_stated_in_words": 1,
     "mismatch_unexplained": 0,
     "not_covered": 0
    },
@@ -206,10 +274,14 @@
     "year": 2025,
     "kind": "additional_tax_example",
     "output": "additional_tax_2_percent",
-    "printed_outputs": 3,
+    "figures": 3,
+    "stated_in_words": 2,
     "match": 1,
+    "match_stated_in_words": 1,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 2,
+    "mismatch_stated_in_words": 1,
     "mismatch_unexplained": 0,
     "not_covered": 0
    },
@@ -217,10 +289,14 @@
     "year": 2025,
     "kind": "additional_tax_example",
     "output": "additional_tax_total",
-    "printed_outputs": 3,
+    "figures": 3,
+    "stated_in_words": 1,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 3,
+    "mismatch_stated_in_words": 1,
     "mismatch_unexplained": 0,
     "not_covered": 0
    },
@@ -228,10 +304,29 @@
     "year": 2025,
     "kind": "additional_tax_example",
     "output": "income_above_threshold",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 1,
+    "mismatch_stated_in_words": 0,
+    "mismatch_unexplained": 0,
+    "not_covered": 0
+   },
+   {
+    "year": 2025,
+    "kind": "additional_tax_example",
+    "output": "capital_income_above_threshold",
+    "figures": 1,
+    "stated_in_words": 0,
+    "match": 0,
+    "match_stated_in_words": 0,
+    "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
+    "mismatch": 1,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 0
    },
@@ -239,10 +334,14 @@
     "year": 2025,
     "kind": "employee_contributions",
     "output": "employee_national_insurance_and_health_contributions",
-    "printed_outputs": 8,
+    "figures": 8,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 8
    },
@@ -250,10 +349,14 @@
     "year": 2025,
     "kind": "contribution_rates",
     "output": "employee_national_insurance_reduced_rate",
-    "printed_outputs": 2,
+    "figures": 2,
+    "stated_in_words": 0,
     "match": 2,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 0
    },
@@ -261,10 +364,14 @@
     "year": 2025,
     "kind": "contribution_rates",
     "output": "employee_health_reduced_rate",
-    "printed_outputs": 2,
+    "figures": 2,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 2
    },
@@ -272,10 +379,14 @@
     "year": 2025,
     "kind": "contribution_rates",
     "output": "employee_total_reduced_rate",
-    "printed_outputs": 2,
+    "figures": 2,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 2
    },
@@ -283,10 +394,14 @@
     "year": 2025,
     "kind": "contribution_rates",
     "output": "employee_national_insurance_full_rate",
-    "printed_outputs": 2,
+    "figures": 2,
+    "stated_in_words": 0,
     "match": 2,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 0
    },
@@ -294,10 +409,14 @@
     "year": 2025,
     "kind": "contribution_rates",
     "output": "employee_health_full_rate",
-    "printed_outputs": 2,
+    "figures": 2,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 2
    },
@@ -305,10 +424,14 @@
     "year": 2025,
     "kind": "contribution_rates",
     "output": "employee_total_full_rate",
-    "printed_outputs": 2,
+    "figures": 2,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 2
    },
@@ -316,10 +439,14 @@
     "year": 2025,
     "kind": "contribution_rates",
     "output": "employer_national_insurance_reduced_rate",
-    "printed_outputs": 2,
+    "figures": 2,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 2
    },
@@ -327,10 +454,14 @@
     "year": 2025,
     "kind": "contribution_rates",
     "output": "employer_national_insurance_full_rate",
-    "printed_outputs": 2,
+    "figures": 2,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 2
    },
@@ -338,10 +469,14 @@
     "year": 2025,
     "kind": "contribution_bounds",
     "output": "maximum_income_for_contributions",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 0,
     "match": 1,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 1,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 0
    },
@@ -349,10 +484,14 @@
     "year": 2025,
     "kind": "contribution_bounds",
     "output": "reduced_rate_ceiling",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 1
    },
@@ -360,10 +499,14 @@
     "year": 2025,
     "kind": "child_allowance_by_order",
     "output": "allowance_child_1",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 1,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 0
    },
@@ -371,10 +514,14 @@
     "year": 2025,
     "kind": "child_allowance_by_order",
     "output": "allowance_child_2",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 1,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 0
    },
@@ -382,10 +529,14 @@
     "year": 2025,
     "kind": "child_allowance_by_order",
     "output": "allowance_child_3",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 1,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 0
    },
@@ -393,10 +544,14 @@
     "year": 2025,
     "kind": "child_allowance_by_order",
     "output": "allowance_child_4",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 1,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 0
    },
@@ -404,10 +559,14 @@
     "year": 2025,
     "kind": "child_allowance_by_order",
     "output": "allowance_child_5",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 1,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 0
    },
@@ -415,10 +574,14 @@
     "year": 2025,
     "kind": "child_allowance_by_order",
     "output": "allowance_child_6",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 1,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 0
    },
@@ -426,10 +589,14 @@
     "year": 2025,
     "kind": "child_allowance_by_order",
     "output": "allowance_child_7_and_later",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 1,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 0
    },
@@ -437,10 +604,14 @@
     "year": 2025,
     "kind": "child_allowance_supplement",
     "output": "supplement_family_with_three_children",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 1,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 0
    },
@@ -448,10 +619,14 @@
     "year": 2025,
     "kind": "child_allowance_supplement",
     "output": "supplement_family_with_four_or_more_children",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 1
    },
@@ -459,10 +634,14 @@
     "year": 2026,
     "kind": "child_credit_points",
     "output": "married_man_points",
-    "printed_outputs": 6,
+    "figures": 6,
+    "stated_in_words": 0,
     "match": 6,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 6,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 0
    },
@@ -470,10 +649,14 @@
     "year": 2026,
     "kind": "child_credit_points",
     "output": "married_woman_points",
-    "printed_outputs": 6,
+    "figures": 6,
+    "stated_in_words": 0,
     "match": 6,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 6,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 0
    },
@@ -481,10 +664,14 @@
     "year": 2026,
     "kind": "child_credit_points",
     "output": "married_man_points_value",
-    "printed_outputs": 6,
+    "figures": 6,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 6
    },
@@ -492,10 +679,14 @@
     "year": 2026,
     "kind": "child_credit_points",
     "output": "married_woman_points_value",
-    "printed_outputs": 6,
+    "figures": 6,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 6
    },
@@ -503,10 +694,14 @@
     "year": 2026,
     "kind": "monthly_income_tax",
     "output": "income_tax_before_credits",
-    "printed_outputs": 13,
+    "figures": 13,
+    "stated_in_words": 0,
     "match": 12,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 1,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 0
    },
@@ -514,10 +709,14 @@
     "year": 2026,
     "kind": "monthly_income_tax_with_credits",
     "output": "income_tax_before_credits",
-    "printed_outputs": 2,
+    "figures": 2,
+    "stated_in_words": 0,
     "match": 2,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 0
    },
@@ -525,10 +724,14 @@
     "year": 2026,
     "kind": "monthly_income_tax_with_credits",
     "output": "basic_credit_points",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 0,
     "match": 1,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 0
    },
@@ -536,10 +739,14 @@
     "year": 2026,
     "kind": "monthly_income_tax_with_credits",
     "output": "income_tax_after_credits",
-    "printed_outputs": 2,
+    "figures": 2,
+    "stated_in_words": 0,
     "match": 2,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 2,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 0
    },
@@ -547,10 +754,14 @@
     "year": 2026,
     "kind": "monthly_income_tax_with_credits",
     "output": "woman_points",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 1,
     "match": 1,
+    "match_stated_in_words": 1,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 0
    },
@@ -558,10 +769,14 @@
     "year": 2026,
     "kind": "reserve_duty_credit_points",
     "output": "reserve_duty_points",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 1
    },
@@ -569,10 +784,14 @@
     "year": 2026,
     "kind": "employee_contributions",
     "output": "employee_national_insurance_and_health_contributions",
-    "printed_outputs": 7,
+    "figures": 7,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 7
    },
@@ -580,10 +799,14 @@
     "year": 2026,
     "kind": "contribution_rates",
     "output": "employee_national_insurance_reduced_rate",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 0,
     "match": 1,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 0
    },
@@ -591,10 +814,14 @@
     "year": 2026,
     "kind": "contribution_rates",
     "output": "employee_health_reduced_rate",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 1
    },
@@ -602,10 +829,14 @@
     "year": 2026,
     "kind": "contribution_rates",
     "output": "employee_total_reduced_rate",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 1
    },
@@ -613,10 +844,14 @@
     "year": 2026,
     "kind": "contribution_rates",
     "output": "employee_national_insurance_full_rate",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 0,
     "match": 1,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 0
    },
@@ -624,10 +859,14 @@
     "year": 2026,
     "kind": "contribution_rates",
     "output": "employee_health_full_rate",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 1
    },
@@ -635,10 +874,14 @@
     "year": 2026,
     "kind": "contribution_rates",
     "output": "employee_total_full_rate",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 1
    },
@@ -646,10 +889,14 @@
     "year": 2026,
     "kind": "contribution_rates",
     "output": "employer_national_insurance_reduced_rate",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 1
    },
@@ -657,10 +904,14 @@
     "year": 2026,
     "kind": "contribution_rates",
     "output": "employer_national_insurance_full_rate",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 1
    },
@@ -668,10 +919,14 @@
     "year": 2026,
     "kind": "contribution_bounds",
     "output": "maximum_income_for_contributions",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 0,
     "match": 1,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 1,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 0
    },
@@ -679,21 +934,29 @@
     "year": 2026,
     "kind": "contribution_bounds",
     "output": "reduced_rate_ceiling",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 1,
-    "mismatch_unexplained": 0,
+    "mismatch_stated_in_words": 0,
+    "mismatch_unexplained": 1,
     "not_covered": 0
    },
    {
     "year": 2026,
     "kind": "child_allowance_by_order",
     "output": "allowance_child_1",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 1,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 0
    },
@@ -701,10 +964,14 @@
     "year": 2026,
     "kind": "child_allowance_by_order",
     "output": "allowance_child_2",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 1,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 0
    },
@@ -712,10 +979,14 @@
     "year": 2026,
     "kind": "child_allowance_by_order",
     "output": "allowance_child_3",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 1,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 0
    },
@@ -723,10 +994,14 @@
     "year": 2026,
     "kind": "child_allowance_by_order",
     "output": "allowance_child_4",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 1,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 0
    },
@@ -734,10 +1009,14 @@
     "year": 2026,
     "kind": "child_allowance_by_order",
     "output": "allowance_child_5",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 1,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 0
    },
@@ -745,10 +1024,14 @@
     "year": 2026,
     "kind": "child_allowance_by_order",
     "output": "allowance_child_6",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 1,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 0
    },
@@ -756,10 +1039,14 @@
     "year": 2026,
     "kind": "child_allowance_by_order",
     "output": "allowance_child_7_and_later",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 1,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 0
    },
@@ -767,10 +1054,14 @@
     "year": 2026,
     "kind": "child_allowance_supplement",
     "output": "supplement_family_with_three_children",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 1,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 0
    },
@@ -778,10 +1069,14 @@
     "year": 2026,
     "kind": "child_allowance_supplement",
     "output": "supplement_family_with_four_or_more_children",
-    "printed_outputs": 1,
+    "figures": 1,
+    "stated_in_words": 0,
     "match": 0,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 0,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 1
    },
@@ -789,10 +1084,14 @@
     "year": 2026,
     "kind": "child_allowance_family_total",
     "output": "family_child_allowance",
-    "printed_outputs": 8,
+    "figures": 8,
+    "stated_in_words": 0,
     "match": 2,
+    "match_stated_in_words": 0,
     "match_using_supplied_amounts": 2,
+    "match_using_supplied_classifications": 0,
     "mismatch": 0,
+    "mismatch_stated_in_words": 0,
     "mismatch_unexplained": 0,
     "not_covered": 6
    }
@@ -804,322 +1103,298 @@
    "year": 2025,
    "kind": "annual_income_tax_table",
    "output": "income_tax_before_credits_income_from_work",
-   "printed": 3600,
+   "stated": 3600,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "year",
-   "source_rounding": 1,
    "status": "not_covered",
-   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026.",
-   "engine_message": "derived `income_tax` has no formula version at 2025-01-01"
+   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026."
   },
   {
    "case": "il-2025-annual-36000",
    "year": 2025,
    "kind": "annual_income_tax_table",
    "output": "income_tax_before_credits_other_income",
-   "printed": 11160,
+   "stated": 11160,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "year",
-   "source_rounding": 1,
    "status": "not_covered",
-   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026.",
-   "engine_message": "derived `income_tax` has no formula version at 2025-01-01"
+   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026."
   },
   {
    "case": "il-2025-annual-84120",
    "year": 2025,
    "kind": "annual_income_tax_table",
    "output": "income_tax_before_credits_income_from_work",
-   "printed": 8412,
+   "stated": 8412,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "year",
-   "source_rounding": 1,
    "status": "not_covered",
-   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026.",
-   "engine_message": "derived `income_tax` has no formula version at 2025-01-01"
+   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026."
   },
   {
    "case": "il-2025-annual-84120",
    "year": 2025,
    "kind": "annual_income_tax_table",
    "output": "income_tax_before_credits_other_income",
-   "printed": 26077,
+   "stated": 26077,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "year",
-   "source_rounding": 1,
    "status": "not_covered",
-   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026.",
-   "engine_message": "derived `income_tax` has no formula version at 2025-01-01"
+   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026."
   },
   {
    "case": "il-2025-annual-100000",
    "year": 2025,
    "kind": "annual_income_tax_table",
    "output": "income_tax_before_credits_income_from_work",
-   "printed": 10635,
+   "stated": 10635,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "year",
-   "source_rounding": 1,
    "status": "not_covered",
-   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026.",
-   "engine_message": "derived `income_tax` has no formula version at 2025-01-01"
+   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026."
   },
   {
    "case": "il-2025-annual-100000",
    "year": 2025,
    "kind": "annual_income_tax_table",
    "output": "income_tax_before_credits_other_income",
-   "printed": 31000,
+   "stated": 31000,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "year",
-   "source_rounding": 1,
    "status": "not_covered",
-   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026.",
-   "engine_message": "derived `income_tax` has no formula version at 2025-01-01"
+   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026."
   },
   {
    "case": "il-2025-annual-120720",
    "year": 2025,
    "kind": "annual_income_tax_table",
    "output": "income_tax_before_credits_income_from_work",
-   "printed": 13536,
+   "stated": 13536,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "year",
-   "source_rounding": 1,
    "status": "not_covered",
-   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026.",
-   "engine_message": "derived `income_tax` has no formula version at 2025-01-01"
+   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026."
   },
   {
    "case": "il-2025-annual-120720",
    "year": 2025,
    "kind": "annual_income_tax_table",
    "output": "income_tax_before_credits_other_income",
-   "printed": 37423,
+   "stated": 37423,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "year",
-   "source_rounding": 1,
    "status": "not_covered",
-   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026.",
-   "engine_message": "derived `income_tax` has no formula version at 2025-01-01"
+   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026."
   },
   {
    "case": "il-2025-annual-150000",
    "year": 2025,
    "kind": "annual_income_tax_table",
    "output": "income_tax_before_credits_income_from_work",
-   "printed": 19392,
+   "stated": 19392,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "year",
-   "source_rounding": 1,
    "status": "not_covered",
-   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026.",
-   "engine_message": "derived `income_tax` has no formula version at 2025-01-01"
+   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026."
   },
   {
    "case": "il-2025-annual-150000",
    "year": 2025,
    "kind": "annual_income_tax_table",
    "output": "income_tax_before_credits_other_income",
-   "printed": 46500,
+   "stated": 46500,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "year",
-   "source_rounding": 1,
    "status": "not_covered",
-   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026.",
-   "engine_message": "derived `income_tax` has no formula version at 2025-01-01"
+   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026."
   },
   {
    "case": "il-2025-annual-193800",
    "year": 2025,
    "kind": "annual_income_tax_table",
    "output": "income_tax_before_credits_income_from_work",
-   "printed": 28152,
+   "stated": 28152,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "year",
-   "source_rounding": 1,
    "status": "not_covered",
-   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026.",
-   "engine_message": "derived `income_tax` has no formula version at 2025-01-01"
+   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026."
   },
   {
    "case": "il-2025-annual-193800",
    "year": 2025,
    "kind": "annual_income_tax_table",
    "output": "income_tax_before_credits_other_income",
-   "printed": 60078,
+   "stated": 60078,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "year",
-   "source_rounding": 1,
    "status": "not_covered",
-   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026.",
-   "engine_message": "derived `income_tax` has no formula version at 2025-01-01"
+   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026."
   },
   {
    "case": "il-2025-annual-228000",
    "year": 2025,
    "kind": "annual_income_tax_table",
    "output": "income_tax_before_credits_income_from_work",
-   "printed": 38754,
+   "stated": 38754,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "year",
-   "source_rounding": 1,
    "status": "not_covered",
-   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026.",
-   "engine_message": "derived `income_tax` has no formula version at 2025-01-01"
+   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026."
   },
   {
    "case": "il-2025-annual-228000",
    "year": 2025,
    "kind": "annual_income_tax_table",
    "output": "income_tax_before_credits_other_income",
-   "printed": 70680,
+   "stated": 70680,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "year",
-   "source_rounding": 1,
    "status": "not_covered",
-   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026.",
-   "engine_message": "derived `income_tax` has no formula version at 2025-01-01"
+   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026."
   },
   {
    "case": "il-2025-annual-269280",
    "year": 2025,
    "kind": "annual_income_tax_table",
    "output": "income_tax_before_credits_income_from_work",
-   "printed": 51551,
+   "stated": 51551,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "year",
-   "source_rounding": 1,
    "status": "not_covered",
-   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026.",
-   "engine_message": "derived `income_tax` has no formula version at 2025-01-01"
+   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026."
   },
   {
    "case": "il-2025-annual-269280",
    "year": 2025,
    "kind": "annual_income_tax_table",
    "output": "income_tax_before_credits_other_income",
-   "printed": 83477,
+   "stated": 83477,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "year",
-   "source_rounding": 1,
    "status": "not_covered",
-   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026.",
-   "engine_message": "derived `income_tax` has no formula version at 2025-01-01"
+   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026."
   },
   {
    "case": "il-2025-annual-300000",
    "year": 2025,
    "kind": "annual_income_tax_table",
    "output": "income_tax_before_credits_income_from_work",
-   "printed": 62303,
+   "stated": 62303,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "year",
-   "source_rounding": 1,
    "status": "not_covered",
-   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026.",
-   "engine_message": "derived `income_tax` has no formula version at 2025-01-01"
+   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026."
   },
   {
    "case": "il-2025-annual-300000",
    "year": 2025,
    "kind": "annual_income_tax_table",
    "output": "income_tax_before_credits_other_income",
-   "printed": 94229,
+   "stated": 94229,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "year",
-   "source_rounding": 1,
    "status": "not_covered",
-   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026.",
-   "engine_message": "derived `income_tax` has no formula version at 2025-01-01"
+   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026."
   },
   {
    "case": "il-2025-annual-450000",
    "year": 2025,
    "kind": "annual_income_tax_table",
    "output": "income_tax_before_credits_income_from_work",
-   "printed": 114803,
+   "stated": 114803,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "year",
-   "source_rounding": 1,
    "status": "not_covered",
-   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026.",
-   "engine_message": "derived `income_tax` has no formula version at 2025-01-01"
+   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026."
   },
   {
    "case": "il-2025-annual-450000",
    "year": 2025,
    "kind": "annual_income_tax_table",
    "output": "income_tax_before_credits_other_income",
-   "printed": 146729,
+   "stated": 146729,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "year",
-   "source_rounding": 1,
    "status": "not_covered",
-   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026.",
-   "engine_message": "derived `income_tax` has no formula version at 2025-01-01"
+   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026."
   },
   {
    "case": "il-2025-annual-560280",
    "year": 2025,
    "kind": "annual_income_tax_table",
    "output": "income_tax_before_credits_income_from_work",
-   "printed": 153401,
+   "stated": 153401,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "year",
-   "source_rounding": 1,
    "status": "not_covered",
-   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026.",
-   "engine_message": "derived `income_tax` has no formula version at 2025-01-01"
+   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026."
   },
   {
    "case": "il-2025-annual-560280",
    "year": 2025,
    "kind": "annual_income_tax_table",
    "output": "income_tax_before_credits_other_income",
-   "printed": 185327,
+   "stated": 185327,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "year",
-   "source_rounding": 1,
    "status": "not_covered",
-   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026.",
-   "engine_message": "derived `income_tax` has no formula version at 2025-01-01"
+   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026."
   },
   {
    "case": "il-2025-annual-561400",
    "year": 2025,
    "kind": "annual_income_tax_table",
    "output": "income_tax_before_credits_income_from_work",
-   "printed": 153927,
+   "stated": 153927,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "year",
-   "source_rounding": 1,
    "status": "not_covered",
-   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026.",
-   "engine_message": "derived `income_tax` has no formula version at 2025-01-01"
+   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026."
   },
   {
    "case": "il-2025-annual-561400",
    "year": 2025,
    "kind": "annual_income_tax_table",
    "output": "income_tax_before_credits_other_income",
-   "printed": 185853,
+   "stated": 185853,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "year",
-   "source_rounding": 1,
    "status": "not_covered",
-   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026.",
-   "engine_message": "derived `income_tax` has no formula version at 2025-01-01"
+   "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026."
   },
   {
    "case": "il-2025-tax-threshold-man-no-children",
    "year": 2025,
    "kind": "income_tax_threshold",
    "output": "monthly_income_below_which_income_tax_is_zero",
-   "printed": 5445,
+   "stated": 5445,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "not_covered",
    "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026."
   },
@@ -1128,10 +1403,10 @@
    "year": 2025,
    "kind": "income_tax_threshold",
    "output": "monthly_income_below_which_income_tax_is_zero",
-   "printed": 6655,
+   "stated": 6655,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "not_covered",
    "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026."
   },
@@ -1140,10 +1415,10 @@
    "year": 2025,
    "kind": "income_tax_threshold",
    "output": "monthly_income_below_which_income_tax_is_zero",
-   "printed": 12588,
+   "stated": 12588,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "not_covered",
    "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026."
   },
@@ -1152,10 +1427,10 @@
    "year": 2025,
    "kind": "income_tax_threshold",
    "output": "monthly_income_below_which_income_tax_is_zero",
-   "printed": 13193,
+   "stated": 13193,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "not_covered",
    "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026."
   },
@@ -1164,10 +1439,10 @@
    "year": 2025,
    "kind": "income_tax_threshold",
    "output": "monthly_income_below_which_income_tax_is_zero",
-   "printed": 13798,
+   "stated": 13798,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "not_covered",
    "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026."
   },
@@ -1176,10 +1451,10 @@
    "year": 2025,
    "kind": "income_tax_threshold",
    "output": "monthly_income_below_which_income_tax_is_zero",
-   "printed": 15613,
+   "stated": 15613,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "not_covered",
    "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026."
   },
@@ -1188,10 +1463,10 @@
    "year": 2025,
    "kind": "income_tax_threshold",
    "output": "monthly_income_below_which_income_tax_is_zero",
-   "printed": 15008,
+   "stated": 15008,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "not_covered",
    "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026. The composed pipeline also holds only two children."
   },
@@ -1200,10 +1475,10 @@
    "year": 2025,
    "kind": "income_tax_threshold",
    "output": "monthly_income_below_which_income_tax_is_zero",
-   "printed": 17365,
+   "stated": 17365,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "not_covered",
    "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026. The composed pipeline also holds only two children."
   },
@@ -1212,10 +1487,10 @@
    "year": 2025,
    "kind": "income_tax_threshold",
    "output": "monthly_income_below_which_income_tax_is_zero",
-   "printed": 16193,
+   "stated": 16193,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "not_covered",
    "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026. The composed pipeline also holds only two children."
   },
@@ -1224,10 +1499,10 @@
    "year": 2025,
    "kind": "income_tax_threshold",
    "output": "monthly_income_below_which_income_tax_is_zero",
-   "printed": 18926,
+   "stated": 18926,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "not_covered",
    "missing": "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). The corpus holds only the text in force from 1 January 2026. The composed pipeline also holds only two children."
   },
@@ -1236,67 +1511,70 @@
    "year": 2025,
    "kind": "basic_credit_points",
    "output": "resident_points",
-   "printed": 2,
+   "stated": 2,
+   "stated_in": "words",
    "unit": "credit_points",
    "basis": "year",
-   "source_rounding": 0.25,
    "status": "match",
    "computed": 2,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/income-tax-ordinance/section-34#tax_credit_points_for_israeli_resident"
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-34#tax_credit_points_for_israeli_resident": "2"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules"
+   "supplied": {}
   },
   {
    "case": "il-2025-basic-credit-points",
    "year": 2025,
    "kind": "basic_credit_points",
    "output": "travel_points",
-   "printed": 0.25,
+   "stated": 0.25,
+   "stated_in": "digits",
    "unit": "credit_points",
    "basis": "year",
-   "source_rounding": 0.25,
    "status": "match",
    "computed": 0.25,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/income-tax-ordinance/section-36#tax_credit_points_for_travel"
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-36#tax_credit_points_for_travel": "0.25"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules"
+   "supplied": {}
   },
   {
    "case": "il-2025-basic-credit-points",
    "year": 2025,
    "kind": "basic_credit_points",
    "output": "woman_points",
-   "printed": 0.5,
+   "stated": 0.5,
+   "stated_in": "words",
    "unit": "credit_points",
    "basis": "year",
-   "source_rounding": 0.25,
    "status": "match",
    "computed": 0.5,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/income-tax-ordinance/section-36a#tax_credit_points_for_woman"
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-36a#tax_credit_points_for_woman": "0.5"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules"
+   "supplied": {}
   },
   {
    "case": "il-2025-basic-credit-points",
    "year": 2025,
    "kind": "basic_credit_points",
    "output": "single_parent_points",
-   "printed": 1,
+   "stated": 1,
+   "stated_in": "words",
    "unit": "credit_points",
    "basis": "year",
-   "source_rounding": 0.25,
    "status": "not_covered",
    "missing": "Income Tax Ordinance §40(ב), credit points for a single parent"
   },
@@ -1305,10 +1583,10 @@
    "year": 2025,
    "kind": "basic_credit_points",
    "output": "youth_16_17_points",
-   "printed": 1,
+   "stated": 1,
+   "stated_in": "words",
    "unit": "credit_points",
    "basis": "year",
-   "source_rounding": 0.25,
    "status": "not_covered",
    "missing": "Income Tax Ordinance §40ב, the credit point at ages 16 and 17"
   },
@@ -1317,10 +1595,10 @@
    "year": 2025,
    "kind": "basic_credit_points",
    "output": "credit_point_value",
-   "printed": 2904,
+   "stated": 2904,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "year",
-   "source_rounding": 1,
    "status": "not_covered",
    "missing": "Income Tax Ordinance §33א with §120א and §120ב, the value of a credit point in the year"
   },
@@ -1329,10 +1607,10 @@
    "year": 2025,
    "kind": "basic_credit_points",
    "output": "travel_points_value",
-   "printed": 726,
+   "stated": 726,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "year",
-   "source_rounding": 1,
    "status": "not_covered",
    "missing": "Income Tax Ordinance §33א with §120א and §120ב, the value of a credit point in the year"
   },
@@ -1341,10 +1619,10 @@
    "year": 2025,
    "kind": "basic_credit_points",
    "output": "woman_points_value",
-   "printed": 1452,
+   "stated": 1452,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "year",
-   "source_rounding": 1,
    "status": "not_covered",
    "missing": "Income Tax Ordinance §33א with §120א and §120ב, the value of a credit point in the year"
   },
@@ -1353,437 +1631,538 @@
    "year": 2025,
    "kind": "child_credit_points",
    "output": "married_man_points",
-   "printed": 2.5,
+   "stated": 2.5,
+   "stated_in": "digits",
    "unit": "credit_points",
    "basis": "year",
-   "source_rounding": 0.25,
    "status": "match",
    "computed": 2.5,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/income-tax-ordinance/section-66#man_credit_points_in_respect_of_child"
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-66#man_credit_points_in_respect_of_child": "2.5"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules"
+   "supplied": {
+    "child_is_in_birth_year": true,
+    "child_is_in_maturity_year": false,
+    "child_is_before_maturity_year": true
+   }
   },
   {
    "case": "il-2025-child-credit-points-birth-year",
    "year": 2025,
    "kind": "child_credit_points",
    "output": "married_woman_points",
-   "printed": 2.5,
+   "stated": 2.5,
+   "stated_in": "digits",
    "unit": "credit_points",
    "basis": "year",
-   "source_rounding": 0.25,
    "status": "match",
    "computed": 2.5,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/income-tax-ordinance/section-66#woman_child_credit_points_before_birth_year_election"
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-66#woman_child_credit_points_before_birth_year_election": "2.5"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules"
+   "supplied": {
+    "child_is_in_birth_year": true,
+    "child_is_in_maturity_year": false,
+    "child_is_before_maturity_year": true
+   }
   },
   {
    "case": "il-2025-child-credit-points-age-1-2",
    "year": 2025,
    "kind": "child_credit_points",
    "output": "married_man_points",
-   "printed": 4.5,
+   "stated": 4.5,
+   "stated_in": "digits",
    "unit": "credit_points",
    "basis": "year",
-   "source_rounding": 0.25,
    "status": "match",
    "computed": 4.5,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/income-tax-ordinance/section-66#man_credit_points_in_respect_of_child"
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-66#man_credit_points_in_respect_of_child": "4.5"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules"
+   "supplied": {
+    "child_is_in_birth_year": false,
+    "child_is_in_maturity_year": false,
+    "child_is_before_maturity_year": true
+   }
   },
   {
    "case": "il-2025-child-credit-points-age-1-2",
    "year": 2025,
    "kind": "child_credit_points",
    "output": "married_woman_points",
-   "printed": 4.5,
+   "stated": 4.5,
+   "stated_in": "digits",
    "unit": "credit_points",
    "basis": "year",
-   "source_rounding": 0.25,
    "status": "match",
    "computed": 4.5,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/income-tax-ordinance/section-66#woman_child_credit_points_before_birth_year_election"
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-66#woman_child_credit_points_before_birth_year_election": "4.5"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules"
+   "supplied": {
+    "child_is_in_birth_year": false,
+    "child_is_in_maturity_year": false,
+    "child_is_before_maturity_year": true
+   }
   },
   {
    "case": "il-2025-child-credit-points-age-3",
    "year": 2025,
    "kind": "child_credit_points",
    "output": "married_man_points",
-   "printed": 3.5,
+   "stated": 3.5,
+   "stated_in": "digits",
    "unit": "credit_points",
    "basis": "year",
-   "source_rounding": 0.25,
    "status": "match",
    "computed": 3.5,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/income-tax-ordinance/section-66#man_credit_points_in_respect_of_child"
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-66#man_credit_points_in_respect_of_child": "3.5"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules"
+   "supplied": {
+    "child_is_in_birth_year": false,
+    "child_is_in_maturity_year": false,
+    "child_is_before_maturity_year": true
+   }
   },
   {
    "case": "il-2025-child-credit-points-age-3",
    "year": 2025,
    "kind": "child_credit_points",
    "output": "married_woman_points",
-   "printed": 3.5,
+   "stated": 3.5,
+   "stated_in": "digits",
    "unit": "credit_points",
    "basis": "year",
-   "source_rounding": 0.25,
    "status": "match",
    "computed": 3.5,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/income-tax-ordinance/section-66#woman_child_credit_points_before_birth_year_election"
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-66#woman_child_credit_points_before_birth_year_election": "3.5"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules"
+   "supplied": {
+    "child_is_in_birth_year": false,
+    "child_is_in_maturity_year": false,
+    "child_is_before_maturity_year": true
+   }
   },
   {
    "case": "il-2025-child-credit-points-age-4-5",
    "year": 2025,
    "kind": "child_credit_points",
    "output": "married_man_points",
-   "printed": 2.5,
+   "stated": 2.5,
+   "stated_in": "digits",
    "unit": "credit_points",
    "basis": "year",
-   "source_rounding": 0.25,
    "status": "match",
    "computed": 2.5,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/income-tax-ordinance/section-66#man_credit_points_in_respect_of_child"
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-66#man_credit_points_in_respect_of_child": "2.5"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules"
+   "supplied": {
+    "child_is_in_birth_year": false,
+    "child_is_in_maturity_year": false,
+    "child_is_before_maturity_year": true
+   }
   },
   {
    "case": "il-2025-child-credit-points-age-4-5",
    "year": 2025,
    "kind": "child_credit_points",
    "output": "married_woman_points",
-   "printed": 2.5,
+   "stated": 2.5,
+   "stated_in": "digits",
    "unit": "credit_points",
    "basis": "year",
-   "source_rounding": 0.25,
    "status": "match",
    "computed": 2.5,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/income-tax-ordinance/section-66#woman_child_credit_points_before_birth_year_election"
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-66#woman_child_credit_points_before_birth_year_election": "2.5"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules"
+   "supplied": {
+    "child_is_in_birth_year": false,
+    "child_is_in_maturity_year": false,
+    "child_is_before_maturity_year": true
+   }
   },
   {
    "case": "il-2025-child-credit-points-age-6-17",
    "year": 2025,
    "kind": "child_credit_points",
    "output": "married_man_points",
-   "printed": 1,
+   "stated": 1,
+   "stated_in": "digits",
    "unit": "credit_points",
    "basis": "year",
-   "source_rounding": 0.25,
    "status": "match",
    "computed": 1,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/income-tax-ordinance/section-66#man_credit_points_in_respect_of_child"
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-66#man_credit_points_in_respect_of_child": "1"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules"
+   "supplied": {
+    "child_is_in_birth_year": false,
+    "child_is_in_maturity_year": false,
+    "child_is_before_maturity_year": true
+   }
   },
   {
    "case": "il-2025-child-credit-points-age-6-17",
    "year": 2025,
    "kind": "child_credit_points",
    "output": "married_woman_points",
-   "printed": 2,
+   "stated": 2,
+   "stated_in": "digits",
    "unit": "credit_points",
    "basis": "year",
-   "source_rounding": 0.25,
    "status": "match",
    "computed": 2,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/income-tax-ordinance/section-66#woman_child_credit_points_before_birth_year_election"
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-66#woman_child_credit_points_before_birth_year_election": "2"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules"
+   "supplied": {
+    "child_is_in_birth_year": false,
+    "child_is_in_maturity_year": false,
+    "child_is_before_maturity_year": true
+   }
   },
   {
    "case": "il-2025-child-credit-points-age-18",
    "year": 2025,
    "kind": "child_credit_points",
    "output": "married_man_points",
-   "printed": 0,
+   "stated": 0,
+   "stated_in": "digits",
    "unit": "credit_points",
    "basis": "year",
-   "source_rounding": 0.25,
    "status": "match",
    "computed": 0,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/income-tax-ordinance/section-66#man_credit_points_in_respect_of_child"
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-66#man_credit_points_in_respect_of_child": "0"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules"
+   "supplied": {
+    "child_is_in_birth_year": false,
+    "child_is_in_maturity_year": true,
+    "child_is_before_maturity_year": false
+   }
   },
   {
    "case": "il-2025-child-credit-points-age-18",
    "year": 2025,
    "kind": "child_credit_points",
    "output": "married_woman_points",
-   "printed": 0.5,
+   "stated": 0.5,
+   "stated_in": "digits",
    "unit": "credit_points",
    "basis": "year",
-   "source_rounding": 0.25,
    "status": "match",
    "computed": 0.5,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/income-tax-ordinance/section-66#woman_child_credit_points_before_birth_year_election"
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-66#woman_child_credit_points_before_birth_year_election": "0.5"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules"
+   "supplied": {
+    "child_is_in_birth_year": false,
+    "child_is_in_maturity_year": true,
+    "child_is_before_maturity_year": false
+   }
   },
   {
    "case": "il-2025-surtax-example-3.1",
    "year": 2025,
    "kind": "additional_tax_example",
    "output": "additional_tax_3_percent",
-   "printed": 0,
+   "stated": 0,
+   "stated_in": "words",
    "unit": "ILS",
    "basis": "year",
-   "source_rounding": 1,
    "status": "mismatch",
    "computed": 1800,
    "difference": 1800,
-   "within_source_rounding": false,
-   "rules": [
-    "il:statutes/income-tax-ordinance/section-121b#general_additional_tax"
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-121b#general_additional_tax": "1800"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules",
-   "known_gap": "additional-tax-threshold-is-the-statute-s-nominal-figure"
+   "supplied": {},
+   "gap": "additional-tax-threshold-is-the-statute-s-nominal-figure",
+   "explained": true
   },
   {
    "case": "il-2025-surtax-example-3.1",
    "year": 2025,
    "kind": "additional_tax_example",
    "output": "additional_tax_2_percent",
-   "printed": 0,
+   "stated": 0,
+   "stated_in": "words",
    "unit": "ILS",
    "basis": "year",
-   "source_rounding": 1,
    "status": "match",
    "computed": 0,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/income-tax-ordinance/section-121b#capital_source_additional_tax"
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-121b#capital_source_additional_tax": "0"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules"
+   "supplied": {}
   },
   {
    "case": "il-2025-surtax-example-3.1",
    "year": 2025,
    "kind": "additional_tax_example",
    "output": "additional_tax_total",
-   "printed": 0,
+   "stated": 0,
+   "stated_in": "words",
    "unit": "ILS",
    "basis": "year",
-   "source_rounding": 1,
    "status": "mismatch",
    "computed": 1800,
    "difference": 1800,
-   "within_source_rounding": false,
-   "rules": [
-    "il:statutes/income-tax-ordinance/section-121b#total_additional_tax"
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-121b#total_additional_tax": "1800"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules",
-   "known_gap": "additional-tax-threshold-is-the-statute-s-nominal-figure"
+   "supplied": {},
+   "gap": "additional-tax-threshold-is-the-statute-s-nominal-figure",
+   "explained": true
   },
   {
    "case": "il-2025-surtax-example-3.2",
    "year": 2025,
    "kind": "additional_tax_example",
    "output": "income_above_threshold",
-   "printed": 378440,
+   "stated": 378440,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "year",
-   "source_rounding": 1,
    "status": "mismatch",
    "computed": 460000,
    "difference": 81560,
-   "within_source_rounding": false,
-   "rules": [
-    "il:statutes/income-tax-ordinance/section-121b#taxable_income_excess_over_additional_tax_threshold"
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-121b#taxable_income_excess_over_additional_tax_threshold": "460000"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules",
-   "known_gap": "additional-tax-threshold-is-the-statute-s-nominal-figure"
+   "supplied": {},
+   "gap": "additional-tax-threshold-is-the-statute-s-nominal-figure",
+   "explained": true
   },
   {
    "case": "il-2025-surtax-example-3.2",
    "year": 2025,
    "kind": "additional_tax_example",
    "output": "additional_tax_3_percent",
-   "printed": 11353,
+   "stated": 11353,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "year",
-   "source_rounding": 1,
    "status": "mismatch",
    "computed": 13800,
    "difference": 2447,
-   "within_source_rounding": false,
-   "rules": [
-    "il:statutes/income-tax-ordinance/section-121b#general_additional_tax"
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-121b#general_additional_tax": "13800"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules",
-   "known_gap": "additional-tax-threshold-is-the-statute-s-nominal-figure"
+   "supplied": {},
+   "gap": "additional-tax-threshold-is-the-statute-s-nominal-figure",
+   "explained": true
   },
   {
    "case": "il-2025-surtax-example-3.2",
    "year": 2025,
    "kind": "additional_tax_example",
    "output": "additional_tax_2_percent",
-   "printed": 0,
+   "stated": 0,
+   "stated_in": "words",
    "unit": "ILS",
    "basis": "year",
-   "source_rounding": 1,
    "status": "mismatch",
    "computed": 1200,
    "difference": 1200,
-   "within_source_rounding": false,
-   "rules": [
-    "il:statutes/income-tax-ordinance/section-121b#capital_source_additional_tax"
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-121b#capital_source_additional_tax": "1200"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules",
-   "known_gap": "additional-tax-threshold-is-the-statute-s-nominal-figure"
+   "supplied": {},
+   "gap": "additional-tax-threshold-is-the-statute-s-nominal-figure",
+   "explained": true
   },
   {
    "case": "il-2025-surtax-example-3.2",
    "year": 2025,
    "kind": "additional_tax_example",
    "output": "additional_tax_total",
-   "printed": 11353,
+   "stated": 11353,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "year",
-   "source_rounding": 1,
    "status": "mismatch",
    "computed": 15000,
    "difference": 3647,
-   "within_source_rounding": false,
-   "rules": [
-    "il:statutes/income-tax-ordinance/section-121b#total_additional_tax"
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-121b#total_additional_tax": "15000"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules",
-   "known_gap": "additional-tax-threshold-is-the-statute-s-nominal-figure"
+   "supplied": {},
+   "gap": "additional-tax-threshold-is-the-statute-s-nominal-figure",
+   "explained": true
   },
   {
    "case": "il-2025-surtax-example-3.3",
    "year": 2025,
    "kind": "additional_tax_example",
    "output": "additional_tax_3_percent",
-   "printed": 23353,
+   "stated": 23353,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "year",
-   "source_rounding": 1,
    "status": "mismatch",
    "computed": 25800,
    "difference": 2447,
-   "within_source_rounding": false,
-   "rules": [
-    "il:statutes/income-tax-ordinance/section-121b#general_additional_tax"
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-121b#general_additional_tax": "25800"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules",
-   "known_gap": "additional-tax-threshold-is-the-statute-s-nominal-figure"
+   "supplied": {},
+   "gap": "additional-tax-threshold-is-the-statute-s-nominal-figure",
+   "explained": true
+  },
+  {
+   "case": "il-2025-surtax-example-3.3",
+   "year": 2025,
+   "kind": "additional_tax_example",
+   "output": "capital_income_above_threshold",
+   "stated": 378440,
+   "stated_in": "digits",
+   "unit": "ILS",
+   "basis": "year",
+   "status": "mismatch",
+   "computed": 460000,
+   "difference": 81560,
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-121b#capital_source_taxable_income_excess_over_additional_tax_threshold": "460000"
+    }
+   ],
+   "conversion": null,
+   "supplied": {},
+   "gap": "additional-tax-threshold-is-the-statute-s-nominal-figure",
+   "explained": true
   },
   {
    "case": "il-2025-surtax-example-3.3",
    "year": 2025,
    "kind": "additional_tax_example",
    "output": "additional_tax_2_percent",
-   "printed": 7569,
+   "stated": 7569,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "year",
-   "source_rounding": 1,
    "status": "mismatch",
    "computed": 9200,
    "difference": 1631,
-   "within_source_rounding": false,
-   "rules": [
-    "il:statutes/income-tax-ordinance/section-121b#capital_source_additional_tax"
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-121b#capital_source_additional_tax": "9200"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules",
-   "known_gap": "additional-tax-threshold-is-the-statute-s-nominal-figure"
+   "supplied": {},
+   "gap": "additional-tax-threshold-is-the-statute-s-nominal-figure",
+   "explained": true
   },
   {
    "case": "il-2025-surtax-example-3.3",
    "year": 2025,
    "kind": "additional_tax_example",
    "output": "additional_tax_total",
-   "printed": 30922,
+   "stated": 30922,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "year",
-   "source_rounding": 1,
    "status": "mismatch",
    "computed": 35000,
    "difference": 4078,
-   "within_source_rounding": false,
-   "rules": [
-    "il:statutes/income-tax-ordinance/section-121b#total_additional_tax"
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-121b#total_additional_tax": "35000"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules",
-   "known_gap": "additional-tax-threshold-is-the-statute-s-nominal-figure"
+   "supplied": {},
+   "gap": "additional-tax-threshold-is-the-statute-s-nominal-figure",
+   "explained": true
   },
   {
    "case": "ni-calculator-2025-01-10000",
    "year": 2025,
    "kind": "employee_contributions",
    "output": "employee_national_insurance_and_health_contributions",
-   "printed": 622.51,
+   "stated": 622.51,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 0.01,
    "status": "not_covered",
    "missing": "National Health Insurance Law §14(ב)(1) and §14(ו1), the employee's health contribution, and National Insurance Law §342(ג)(1), the employee's deduction"
   },
@@ -1792,10 +2171,10 @@
    "year": 2025,
    "kind": "employee_contributions",
    "output": "employee_national_insurance_and_health_contributions",
-   "printed": 128.1,
+   "stated": 128.1,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 0.01,
    "status": "not_covered",
    "missing": "National Health Insurance Law §14(ב)(1) and §14(ו1), the employee's health contribution, and National Insurance Law §342(ג)(1), the employee's deduction"
   },
@@ -1804,10 +2183,10 @@
    "year": 2025,
    "kind": "employee_contributions",
    "output": "employee_national_insurance_and_health_contributions",
-   "printed": 321.19,
+   "stated": 321.19,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 0.01,
    "status": "not_covered",
    "missing": "National Health Insurance Law §14(ב)(1) and §14(ו1), the employee's health contribution, and National Insurance Law §342(ג)(1), the employee's deduction"
   },
@@ -1816,10 +2195,10 @@
    "year": 2025,
    "kind": "employee_contributions",
    "output": "employee_national_insurance_and_health_contributions",
-   "printed": 321.31,
+   "stated": 321.31,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 0.01,
    "status": "not_covered",
    "missing": "National Health Insurance Law §14(ב)(1) and §14(ו1), the employee's health contribution, and National Insurance Law §342(ג)(1), the employee's deduction"
   },
@@ -1828,10 +2207,10 @@
    "year": 2025,
    "kind": "employee_contributions",
    "output": "employee_national_insurance_and_health_contributions",
-   "printed": 622.76,
+   "stated": 622.76,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 0.01,
    "status": "not_covered",
    "missing": "National Health Insurance Law §14(ב)(1) and §14(ו1), the employee's health contribution, and National Insurance Law §342(ג)(1), the employee's deduction"
   },
@@ -1840,10 +2219,10 @@
    "year": 2025,
    "kind": "employee_contributions",
    "output": "employee_national_insurance_and_health_contributions",
-   "printed": 1840,
+   "stated": 1840,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "not_covered",
    "missing": "National Health Insurance Law §14(ב)(1) and §14(ו1), the employee's health contribution, and National Insurance Law §342(ג)(1), the employee's deduction"
   },
@@ -1852,10 +2231,10 @@
    "year": 2025,
    "kind": "employee_contributions",
    "output": "employee_national_insurance_and_health_contributions",
-   "printed": 5575,
+   "stated": 5575,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "not_covered",
    "missing": "National Health Insurance Law §14(ב)(1) and §14(ו1), the employee's health contribution, and National Insurance Law §342(ג)(1), the employee's deduction"
   },
@@ -1864,10 +2243,10 @@
    "year": 2025,
    "kind": "employee_contributions",
    "output": "employee_national_insurance_and_health_contributions",
-   "printed": 5575,
+   "stated": 5575,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "not_covered",
    "missing": "National Health Insurance Law §14(ב)(1) and §14(ו1), the employee's health contribution, and National Insurance Law §342(ג)(1), the employee's deduction"
   },
@@ -1876,29 +2255,30 @@
    "year": 2025,
    "kind": "contribution_rates",
    "output": "employee_national_insurance_reduced_rate",
-   "printed": 1.04,
+   "stated": 1.04,
+   "stated_in": "digits",
    "unit": "percent_of_pay",
    "basis": "month",
-   "source_rounding": 0.01,
    "status": "match",
    "computed": 1.04,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/national-insurance-law-1995/schedule-j/sign-1#total_employee_deduction_within_reduced_band"
+   "answers": [
+    {
+     "il:statutes/national-insurance-law-1995/schedule-j/sign-1#total_employee_deduction_within_reduced_band": "0.0104"
+    }
    ],
    "conversion": "rate to percent",
-   "amounts": "from the rules"
+   "supplied": {}
   },
   {
    "case": "ni-rates-2025-01",
    "year": 2025,
    "kind": "contribution_rates",
    "output": "employee_health_reduced_rate",
-   "printed": 3.23,
+   "stated": 3.23,
+   "stated_in": "digits",
    "unit": "percent_of_pay",
    "basis": "month",
-   "source_rounding": 0.01,
    "status": "not_covered",
    "missing": "National Health Insurance Law §14(ב)(1) and §14(ו1), the health contribution rates"
   },
@@ -1907,10 +2287,10 @@
    "year": 2025,
    "kind": "contribution_rates",
    "output": "employee_total_reduced_rate",
-   "printed": 4.27,
+   "stated": 4.27,
+   "stated_in": "digits",
    "unit": "percent_of_pay",
    "basis": "month",
-   "source_rounding": 0.01,
    "status": "not_covered",
    "missing": "National Health Insurance Law §14(ב)(1) and §14(ו1), the employee's health contribution, and National Insurance Law §342(ג)(1), the employee's deduction"
   },
@@ -1919,29 +2299,30 @@
    "year": 2025,
    "kind": "contribution_rates",
    "output": "employee_national_insurance_full_rate",
-   "printed": 7.0,
+   "stated": 7.0,
+   "stated_in": "digits",
    "unit": "percent_of_pay",
    "basis": "month",
-   "source_rounding": 0.01,
    "status": "match",
    "computed": 7,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/national-insurance-law-1995/schedule-j/sign-1#total_employee_deduction_upper_band"
+   "answers": [
+    {
+     "il:statutes/national-insurance-law-1995/schedule-j/sign-1#total_employee_deduction_upper_band": "0.07"
+    }
    ],
    "conversion": "rate to percent",
-   "amounts": "from the rules"
+   "supplied": {}
   },
   {
    "case": "ni-rates-2025-01",
    "year": 2025,
    "kind": "contribution_rates",
    "output": "employee_health_full_rate",
-   "printed": 5.16,
+   "stated": 5.16,
+   "stated_in": "digits",
    "unit": "percent_of_pay",
    "basis": "month",
-   "source_rounding": 0.01,
    "status": "not_covered",
    "missing": "National Health Insurance Law §14(ב)(1) and §14(ו1), the health contribution rates"
   },
@@ -1950,10 +2331,10 @@
    "year": 2025,
    "kind": "contribution_rates",
    "output": "employee_total_full_rate",
-   "printed": 12.16,
+   "stated": 12.16,
+   "stated_in": "digits",
    "unit": "percent_of_pay",
    "basis": "month",
-   "source_rounding": 0.01,
    "status": "not_covered",
    "missing": "National Health Insurance Law §14(ב)(1) and §14(ו1), the employee's health contribution, and National Insurance Law §342(ג)(1), the employee's deduction"
   },
@@ -1962,10 +2343,10 @@
    "year": 2025,
    "kind": "contribution_rates",
    "output": "employer_national_insurance_reduced_rate",
-   "printed": 4.51,
+   "stated": 4.51,
+   "stated_in": "digits",
    "unit": "percent_of_pay",
    "basis": "month",
-   "source_rounding": 0.01,
    "status": "not_covered",
    "missing": "National Insurance Law §342(ב), the employer's own share of the contribution"
   },
@@ -1974,10 +2355,10 @@
    "year": 2025,
    "kind": "contribution_rates",
    "output": "employer_national_insurance_full_rate",
-   "printed": 7.6,
+   "stated": 7.6,
+   "stated_in": "digits",
    "unit": "percent_of_pay",
    "basis": "month",
-   "source_rounding": 0.01,
    "status": "not_covered",
    "missing": "National Insurance Law §342(ב), the employer's own share of the contribution"
   },
@@ -1986,29 +2367,30 @@
    "year": 2025,
    "kind": "contribution_rates",
    "output": "employee_national_insurance_reduced_rate",
-   "printed": 1.04,
+   "stated": 1.04,
+   "stated_in": "digits",
    "unit": "percent_of_pay",
    "basis": "month",
-   "source_rounding": 0.01,
    "status": "match",
    "computed": 1.04,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/national-insurance-law-1995/schedule-j/sign-1#total_employee_deduction_within_reduced_band"
+   "answers": [
+    {
+     "il:statutes/national-insurance-law-1995/schedule-j/sign-1#total_employee_deduction_within_reduced_band": "0.0104"
+    }
    ],
    "conversion": "rate to percent",
-   "amounts": "from the rules"
+   "supplied": {}
   },
   {
    "case": "ni-rates-2025-02",
    "year": 2025,
    "kind": "contribution_rates",
    "output": "employee_health_reduced_rate",
-   "printed": 3.23,
+   "stated": 3.23,
+   "stated_in": "digits",
    "unit": "percent_of_pay",
    "basis": "month",
-   "source_rounding": 0.01,
    "status": "not_covered",
    "missing": "National Health Insurance Law §14(ב)(1) and §14(ו1), the health contribution rates"
   },
@@ -2017,10 +2399,10 @@
    "year": 2025,
    "kind": "contribution_rates",
    "output": "employee_total_reduced_rate",
-   "printed": 4.27,
+   "stated": 4.27,
+   "stated_in": "digits",
    "unit": "percent_of_pay",
    "basis": "month",
-   "source_rounding": 0.01,
    "status": "not_covered",
    "missing": "National Health Insurance Law §14(ב)(1) and §14(ו1), the employee's health contribution, and National Insurance Law §342(ג)(1), the employee's deduction"
   },
@@ -2029,29 +2411,30 @@
    "year": 2025,
    "kind": "contribution_rates",
    "output": "employee_national_insurance_full_rate",
-   "printed": 7.0,
+   "stated": 7.0,
+   "stated_in": "digits",
    "unit": "percent_of_pay",
    "basis": "month",
-   "source_rounding": 0.01,
    "status": "match",
    "computed": 7,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/national-insurance-law-1995/schedule-j/sign-1#total_employee_deduction_upper_band"
+   "answers": [
+    {
+     "il:statutes/national-insurance-law-1995/schedule-j/sign-1#total_employee_deduction_upper_band": "0.07"
+    }
    ],
    "conversion": "rate to percent",
-   "amounts": "from the rules"
+   "supplied": {}
   },
   {
    "case": "ni-rates-2025-02",
    "year": 2025,
    "kind": "contribution_rates",
    "output": "employee_health_full_rate",
-   "printed": 5.17,
+   "stated": 5.17,
+   "stated_in": "digits",
    "unit": "percent_of_pay",
    "basis": "month",
-   "source_rounding": 0.01,
    "status": "not_covered",
    "missing": "National Health Insurance Law §14(ב)(1) and §14(ו1), the health contribution rates"
   },
@@ -2060,10 +2443,10 @@
    "year": 2025,
    "kind": "contribution_rates",
    "output": "employee_total_full_rate",
-   "printed": 12.17,
+   "stated": 12.17,
+   "stated_in": "digits",
    "unit": "percent_of_pay",
    "basis": "month",
-   "source_rounding": 0.01,
    "status": "not_covered",
    "missing": "National Health Insurance Law §14(ב)(1) and §14(ו1), the employee's health contribution, and National Insurance Law §342(ג)(1), the employee's deduction"
   },
@@ -2072,10 +2455,10 @@
    "year": 2025,
    "kind": "contribution_rates",
    "output": "employer_national_insurance_reduced_rate",
-   "printed": 4.51,
+   "stated": 4.51,
+   "stated_in": "digits",
    "unit": "percent_of_pay",
    "basis": "month",
-   "source_rounding": 0.01,
    "status": "not_covered",
    "missing": "National Insurance Law §342(ב), the employer's own share of the contribution"
   },
@@ -2084,10 +2467,10 @@
    "year": 2025,
    "kind": "contribution_rates",
    "output": "employer_national_insurance_full_rate",
-   "printed": 7.6,
+   "stated": 7.6,
+   "stated_in": "digits",
    "unit": "percent_of_pay",
    "basis": "month",
-   "source_rounding": 0.01,
    "status": "not_covered",
    "missing": "National Insurance Law §342(ב), the employer's own share of the contribution"
   },
@@ -2096,202 +2479,220 @@
    "year": 2025,
    "kind": "contribution_bounds",
    "output": "maximum_income_for_contributions",
-   "printed": 50695,
+   "stated": 50695,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "match",
    "computed": 50695,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/national-insurance-law-1995/schedule-k/sign-1#employee_monthly_maximum_insurable_income"
+   "answers": [
+    {
+     "il:statutes/national-insurance-law-1995/schedule-k/sign-1#employee_monthly_maximum_insurable_income": "50695"
+    }
    ],
    "conversion": null,
-   "amounts": "supplied"
+   "supplied": {
+    "basic_amount_under_section_1_definition_paragraph_3": 10139
+   }
   },
   {
    "case": "ni-bounds-2025",
    "year": 2025,
    "kind": "contribution_bounds",
    "output": "reduced_rate_ceiling",
-   "printed": 7522,
+   "stated": 7522,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "not_covered",
-   "missing": "The rule for the reduced-rate ceiling in 2025, when the source defines it as 60% of a frozen average wage. National Insurance Law §334 is encoded from 2026.",
-   "engine_message": "derived `reduced_collection_bracket` has no formula version at 2025-01-01"
+   "missing": "The rule for the reduced-rate ceiling in 2025, when the source defines it as 60% of a frozen average wage. National Insurance Law §334 is encoded from 2026."
   },
   {
    "case": "child-allowance-by-order-2025",
    "year": 2025,
    "kind": "child_allowance_by_order",
    "output": "allowance_child_1",
-   "printed": 169,
+   "stated": 169,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "mismatch",
    "computed": 150,
    "difference": -19,
-   "within_source_rounding": false,
-   "rules": [
-    "il:statutes/national-insurance-law-1995/section-68#monthly_child_allowance_for_child"
+   "answers": [
+    {
+     "il:statutes/national-insurance-law-1995/section-68#monthly_child_allowance_for_child": "150"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules",
-   "known_gap": "nii-section-1-update-rule-not-encoded"
+   "supplied": {},
+   "gap": "nii-section-1-update-rule-not-encoded",
+   "explained": true
   },
   {
    "case": "child-allowance-by-order-2025",
    "year": 2025,
    "kind": "child_allowance_by_order",
    "output": "allowance_child_2",
-   "printed": 214,
+   "stated": 214,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "mismatch",
    "computed": 188,
    "difference": -26,
-   "within_source_rounding": false,
-   "rules": [
-    "il:statutes/national-insurance-law-1995/section-68#monthly_child_allowance_for_child"
+   "answers": [
+    {
+     "il:statutes/national-insurance-law-1995/section-68#monthly_child_allowance_for_child": "188"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules",
-   "known_gap": "nii-section-1-update-rule-not-encoded"
+   "supplied": {},
+   "gap": "nii-section-1-update-rule-not-encoded",
+   "explained": true
   },
   {
    "case": "child-allowance-by-order-2025",
    "year": 2025,
    "kind": "child_allowance_by_order",
    "output": "allowance_child_3",
-   "printed": 214,
+   "stated": 214,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "mismatch",
    "computed": 188,
    "difference": -26,
-   "within_source_rounding": false,
-   "rules": [
-    "il:statutes/national-insurance-law-1995/section-68#monthly_child_allowance_for_child"
+   "answers": [
+    {
+     "il:statutes/national-insurance-law-1995/section-68#monthly_child_allowance_for_child": "188"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules",
-   "known_gap": "nii-section-1-update-rule-not-encoded"
+   "supplied": {},
+   "gap": "nii-section-1-update-rule-not-encoded",
+   "explained": true
   },
   {
    "case": "child-allowance-by-order-2025",
    "year": 2025,
    "kind": "child_allowance_by_order",
    "output": "allowance_child_4",
-   "printed": 214,
+   "stated": 214,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "mismatch",
    "computed": 188,
    "difference": -26,
-   "within_source_rounding": false,
-   "rules": [
-    "il:statutes/national-insurance-law-1995/section-68#monthly_child_allowance_for_child"
+   "answers": [
+    {
+     "il:statutes/national-insurance-law-1995/section-68#monthly_child_allowance_for_child": "188"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules",
-   "known_gap": "nii-section-1-update-rule-not-encoded"
+   "supplied": {},
+   "gap": "nii-section-1-update-rule-not-encoded",
+   "explained": true
   },
   {
    "case": "child-allowance-by-order-2025",
    "year": 2025,
    "kind": "child_allowance_by_order",
    "output": "allowance_child_5",
-   "printed": 169,
+   "stated": 169,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "mismatch",
    "computed": 150,
    "difference": -19,
-   "within_source_rounding": false,
-   "rules": [
-    "il:statutes/national-insurance-law-1995/section-68#monthly_child_allowance_for_child"
+   "answers": [
+    {
+     "il:statutes/national-insurance-law-1995/section-68#monthly_child_allowance_for_child": "150"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules",
-   "known_gap": "nii-section-1-update-rule-not-encoded"
+   "supplied": {},
+   "gap": "nii-section-1-update-rule-not-encoded",
+   "explained": true
   },
   {
    "case": "child-allowance-by-order-2025",
    "year": 2025,
    "kind": "child_allowance_by_order",
    "output": "allowance_child_6",
-   "printed": 169,
+   "stated": 169,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "mismatch",
    "computed": 150,
    "difference": -19,
-   "within_source_rounding": false,
-   "rules": [
-    "il:statutes/national-insurance-law-1995/section-68#monthly_child_allowance_for_child"
+   "answers": [
+    {
+     "il:statutes/national-insurance-law-1995/section-68#monthly_child_allowance_for_child": "150"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules",
-   "known_gap": "nii-section-1-update-rule-not-encoded"
+   "supplied": {},
+   "gap": "nii-section-1-update-rule-not-encoded",
+   "explained": true
   },
   {
    "case": "child-allowance-by-order-2025",
    "year": 2025,
    "kind": "child_allowance_by_order",
    "output": "allowance_child_7_and_later",
-   "printed": 169,
+   "stated": 169,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "mismatch",
    "computed": 150,
    "difference": -19,
-   "within_source_rounding": false,
-   "rules": [
-    "il:statutes/national-insurance-law-1995/section-68#monthly_child_allowance_for_child"
+   "answers": [
+    {
+     "il:statutes/national-insurance-law-1995/section-68#monthly_child_allowance_for_child": "150"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules",
-   "known_gap": "nii-section-1-update-rule-not-encoded"
+   "supplied": {},
+   "gap": "nii-section-1-update-rule-not-encoded",
+   "explained": true
   },
   {
    "case": "child-allowance-supplement-2025",
    "year": 2025,
    "kind": "child_allowance_supplement",
    "output": "supplement_family_with_three_children",
-   "printed": 111,
+   "stated": 111,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "mismatch",
    "computed": 98,
    "difference": -13,
-   "within_source_rounding": false,
-   "rules": [
-    "il:statutes/national-insurance-law-1995/section-68#income_support_or_maintenance_child_allowance_supplement"
+   "answers": [
+    {
+     "il:statutes/national-insurance-law-1995/section-68#income_support_or_maintenance_child_allowance_supplement": "98"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules",
-   "known_gap": "nii-section-1-update-rule-not-encoded"
+   "supplied": {},
+   "gap": "nii-section-1-update-rule-not-encoded",
+   "explained": true
   },
   {
    "case": "child-allowance-supplement-2025",
    "year": 2025,
    "kind": "child_allowance_supplement",
    "output": "supplement_family_with_four_or_more_children",
-   "printed": 222,
+   "stated": 222,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "not_covered",
    "missing": "National Insurance Law §68(ג) added up over the third and fourth child"
   },
@@ -2300,48 +2701,56 @@
    "year": 2026,
    "kind": "child_credit_points",
    "output": "married_man_points",
-   "printed": 2.5,
+   "stated": 2.5,
+   "stated_in": "digits",
    "unit": "credit_points",
    "basis": "year",
-   "source_rounding": 0.25,
    "status": "match",
    "computed": 2.5,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/composed/worker-with-children-monthly-net-pipeline#child_1_credit_points_under_section_66_schedule"
+   "answers": [
+    {
+     "il:statutes/composed/worker-with-children-monthly-net-pipeline#child_1_credit_points_under_section_66_schedule": "2.5"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules"
+   "supplied": {
+    "child_is_in_birth_year": true,
+    "child_is_in_maturity_year": false
+   }
   },
   {
    "case": "il-2026-child-credit-points-birth-year",
    "year": 2026,
    "kind": "child_credit_points",
    "output": "married_woman_points",
-   "printed": 2.5,
+   "stated": 2.5,
+   "stated_in": "digits",
    "unit": "credit_points",
    "basis": "year",
-   "source_rounding": 0.25,
    "status": "match",
    "computed": 2.5,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/composed/worker-with-children-monthly-net-pipeline#child_1_credit_points_under_section_66_schedule"
+   "answers": [
+    {
+     "il:statutes/composed/worker-with-children-monthly-net-pipeline#child_1_credit_points_under_section_66_schedule": "2.5"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules"
+   "supplied": {
+    "child_is_in_birth_year": true,
+    "child_is_in_maturity_year": false
+   }
   },
   {
    "case": "il-2026-child-credit-points-birth-year",
    "year": 2026,
    "kind": "child_credit_points",
    "output": "married_man_points_value",
-   "printed": 605,
+   "stated": 605,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "not_covered",
    "missing": "Income Tax Ordinance §33א with §120א and §120ב, the value of a credit point in the year"
   },
@@ -2350,10 +2759,10 @@
    "year": 2026,
    "kind": "child_credit_points",
    "output": "married_woman_points_value",
-   "printed": 605,
+   "stated": 605,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "not_covered",
    "missing": "Income Tax Ordinance §33א with §120א and §120ב, the value of a credit point in the year"
   },
@@ -2362,48 +2771,56 @@
    "year": 2026,
    "kind": "child_credit_points",
    "output": "married_man_points",
-   "printed": 4.5,
+   "stated": 4.5,
+   "stated_in": "digits",
    "unit": "credit_points",
    "basis": "year",
-   "source_rounding": 0.25,
    "status": "match",
    "computed": 4.5,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/composed/worker-with-children-monthly-net-pipeline#child_1_credit_points_under_section_66_schedule"
+   "answers": [
+    {
+     "il:statutes/composed/worker-with-children-monthly-net-pipeline#child_1_credit_points_under_section_66_schedule": "4.5"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules"
+   "supplied": {
+    "child_is_in_birth_year": false,
+    "child_is_in_maturity_year": false
+   }
   },
   {
    "case": "il-2026-child-credit-points-age-1-2",
    "year": 2026,
    "kind": "child_credit_points",
    "output": "married_woman_points",
-   "printed": 4.5,
+   "stated": 4.5,
+   "stated_in": "digits",
    "unit": "credit_points",
    "basis": "year",
-   "source_rounding": 0.25,
    "status": "match",
    "computed": 4.5,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/composed/worker-with-children-monthly-net-pipeline#child_1_credit_points_under_section_66_schedule"
+   "answers": [
+    {
+     "il:statutes/composed/worker-with-children-monthly-net-pipeline#child_1_credit_points_under_section_66_schedule": "4.5"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules"
+   "supplied": {
+    "child_is_in_birth_year": false,
+    "child_is_in_maturity_year": false
+   }
   },
   {
    "case": "il-2026-child-credit-points-age-1-2",
    "year": 2026,
    "kind": "child_credit_points",
    "output": "married_man_points_value",
-   "printed": 1089,
+   "stated": 1089,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "not_covered",
    "missing": "Income Tax Ordinance §33א with §120א and §120ב, the value of a credit point in the year"
   },
@@ -2412,10 +2829,10 @@
    "year": 2026,
    "kind": "child_credit_points",
    "output": "married_woman_points_value",
-   "printed": 1089,
+   "stated": 1089,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "not_covered",
    "missing": "Income Tax Ordinance §33א with §120א and §120ב, the value of a credit point in the year"
   },
@@ -2424,48 +2841,56 @@
    "year": 2026,
    "kind": "child_credit_points",
    "output": "married_man_points",
-   "printed": 3.5,
+   "stated": 3.5,
+   "stated_in": "digits",
    "unit": "credit_points",
    "basis": "year",
-   "source_rounding": 0.25,
    "status": "match",
    "computed": 3.5,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/composed/worker-with-children-monthly-net-pipeline#child_1_credit_points_under_section_66_schedule"
+   "answers": [
+    {
+     "il:statutes/composed/worker-with-children-monthly-net-pipeline#child_1_credit_points_under_section_66_schedule": "3.5"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules"
+   "supplied": {
+    "child_is_in_birth_year": false,
+    "child_is_in_maturity_year": false
+   }
   },
   {
    "case": "il-2026-child-credit-points-age-3",
    "year": 2026,
    "kind": "child_credit_points",
    "output": "married_woman_points",
-   "printed": 3.5,
+   "stated": 3.5,
+   "stated_in": "digits",
    "unit": "credit_points",
    "basis": "year",
-   "source_rounding": 0.25,
    "status": "match",
    "computed": 3.5,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/composed/worker-with-children-monthly-net-pipeline#child_1_credit_points_under_section_66_schedule"
+   "answers": [
+    {
+     "il:statutes/composed/worker-with-children-monthly-net-pipeline#child_1_credit_points_under_section_66_schedule": "3.5"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules"
+   "supplied": {
+    "child_is_in_birth_year": false,
+    "child_is_in_maturity_year": false
+   }
   },
   {
    "case": "il-2026-child-credit-points-age-3",
    "year": 2026,
    "kind": "child_credit_points",
    "output": "married_man_points_value",
-   "printed": 847,
+   "stated": 847,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "not_covered",
    "missing": "Income Tax Ordinance §33א with §120א and §120ב, the value of a credit point in the year"
   },
@@ -2474,10 +2899,10 @@
    "year": 2026,
    "kind": "child_credit_points",
    "output": "married_woman_points_value",
-   "printed": 847,
+   "stated": 847,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "not_covered",
    "missing": "Income Tax Ordinance §33א with §120א and §120ב, the value of a credit point in the year"
   },
@@ -2486,48 +2911,56 @@
    "year": 2026,
    "kind": "child_credit_points",
    "output": "married_man_points",
-   "printed": 2.5,
+   "stated": 2.5,
+   "stated_in": "digits",
    "unit": "credit_points",
    "basis": "year",
-   "source_rounding": 0.25,
    "status": "match",
    "computed": 2.5,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/composed/worker-with-children-monthly-net-pipeline#child_1_credit_points_under_section_66_schedule"
+   "answers": [
+    {
+     "il:statutes/composed/worker-with-children-monthly-net-pipeline#child_1_credit_points_under_section_66_schedule": "2.5"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules"
+   "supplied": {
+    "child_is_in_birth_year": false,
+    "child_is_in_maturity_year": false
+   }
   },
   {
    "case": "il-2026-child-credit-points-age-4-5",
    "year": 2026,
    "kind": "child_credit_points",
    "output": "married_woman_points",
-   "printed": 2.5,
+   "stated": 2.5,
+   "stated_in": "digits",
    "unit": "credit_points",
    "basis": "year",
-   "source_rounding": 0.25,
    "status": "match",
    "computed": 2.5,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/composed/worker-with-children-monthly-net-pipeline#child_1_credit_points_under_section_66_schedule"
+   "answers": [
+    {
+     "il:statutes/composed/worker-with-children-monthly-net-pipeline#child_1_credit_points_under_section_66_schedule": "2.5"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules"
+   "supplied": {
+    "child_is_in_birth_year": false,
+    "child_is_in_maturity_year": false
+   }
   },
   {
    "case": "il-2026-child-credit-points-age-4-5",
    "year": 2026,
    "kind": "child_credit_points",
    "output": "married_man_points_value",
-   "printed": 605,
+   "stated": 605,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "not_covered",
    "missing": "Income Tax Ordinance §33א with §120א and §120ב, the value of a credit point in the year"
   },
@@ -2536,10 +2969,10 @@
    "year": 2026,
    "kind": "child_credit_points",
    "output": "married_woman_points_value",
-   "printed": 605,
+   "stated": 605,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "not_covered",
    "missing": "Income Tax Ordinance §33א with §120א and §120ב, the value of a credit point in the year"
   },
@@ -2548,48 +2981,56 @@
    "year": 2026,
    "kind": "child_credit_points",
    "output": "married_man_points",
-   "printed": 1,
+   "stated": 1,
+   "stated_in": "digits",
    "unit": "credit_points",
    "basis": "year",
-   "source_rounding": 0.25,
    "status": "match",
    "computed": 1,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/composed/worker-with-children-monthly-net-pipeline#child_1_credit_points_under_section_66_schedule"
+   "answers": [
+    {
+     "il:statutes/composed/worker-with-children-monthly-net-pipeline#child_1_credit_points_under_section_66_schedule": "1"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules"
+   "supplied": {
+    "child_is_in_birth_year": false,
+    "child_is_in_maturity_year": false
+   }
   },
   {
    "case": "il-2026-child-credit-points-age-6-17",
    "year": 2026,
    "kind": "child_credit_points",
    "output": "married_woman_points",
-   "printed": 2,
+   "stated": 2,
+   "stated_in": "digits",
    "unit": "credit_points",
    "basis": "year",
-   "source_rounding": 0.25,
    "status": "match",
    "computed": 2,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/composed/worker-with-children-monthly-net-pipeline#child_1_credit_points_under_section_66_schedule"
+   "answers": [
+    {
+     "il:statutes/composed/worker-with-children-monthly-net-pipeline#child_1_credit_points_under_section_66_schedule": "2"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules"
+   "supplied": {
+    "child_is_in_birth_year": false,
+    "child_is_in_maturity_year": false
+   }
   },
   {
    "case": "il-2026-child-credit-points-age-6-17",
    "year": 2026,
    "kind": "child_credit_points",
    "output": "married_man_points_value",
-   "printed": 242,
+   "stated": 242,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "not_covered",
    "missing": "Income Tax Ordinance §33א with §120א and §120ב, the value of a credit point in the year"
   },
@@ -2598,10 +3039,10 @@
    "year": 2026,
    "kind": "child_credit_points",
    "output": "married_woman_points_value",
-   "printed": 484,
+   "stated": 484,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "not_covered",
    "missing": "Income Tax Ordinance §33א with §120א and §120ב, the value of a credit point in the year"
   },
@@ -2610,48 +3051,56 @@
    "year": 2026,
    "kind": "child_credit_points",
    "output": "married_man_points",
-   "printed": 0,
+   "stated": 0,
+   "stated_in": "digits",
    "unit": "credit_points",
    "basis": "year",
-   "source_rounding": 0.25,
    "status": "match",
    "computed": 0,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/composed/worker-with-children-monthly-net-pipeline#child_1_credit_points_under_section_66_schedule"
+   "answers": [
+    {
+     "il:statutes/composed/worker-with-children-monthly-net-pipeline#child_1_credit_points_under_section_66_schedule": "0"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules"
+   "supplied": {
+    "child_is_in_birth_year": false,
+    "child_is_in_maturity_year": true
+   }
   },
   {
    "case": "il-2026-child-credit-points-age-18",
    "year": 2026,
    "kind": "child_credit_points",
    "output": "married_woman_points",
-   "printed": 0.5,
+   "stated": 0.5,
+   "stated_in": "digits",
    "unit": "credit_points",
    "basis": "year",
-   "source_rounding": 0.25,
    "status": "match",
    "computed": 0.5,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/composed/worker-with-children-monthly-net-pipeline#child_1_credit_points_under_section_66_schedule"
+   "answers": [
+    {
+     "il:statutes/composed/worker-with-children-monthly-net-pipeline#child_1_credit_points_under_section_66_schedule": "0.5"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules"
+   "supplied": {
+    "child_is_in_birth_year": false,
+    "child_is_in_maturity_year": true
+   }
   },
   {
    "case": "il-2026-child-credit-points-age-18",
    "year": 2026,
    "kind": "child_credit_points",
    "output": "married_man_points_value",
-   "printed": 0,
+   "stated": 0,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "not_covered",
    "missing": "Income Tax Ordinance §33א with §120א and §120ב, the value of a credit point in the year"
   },
@@ -2660,10 +3109,10 @@
    "year": 2026,
    "kind": "child_credit_points",
    "output": "married_woman_points_value",
-   "printed": 121,
+   "stated": 121,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "not_covered",
    "missing": "Income Tax Ordinance §33א with §120א and §120ב, the value of a credit point in the year"
   },
@@ -2672,387 +3121,411 @@
    "year": 2026,
    "kind": "monthly_income_tax",
    "output": "income_tax_before_credits",
-   "printed": 701,
+   "stated": 701,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "match",
    "computed": 701,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/income-tax-ordinance/section-121#income_tax",
-    "il:statutes/income-tax-ordinance/section-121b#total_additional_tax"
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-121#income_tax": "8412",
+     "il:statutes/income-tax-ordinance/section-121b#total_additional_tax": "0"
+    }
    ],
    "conversion": "sum of the two rules, year to month",
-   "amounts": "from the rules"
+   "supplied": {}
   },
   {
    "case": "il-2026-monthly-10060",
    "year": 2026,
    "kind": "monthly_income_tax",
    "output": "income_tax_before_credits",
-   "printed": 1128,
+   "stated": 1128,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "match",
    "computed": 1128,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/income-tax-ordinance/section-121#income_tax",
-    "il:statutes/income-tax-ordinance/section-121b#total_additional_tax"
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-121#income_tax": "13536",
+     "il:statutes/income-tax-ordinance/section-121b#total_additional_tax": "0"
+    }
    ],
    "conversion": "sum of the two rules, year to month",
-   "amounts": "from the rules"
+   "supplied": {}
   },
   {
    "case": "il-2026-monthly-19000",
    "year": 2026,
    "kind": "monthly_income_tax",
    "output": "income_tax_before_credits",
-   "printed": 2916,
+   "stated": 2916,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "match",
    "computed": 2916,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/income-tax-ordinance/section-121#income_tax",
-    "il:statutes/income-tax-ordinance/section-121b#total_additional_tax"
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-121#income_tax": "34992",
+     "il:statutes/income-tax-ordinance/section-121b#total_additional_tax": "0"
+    }
    ],
    "conversion": "sum of the two rules, year to month",
-   "amounts": "from the rules"
+   "supplied": {}
   },
   {
    "case": "il-2026-monthly-25100",
    "year": 2026,
    "kind": "monthly_income_tax",
    "output": "income_tax_before_credits",
-   "printed": 4807,
+   "stated": 4807,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "match",
    "computed": 4807,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/income-tax-ordinance/section-121#income_tax",
-    "il:statutes/income-tax-ordinance/section-121b#total_additional_tax"
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-121#income_tax": "57684",
+     "il:statutes/income-tax-ordinance/section-121b#total_additional_tax": "0"
+    }
    ],
    "conversion": "sum of the two rules, year to month",
-   "amounts": "from the rules"
+   "supplied": {}
   },
   {
    "case": "il-2026-monthly-46690",
    "year": 2026,
    "kind": "monthly_income_tax",
    "output": "income_tax_before_credits",
-   "printed": 12364,
+   "stated": 12364,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "match",
    "computed": 12363.5,
    "difference": -0.5,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/income-tax-ordinance/section-121#income_tax",
-    "il:statutes/income-tax-ordinance/section-121b#total_additional_tax"
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-121#income_tax": "148362",
+     "il:statutes/income-tax-ordinance/section-121b#total_additional_tax": "0"
+    }
    ],
    "conversion": "sum of the two rules, year to month",
-   "amounts": "from the rules"
+   "supplied": {}
   },
   {
    "case": "il-2026-monthly-60130",
    "year": 2026,
    "kind": "monthly_income_tax",
    "output": "income_tax_before_credits",
-   "printed": 18680,
+   "stated": 18680,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "mismatch",
    "computed": 18884.2,
    "difference": 204.2,
-   "within_source_rounding": false,
-   "rules": [
-    "il:statutes/income-tax-ordinance/section-121#income_tax",
-    "il:statutes/income-tax-ordinance/section-121b#total_additional_tax"
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-121#income_tax": "224163.6",
+     "il:statutes/income-tax-ordinance/section-121b#total_additional_tax": "2446.8"
+    }
    ],
    "conversion": "sum of the two rules, year to month",
-   "amounts": "from the rules",
-   "known_gap": "additional-tax-threshold-is-the-statute-s-nominal-figure"
+   "supplied": {},
+   "gap": "additional-tax-threshold-is-the-statute-s-nominal-figure",
+   "explained": true
   },
   {
    "case": "il-2026-monthly-ric-6248",
    "year": 2026,
    "kind": "monthly_income_tax",
    "output": "income_tax_before_credits",
-   "printed": 624.8,
+   "stated": 624.8,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 0.1,
    "status": "match",
    "computed": 624.8,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/income-tax-ordinance/section-121#income_tax",
-    "il:statutes/income-tax-ordinance/section-121b#total_additional_tax"
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-121#income_tax": "7497.6",
+     "il:statutes/income-tax-ordinance/section-121b#total_additional_tax": "0"
+    }
    ],
    "conversion": "sum of the two rules, year to month",
-   "amounts": "from the rules"
+   "supplied": {}
   },
   {
    "case": "il-2026-monthly-ric-12496",
    "year": 2026,
    "kind": "monthly_income_tax",
    "output": "income_tax_before_credits",
-   "printed": 1615.2,
+   "stated": 1615.2,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 0.1,
    "status": "match",
    "computed": 1615.2,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/income-tax-ordinance/section-121#income_tax",
-    "il:statutes/income-tax-ordinance/section-121b#total_additional_tax"
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-121#income_tax": "19382.4",
+     "il:statutes/income-tax-ordinance/section-121b#total_additional_tax": "0"
+    }
    ],
    "conversion": "sum of the two rules, year to month",
-   "amounts": "from the rules"
+   "supplied": {}
   },
   {
    "case": "il-2026-monthly-ric-14349",
    "year": 2026,
    "kind": "monthly_income_tax",
    "output": "income_tax_before_credits",
-   "printed": 1985.8,
+   "stated": 1985.8,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 0.1,
    "status": "match",
    "computed": 1985.8,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/income-tax-ordinance/section-121#income_tax",
-    "il:statutes/income-tax-ordinance/section-121b#total_additional_tax"
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-121#income_tax": "23829.6",
+     "il:statutes/income-tax-ordinance/section-121b#total_additional_tax": "0"
+    }
    ],
    "conversion": "sum of the two rules, year to month",
-   "amounts": "from the rules"
+   "supplied": {}
   },
   {
    "case": "il-2026-monthly-ric-16150",
    "year": 2026,
    "kind": "monthly_income_tax",
    "output": "income_tax_before_credits",
-   "printed": 2346.0,
+   "stated": 2346.0,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 0.1,
    "status": "match",
    "computed": 2346,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/income-tax-ordinance/section-121#income_tax",
-    "il:statutes/income-tax-ordinance/section-121b#total_additional_tax"
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-121#income_tax": "28152",
+     "il:statutes/income-tax-ordinance/section-121b#total_additional_tax": "0"
+    }
    ],
    "conversion": "sum of the two rules, year to month",
-   "amounts": "from the rules"
+   "supplied": {}
   },
   {
    "case": "il-2026-monthly-ric-20625",
    "year": 2026,
    "kind": "monthly_income_tax",
    "output": "income_tax_before_credits",
-   "printed": 3419.8,
+   "stated": 3419.8,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 0.1,
    "status": "match",
    "computed": 3419.75,
    "difference": -0.05,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/income-tax-ordinance/section-121#income_tax",
-    "il:statutes/income-tax-ordinance/section-121b#total_additional_tax"
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-121#income_tax": "41037",
+     "il:statutes/income-tax-ordinance/section-121b#total_additional_tax": "0"
+    }
    ],
    "conversion": "sum of the two rules, year to month",
-   "amounts": "from the rules"
+   "supplied": {}
   },
   {
    "case": "il-2026-monthly-ric-25100",
    "year": 2026,
    "kind": "monthly_income_tax",
    "output": "income_tax_before_credits",
-   "printed": 4807.0,
+   "stated": 4807.0,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 0.1,
    "status": "match",
    "computed": 4807,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/income-tax-ordinance/section-121#income_tax",
-    "il:statutes/income-tax-ordinance/section-121b#total_additional_tax"
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-121#income_tax": "57684",
+     "il:statutes/income-tax-ordinance/section-121b#total_additional_tax": "0"
+    }
    ],
    "conversion": "sum of the two rules, year to month",
-   "amounts": "from the rules"
+   "supplied": {}
   },
   {
    "case": "il-2026-monthly-ric-28698",
    "year": 2026,
    "kind": "monthly_income_tax",
    "output": "income_tax_before_credits",
-   "printed": 6066.3,
+   "stated": 6066.3,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 0.1,
    "status": "match",
    "computed": 6066.3,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/income-tax-ordinance/section-121#income_tax",
-    "il:statutes/income-tax-ordinance/section-121b#total_additional_tax"
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-121#income_tax": "72795.6",
+     "il:statutes/income-tax-ordinance/section-121b#total_additional_tax": "0"
+    }
    ],
    "conversion": "sum of the two rules, year to month",
-   "amounts": "from the rules"
+   "supplied": {}
   },
   {
    "case": "il-2026-example-8000-man",
    "year": 2026,
    "kind": "monthly_income_tax_with_credits",
    "output": "income_tax_before_credits",
-   "printed": 839.6,
+   "stated": 839.6,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 0.1,
    "status": "match",
    "computed": 839.6,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/income-tax-ordinance/section-121#income_tax",
-    "il:statutes/income-tax-ordinance/section-121b#total_additional_tax"
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-121#income_tax": "10075.2",
+     "il:statutes/income-tax-ordinance/section-121b#total_additional_tax": "0"
+    }
    ],
    "conversion": "sum of the two rules, year to month",
-   "amounts": "from the rules"
+   "supplied": {}
   },
   {
    "case": "il-2026-example-8000-man",
    "year": 2026,
    "kind": "monthly_income_tax_with_credits",
    "output": "basic_credit_points",
-   "printed": 2.25,
+   "stated": 2.25,
+   "stated_in": "digits",
    "unit": "credit_points",
    "basis": "year",
-   "source_rounding": 0.25,
    "status": "match",
    "computed": 2.25,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/composed/worker-with-children-monthly-net-pipeline#annual_credit_points"
+   "answers": [
+    {
+     "il:statutes/composed/worker-with-children-monthly-net-pipeline#annual_credit_points": "2.25"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules"
+   "supplied": {}
   },
   {
    "case": "il-2026-example-8000-man",
    "year": 2026,
    "kind": "monthly_income_tax_with_credits",
    "output": "income_tax_after_credits",
-   "printed": 295.1,
+   "stated": 295.1,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 0.1,
    "status": "match",
    "computed": 295.1,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/composed/worker-with-children-monthly-net-pipeline#annual_income_tax_after_credits_ils"
+   "answers": [
+    {
+     "il:statutes/composed/worker-with-children-monthly-net-pipeline#annual_income_tax_after_credits_ils": "3541.2"
+    }
    ],
    "conversion": "year to month",
-   "amounts": "supplied"
+   "supplied": {
+    "credit_point_value_for_tax_year_ils": 2904
+   }
   },
   {
    "case": "il-2026-example-8000-woman",
    "year": 2026,
    "kind": "monthly_income_tax_with_credits",
    "output": "income_tax_before_credits",
-   "printed": 839.6,
+   "stated": 839.6,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 0.1,
    "status": "match",
    "computed": 839.6,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/income-tax-ordinance/section-121#income_tax",
-    "il:statutes/income-tax-ordinance/section-121b#total_additional_tax"
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-121#income_tax": "10075.2",
+     "il:statutes/income-tax-ordinance/section-121b#total_additional_tax": "0"
+    }
    ],
    "conversion": "sum of the two rules, year to month",
-   "amounts": "from the rules"
+   "supplied": {}
   },
   {
    "case": "il-2026-example-8000-woman",
    "year": 2026,
    "kind": "monthly_income_tax_with_credits",
    "output": "woman_points",
-   "printed": 0.5,
+   "stated": 0.5,
+   "stated_in": "words",
    "unit": "credit_points",
    "basis": "year",
-   "source_rounding": 0.25,
    "status": "match",
    "computed": 0.5,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/income-tax-ordinance/section-36a#tax_credit_points_for_woman"
+   "answers": [
+    {
+     "il:statutes/income-tax-ordinance/section-36a#tax_credit_points_for_woman": "0.5"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules"
+   "supplied": {}
   },
   {
    "case": "il-2026-example-8000-woman",
    "year": 2026,
    "kind": "monthly_income_tax_with_credits",
    "output": "income_tax_after_credits",
-   "printed": 174.1,
+   "stated": 174.1,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 0.1,
    "status": "match",
    "computed": 174.1,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/composed/worker-with-children-monthly-net-pipeline#annual_income_tax_after_credits_ils"
+   "answers": [
+    {
+     "il:statutes/composed/worker-with-children-monthly-net-pipeline#annual_income_tax_after_credits_ils": "2089.2"
+    }
    ],
    "conversion": "year to month",
-   "amounts": "supplied"
+   "supplied": {
+    "credit_point_value_for_tax_year_ils": 2904
+   }
   },
   {
    "case": "il-2026-reserve-duty-credit-points-110-days",
    "year": 2026,
    "kind": "reserve_duty_credit_points",
    "output": "reserve_duty_points",
-   "printed": 4,
+   "stated": 4,
+   "stated_in": "digits",
    "unit": "credit_points",
    "basis": "year",
-   "source_rounding": 0.25,
    "status": "not_covered",
    "missing": "Income Tax Ordinance §39ב, credit points for reserve duty as a combat soldier"
   },
@@ -3061,10 +3534,10 @@
    "year": 2026,
    "kind": "employee_contributions",
    "output": "employee_national_insurance_and_health_contributions",
-   "printed": 128.1,
+   "stated": 128.1,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 0.01,
    "status": "not_covered",
    "missing": "National Health Insurance Law §14(ב)(1) and §14(ו1), the employee's health contribution, and National Insurance Law §342(ג)(1), the employee's deduction"
   },
@@ -3073,10 +3546,10 @@
    "year": 2026,
    "kind": "employee_contributions",
    "output": "employee_national_insurance_and_health_contributions",
-   "printed": 328.92,
+   "stated": 328.92,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 0.01,
    "status": "not_covered",
    "missing": "National Health Insurance Law §14(ב)(1) and §14(ו1), the employee's health contribution, and National Insurance Law §342(ג)(1), the employee's deduction"
   },
@@ -3085,10 +3558,10 @@
    "year": 2026,
    "kind": "employee_contributions",
    "output": "employee_national_insurance_and_health_contributions",
-   "printed": 329.04,
+   "stated": 329.04,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 0.01,
    "status": "not_covered",
    "missing": "National Health Insurance Law §14(ב)(1) and §14(ו1), the employee's health contribution, and National Insurance Law §342(ג)(1), the employee's deduction"
   },
@@ -3097,10 +3570,10 @@
    "year": 2026,
    "kind": "employee_contributions",
    "output": "employee_national_insurance_and_health_contributions",
-   "printed": 608.46,
+   "stated": 608.46,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 0.01,
    "status": "not_covered",
    "missing": "National Health Insurance Law §14(ב)(1) and §14(ו1), the employee's health contribution, and National Insurance Law §342(ג)(1), the employee's deduction"
   },
@@ -3109,10 +3582,10 @@
    "year": 2026,
    "kind": "employee_contributions",
    "output": "employee_national_insurance_and_health_contributions",
-   "printed": 1825,
+   "stated": 1825,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "not_covered",
    "missing": "National Health Insurance Law §14(ב)(1) and §14(ו1), the employee's health contribution, and National Insurance Law §342(ג)(1), the employee's deduction"
   },
@@ -3121,10 +3594,10 @@
    "year": 2026,
    "kind": "employee_contributions",
    "output": "employee_national_insurance_and_health_contributions",
-   "printed": 5709,
+   "stated": 5709,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "not_covered",
    "missing": "National Health Insurance Law §14(ב)(1) and §14(ו1), the employee's health contribution, and National Insurance Law §342(ג)(1), the employee's deduction"
   },
@@ -3133,10 +3606,10 @@
    "year": 2026,
    "kind": "employee_contributions",
    "output": "employee_national_insurance_and_health_contributions",
-   "printed": 5709,
+   "stated": 5709,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "not_covered",
    "missing": "National Health Insurance Law §14(ב)(1) and §14(ו1), the employee's health contribution, and National Insurance Law §342(ג)(1), the employee's deduction"
   },
@@ -3145,29 +3618,30 @@
    "year": 2026,
    "kind": "contribution_rates",
    "output": "employee_national_insurance_reduced_rate",
-   "printed": 1.04,
+   "stated": 1.04,
+   "stated_in": "digits",
    "unit": "percent_of_pay",
    "basis": "month",
-   "source_rounding": 0.01,
    "status": "match",
    "computed": 1.04,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/national-insurance-law-1995/schedule-j/sign-1#total_employee_deduction_within_reduced_band"
+   "answers": [
+    {
+     "il:statutes/national-insurance-law-1995/schedule-j/sign-1#total_employee_deduction_within_reduced_band": "0.0104"
+    }
    ],
    "conversion": "rate to percent",
-   "amounts": "from the rules"
+   "supplied": {}
   },
   {
    "case": "ni-rates-2026",
    "year": 2026,
    "kind": "contribution_rates",
    "output": "employee_health_reduced_rate",
-   "printed": 3.23,
+   "stated": 3.23,
+   "stated_in": "digits",
    "unit": "percent_of_pay",
    "basis": "month",
-   "source_rounding": 0.01,
    "status": "not_covered",
    "missing": "National Health Insurance Law §14(ב)(1) and §14(ו1), the health contribution rates"
   },
@@ -3176,10 +3650,10 @@
    "year": 2026,
    "kind": "contribution_rates",
    "output": "employee_total_reduced_rate",
-   "printed": 4.27,
+   "stated": 4.27,
+   "stated_in": "digits",
    "unit": "percent_of_pay",
    "basis": "month",
-   "source_rounding": 0.01,
    "status": "not_covered",
    "missing": "National Health Insurance Law §14(ב)(1) and §14(ו1), the employee's health contribution, and National Insurance Law §342(ג)(1), the employee's deduction"
   },
@@ -3188,29 +3662,30 @@
    "year": 2026,
    "kind": "contribution_rates",
    "output": "employee_national_insurance_full_rate",
-   "printed": 7.0,
+   "stated": 7.0,
+   "stated_in": "digits",
    "unit": "percent_of_pay",
    "basis": "month",
-   "source_rounding": 0.01,
    "status": "match",
    "computed": 7,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/national-insurance-law-1995/schedule-j/sign-1#total_employee_deduction_upper_band"
+   "answers": [
+    {
+     "il:statutes/national-insurance-law-1995/schedule-j/sign-1#total_employee_deduction_upper_band": "0.07"
+    }
    ],
    "conversion": "rate to percent",
-   "amounts": "from the rules"
+   "supplied": {}
   },
   {
    "case": "ni-rates-2026",
    "year": 2026,
    "kind": "contribution_rates",
    "output": "employee_health_full_rate",
-   "printed": 5.17,
+   "stated": 5.17,
+   "stated_in": "digits",
    "unit": "percent_of_pay",
    "basis": "month",
-   "source_rounding": 0.01,
    "status": "not_covered",
    "missing": "National Health Insurance Law §14(ב)(1) and §14(ו1), the health contribution rates"
   },
@@ -3219,10 +3694,10 @@
    "year": 2026,
    "kind": "contribution_rates",
    "output": "employee_total_full_rate",
-   "printed": 12.17,
+   "stated": 12.17,
+   "stated_in": "digits",
    "unit": "percent_of_pay",
    "basis": "month",
-   "source_rounding": 0.01,
    "status": "not_covered",
    "missing": "National Health Insurance Law §14(ב)(1) and §14(ו1), the employee's health contribution, and National Insurance Law §342(ג)(1), the employee's deduction"
   },
@@ -3231,10 +3706,10 @@
    "year": 2026,
    "kind": "contribution_rates",
    "output": "employer_national_insurance_reduced_rate",
-   "printed": 4.51,
+   "stated": 4.51,
+   "stated_in": "digits",
    "unit": "percent_of_pay",
    "basis": "month",
-   "source_rounding": 0.01,
    "status": "not_covered",
    "missing": "National Insurance Law §342(ב), the employer's own share of the contribution"
   },
@@ -3243,10 +3718,10 @@
    "year": 2026,
    "kind": "contribution_rates",
    "output": "employer_national_insurance_full_rate",
-   "printed": 7.6,
+   "stated": 7.6,
+   "stated_in": "digits",
    "unit": "percent_of_pay",
    "basis": "month",
-   "source_rounding": 0.01,
    "status": "not_covered",
    "missing": "National Insurance Law §342(ב), the employer's own share of the contribution"
   },
@@ -3255,209 +3730,233 @@
    "year": 2026,
    "kind": "contribution_bounds",
    "output": "maximum_income_for_contributions",
-   "printed": 51910,
+   "stated": 51910,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "match",
    "computed": 51910,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/national-insurance-law-1995/schedule-k/sign-1#employee_monthly_maximum_insurable_income"
+   "answers": [
+    {
+     "il:statutes/national-insurance-law-1995/schedule-k/sign-1#employee_monthly_maximum_insurable_income": "51910"
+    }
    ],
    "conversion": null,
-   "amounts": "supplied"
+   "supplied": {
+    "basic_amount_under_section_1_definition_paragraph_3": 10382
+   }
   },
   {
    "case": "ni-bounds-2026",
    "year": 2026,
    "kind": "contribution_bounds",
    "output": "reduced_rate_ceiling",
-   "printed": 7703,
+   "stated": 7703,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "mismatch",
    "computed": 7699.5939,
    "difference": -3.4061,
-   "within_source_rounding": false,
-   "rules": [
-    "il:statutes/national-insurance-law-1995/section-334#reduced_collection_bracket"
+   "answers": [
+    {
+     "il:statutes/national-insurance-law-1995/section-334#reduced_collection_bracket": "7699.5939424395499758181660221"
+    }
    ],
    "conversion": null,
-   "amounts": "supplied",
-   "known_gap": "nii-section-334-published-ceiling-uses-a-rounded-rise"
+   "supplied": {
+    "price_index_last_published_before_january_first": 103.6,
+    "price_index_last_published_before_previous_january_first": 101.210428215529
+   },
+   "gap": "nii-section-334-ceiling-differs-from-the-published-figure",
+   "explained": false
   },
   {
    "case": "child-allowance-by-order-2026",
    "year": 2026,
    "kind": "child_allowance_by_order",
    "output": "allowance_child_1",
-   "printed": 173,
+   "stated": 173,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "mismatch",
    "computed": 150,
    "difference": -23,
-   "within_source_rounding": false,
-   "rules": [
-    "il:statutes/national-insurance-law-1995/section-68#monthly_child_allowance_for_child"
+   "answers": [
+    {
+     "il:statutes/national-insurance-law-1995/section-68#monthly_child_allowance_for_child": "150"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules",
-   "known_gap": "nii-section-1-update-rule-not-encoded"
+   "supplied": {},
+   "gap": "nii-section-1-update-rule-not-encoded",
+   "explained": true
   },
   {
    "case": "child-allowance-by-order-2026",
    "year": 2026,
    "kind": "child_allowance_by_order",
    "output": "allowance_child_2",
-   "printed": 219,
+   "stated": 219,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "mismatch",
    "computed": 188,
    "difference": -31,
-   "within_source_rounding": false,
-   "rules": [
-    "il:statutes/national-insurance-law-1995/section-68#monthly_child_allowance_for_child"
+   "answers": [
+    {
+     "il:statutes/national-insurance-law-1995/section-68#monthly_child_allowance_for_child": "188"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules",
-   "known_gap": "nii-section-1-update-rule-not-encoded"
+   "supplied": {},
+   "gap": "nii-section-1-update-rule-not-encoded",
+   "explained": true
   },
   {
    "case": "child-allowance-by-order-2026",
    "year": 2026,
    "kind": "child_allowance_by_order",
    "output": "allowance_child_3",
-   "printed": 219,
+   "stated": 219,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "mismatch",
    "computed": 188,
    "difference": -31,
-   "within_source_rounding": false,
-   "rules": [
-    "il:statutes/national-insurance-law-1995/section-68#monthly_child_allowance_for_child"
+   "answers": [
+    {
+     "il:statutes/national-insurance-law-1995/section-68#monthly_child_allowance_for_child": "188"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules",
-   "known_gap": "nii-section-1-update-rule-not-encoded"
+   "supplied": {},
+   "gap": "nii-section-1-update-rule-not-encoded",
+   "explained": true
   },
   {
    "case": "child-allowance-by-order-2026",
    "year": 2026,
    "kind": "child_allowance_by_order",
    "output": "allowance_child_4",
-   "printed": 219,
+   "stated": 219,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "mismatch",
    "computed": 188,
    "difference": -31,
-   "within_source_rounding": false,
-   "rules": [
-    "il:statutes/national-insurance-law-1995/section-68#monthly_child_allowance_for_child"
+   "answers": [
+    {
+     "il:statutes/national-insurance-law-1995/section-68#monthly_child_allowance_for_child": "188"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules",
-   "known_gap": "nii-section-1-update-rule-not-encoded"
+   "supplied": {},
+   "gap": "nii-section-1-update-rule-not-encoded",
+   "explained": true
   },
   {
    "case": "child-allowance-by-order-2026",
    "year": 2026,
    "kind": "child_allowance_by_order",
    "output": "allowance_child_5",
-   "printed": 173,
+   "stated": 173,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "mismatch",
    "computed": 150,
    "difference": -23,
-   "within_source_rounding": false,
-   "rules": [
-    "il:statutes/national-insurance-law-1995/section-68#monthly_child_allowance_for_child"
+   "answers": [
+    {
+     "il:statutes/national-insurance-law-1995/section-68#monthly_child_allowance_for_child": "150"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules",
-   "known_gap": "nii-section-1-update-rule-not-encoded"
+   "supplied": {},
+   "gap": "nii-section-1-update-rule-not-encoded",
+   "explained": true
   },
   {
    "case": "child-allowance-by-order-2026",
    "year": 2026,
    "kind": "child_allowance_by_order",
    "output": "allowance_child_6",
-   "printed": 173,
+   "stated": 173,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "mismatch",
    "computed": 150,
    "difference": -23,
-   "within_source_rounding": false,
-   "rules": [
-    "il:statutes/national-insurance-law-1995/section-68#monthly_child_allowance_for_child"
+   "answers": [
+    {
+     "il:statutes/national-insurance-law-1995/section-68#monthly_child_allowance_for_child": "150"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules",
-   "known_gap": "nii-section-1-update-rule-not-encoded"
+   "supplied": {},
+   "gap": "nii-section-1-update-rule-not-encoded",
+   "explained": true
   },
   {
    "case": "child-allowance-by-order-2026",
    "year": 2026,
    "kind": "child_allowance_by_order",
    "output": "allowance_child_7_and_later",
-   "printed": 173,
+   "stated": 173,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "mismatch",
    "computed": 150,
    "difference": -23,
-   "within_source_rounding": false,
-   "rules": [
-    "il:statutes/national-insurance-law-1995/section-68#monthly_child_allowance_for_child"
+   "answers": [
+    {
+     "il:statutes/national-insurance-law-1995/section-68#monthly_child_allowance_for_child": "150"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules",
-   "known_gap": "nii-section-1-update-rule-not-encoded"
+   "supplied": {},
+   "gap": "nii-section-1-update-rule-not-encoded",
+   "explained": true
   },
   {
    "case": "child-allowance-supplement-2026",
    "year": 2026,
    "kind": "child_allowance_supplement",
    "output": "supplement_family_with_three_children",
-   "printed": 113,
+   "stated": 113,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "mismatch",
    "computed": 98,
    "difference": -15,
-   "within_source_rounding": false,
-   "rules": [
-    "il:statutes/national-insurance-law-1995/section-68#income_support_or_maintenance_child_allowance_supplement"
+   "answers": [
+    {
+     "il:statutes/national-insurance-law-1995/section-68#income_support_or_maintenance_child_allowance_supplement": "98"
+    }
    ],
    "conversion": null,
-   "amounts": "from the rules",
-   "known_gap": "nii-section-1-update-rule-not-encoded"
+   "supplied": {},
+   "gap": "nii-section-1-update-rule-not-encoded",
+   "explained": true
   },
   {
    "case": "child-allowance-supplement-2026",
    "year": 2026,
    "kind": "child_allowance_supplement",
    "output": "supplement_family_with_four_or_more_children",
-   "printed": 226,
+   "stated": 226,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "not_covered",
    "missing": "National Insurance Law §68(ג) added up over the third and fourth child"
   },
@@ -3466,48 +3965,56 @@
    "year": 2026,
    "kind": "child_allowance_family_total",
    "output": "family_child_allowance",
-   "printed": 173,
+   "stated": 173,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "match",
    "computed": 173,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/composed/worker-with-children-monthly-net-pipeline#monthly_child_allowance_ils"
+   "answers": [
+    {
+     "il:statutes/composed/worker-with-children-monthly-net-pipeline#monthly_child_allowance_ils": "173"
+    }
    ],
    "conversion": null,
-   "amounts": "supplied"
+   "supplied": {
+    "current_basic_amount_first_and_fifth_plus_ils": 173,
+    "current_basic_amount_second_third_fourth_ils": 219
+   }
   },
   {
    "case": "child-allowance-calculator-2026-n2",
    "year": 2026,
    "kind": "child_allowance_family_total",
    "output": "family_child_allowance",
-   "printed": 392,
+   "stated": 392,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "match",
    "computed": 392,
    "difference": 0,
-   "within_source_rounding": true,
-   "rules": [
-    "il:statutes/composed/worker-with-children-monthly-net-pipeline#monthly_child_allowance_ils"
+   "answers": [
+    {
+     "il:statutes/composed/worker-with-children-monthly-net-pipeline#monthly_child_allowance_ils": "392"
+    }
    ],
    "conversion": null,
-   "amounts": "supplied"
+   "supplied": {
+    "current_basic_amount_first_and_fifth_plus_ils": 173,
+    "current_basic_amount_second_third_fourth_ils": 219
+   }
   },
   {
    "case": "child-allowance-calculator-2026-n3",
    "year": 2026,
    "kind": "child_allowance_family_total",
    "output": "family_child_allowance",
-   "printed": 611,
+   "stated": 611,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "not_covered",
    "missing": "National Insurance Law §68(א) added up over a family: the composed pipeline holds two children"
   },
@@ -3516,10 +4023,10 @@
    "year": 2026,
    "kind": "child_allowance_family_total",
    "output": "family_child_allowance",
-   "printed": 1003,
+   "stated": 1003,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "not_covered",
    "missing": "National Insurance Law §68(א) added up over a family: the composed pipeline holds two children"
   },
@@ -3528,10 +4035,10 @@
    "year": 2026,
    "kind": "child_allowance_family_total",
    "output": "family_child_allowance",
-   "printed": 1522,
+   "stated": 1522,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "not_covered",
    "missing": "National Insurance Law §68(א) added up over a family: the composed pipeline holds two children"
   },
@@ -3540,10 +4047,10 @@
    "year": 2026,
    "kind": "child_allowance_family_total",
    "output": "family_child_allowance",
-   "printed": 392,
+   "stated": 392,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "not_covered",
    "missing": "National Insurance Law §68(ג) in the composed pipeline, which does not read whether the family gets income support"
   },
@@ -3552,10 +4059,10 @@
    "year": 2026,
    "kind": "child_allowance_family_total",
    "output": "family_child_allowance",
-   "printed": 724,
+   "stated": 724,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "not_covered",
    "missing": "National Insurance Law §68(ג) in the composed pipeline, which does not read whether the family gets income support"
   },
@@ -3564,10 +4071,10 @@
    "year": 2026,
    "kind": "child_allowance_family_total",
    "output": "family_child_allowance",
-   "printed": 1056,
+   "stated": 1056,
+   "stated_in": "digits",
    "unit": "ILS",
    "basis": "month",
-   "source_rounding": 1,
    "status": "not_covered",
    "missing": "National Insurance Law §68(ג) in the composed pipeline, which does not read whether the family gets income support"
   }

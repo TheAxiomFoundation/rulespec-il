@@ -3,7 +3,7 @@
  "jurisdiction": "il",
  "title": "Official published cases for Israel, tax years 2025 and 2026",
  "prepared": "2026-12-23",
- "rules": "printed holds only values a publisher prints. facts holds what the source says about the case. assumed holds facts the engine needs and the source does not state. supplied holds amounts given to the engine that the encoded rules should derive but do not.",
+ "rules": "figures holds what a publisher states about the case. stated_in says whether the source prints the number in digits or says it in words; for words, source_says gives the sense in English. facts holds what the source says about the case. assumed holds facts the engine needs and the source does not state. supplied holds amounts and classifications given to the engine that the encoded rules should derive but do not. Every source has a tier from docs/sources-and-provenance.md.",
  "units": {
   "ILS": "new Israeli shekels, for the basis (month or year) given",
   "credit_points": "credit points for the tax year",
@@ -11,12 +11,23 @@
  },
  "selection": [
   "2025 annual tax table: 12 of its rows: the top of every bracket and at least one row inside each.",
-  "Family tax thresholds, additional-tax examples, credit points other than those for reserve duty, 2026 pay levels and worked examples: every one found with a printed amount for the final law of its year.",
+  "Family tax thresholds for 2025: the ten in the report for families with no locality credit.",
+  "Additional-tax examples: the three in directive 5/2025, with each amount they give for the excess income and the tax.",
+  "Credit points: those for residence, travel, women, single parents, ages 16 and 17, children and reserve duty. The sources print others, such as those for new immigrants, spouses and graduates. For 2025 the case has the yearly value of a point, of the travel points and of the woman's points. For 2026 it has only the monthly value of the child points.",
+  "2026 pay levels and worked examples: levels with a printed tax amount for the final law of the year.",
   "Reserve-duty credit points: one of the 15 bands in the table for 2026 and 2027, the top one. No encoded rule reads Income Tax Ordinance §39ב, so each other band would only add one more figure that is not covered.",
   "Contribution calculator: pay of 3,000, 10,000 and 20,000, both sides of the reduced-rate ceiling, the maximum income and one level above it. For 2025 also January, when the full health rate was lower.",
   "Child allowance calculator: 1, 2, 3, 5 and 8 children without a subsistence benefit, and 2, 3 and 4 children with one."
  ],
  "not_used": [
+  {
+   "figure": "The 2025 additional-tax threshold of 721,560 in directive 5/2025",
+   "why": "It is the amount behind the misses on those examples, not a result for a case."
+  },
+  {
+   "figure": "For 2026, the value of a credit point, of the basic 2.25 points and of the woman's half point in the Knesset paper (242, about 544 and about 121 a month; 2,904, 6,534 and 1,452 a year)",
+   "why": "No encoded rule gives the value of a point for a year. The 2025 case and the child points already show that gap."
+  },
   {
    "figure": "2026 tax amounts for the brackets of January 2026",
    "why": "The law of 31 March 2026 replaced them from 1 January 2026."
@@ -80,12 +91,13 @@
     }
    ],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "income_tax_before_credits_income_from_work",
      "value": 3600,
      "unit": "ILS",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 1
     },
     {
@@ -93,11 +105,13 @@
      "value": 11160,
      "unit": "ILS",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "Israel Tax Authority",
+    "tier": "policy-publication",
     "title": "דע זכויותיך וחובותיך 2025 (guide to the 2025 individual annual return)",
     "url": "https://www.gov.il/BlobFolder/generalpage/income-tax-guide-knowyourright/he/Guides_IncomeTax_da-2025.pdf",
     "page": "PDF page 99; printed page 97; טבלה ב (table B), chapter 7",
@@ -131,12 +145,13 @@
     }
    ],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "income_tax_before_credits_income_from_work",
      "value": 8412,
      "unit": "ILS",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 1
     },
     {
@@ -144,11 +159,13 @@
      "value": 26077,
      "unit": "ILS",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "Israel Tax Authority",
+    "tier": "policy-publication",
     "title": "דע זכויותיך וחובותיך 2025 (guide to the 2025 individual annual return)",
     "url": "https://www.gov.il/BlobFolder/generalpage/income-tax-guide-knowyourright/he/Guides_IncomeTax_da-2025.pdf",
     "page": "PDF page 101; printed page 99; טבלה ב (table B), chapter 7",
@@ -182,12 +199,13 @@
     }
    ],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "income_tax_before_credits_income_from_work",
      "value": 10635,
      "unit": "ILS",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 1
     },
     {
@@ -195,11 +213,13 @@
      "value": 31000,
      "unit": "ILS",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "Israel Tax Authority",
+    "tier": "policy-publication",
     "title": "דע זכויותיך וחובותיך 2025 (guide to the 2025 individual annual return)",
     "url": "https://www.gov.il/BlobFolder/generalpage/income-tax-guide-knowyourright/he/Guides_IncomeTax_da-2025.pdf",
     "page": "PDF page 101; printed page 99; טבלה ב (table B), chapter 7",
@@ -233,12 +253,13 @@
     }
    ],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "income_tax_before_credits_income_from_work",
      "value": 13536,
      "unit": "ILS",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 1
     },
     {
@@ -246,11 +267,13 @@
      "value": 37423,
      "unit": "ILS",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "Israel Tax Authority",
+    "tier": "policy-publication",
     "title": "דע זכויותיך וחובותיך 2025 (guide to the 2025 individual annual return)",
     "url": "https://www.gov.il/BlobFolder/generalpage/income-tax-guide-knowyourright/he/Guides_IncomeTax_da-2025.pdf",
     "page": "PDF page 102; printed page 100; טבלה ב (table B), chapter 7",
@@ -284,12 +307,13 @@
     }
    ],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "income_tax_before_credits_income_from_work",
      "value": 19392,
      "unit": "ILS",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 1
     },
     {
@@ -297,11 +321,13 @@
      "value": 46500,
      "unit": "ILS",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "Israel Tax Authority",
+    "tier": "policy-publication",
     "title": "דע זכויותיך וחובותיך 2025 (guide to the 2025 individual annual return)",
     "url": "https://www.gov.il/BlobFolder/generalpage/income-tax-guide-knowyourright/he/Guides_IncomeTax_da-2025.pdf",
     "page": "PDF page 103; printed page 101; טבלה ב (table B), chapter 7",
@@ -335,12 +361,13 @@
     }
    ],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "income_tax_before_credits_income_from_work",
      "value": 28152,
      "unit": "ILS",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 1
     },
     {
@@ -348,11 +375,13 @@
      "value": 60078,
      "unit": "ILS",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "Israel Tax Authority",
+    "tier": "policy-publication",
     "title": "דע זכויותיך וחובותיך 2025 (guide to the 2025 individual annual return)",
     "url": "https://www.gov.il/BlobFolder/generalpage/income-tax-guide-knowyourright/he/Guides_IncomeTax_da-2025.pdf",
     "page": "PDF page 104; printed page 102; טבלה ב (table B), chapter 7",
@@ -386,12 +415,13 @@
     }
    ],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "income_tax_before_credits_income_from_work",
      "value": 38754,
      "unit": "ILS",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 1
     },
     {
@@ -399,11 +429,13 @@
      "value": 70680,
      "unit": "ILS",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "Israel Tax Authority",
+    "tier": "policy-publication",
     "title": "דע זכויותיך וחובותיך 2025 (guide to the 2025 individual annual return)",
     "url": "https://www.gov.il/BlobFolder/generalpage/income-tax-guide-knowyourright/he/Guides_IncomeTax_da-2025.pdf",
     "page": "PDF page 105; printed page 103; טבלה ב (table B), chapter 7",
@@ -437,12 +469,13 @@
     }
    ],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "income_tax_before_credits_income_from_work",
      "value": 51551,
      "unit": "ILS",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 1
     },
     {
@@ -450,11 +483,13 @@
      "value": 83477,
      "unit": "ILS",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "Israel Tax Authority",
+    "tier": "policy-publication",
     "title": "דע זכויותיך וחובותיך 2025 (guide to the 2025 individual annual return)",
     "url": "https://www.gov.il/BlobFolder/generalpage/income-tax-guide-knowyourright/he/Guides_IncomeTax_da-2025.pdf",
     "page": "PDF page 107; printed page 105; טבלה ב (table B), chapter 7",
@@ -488,12 +523,13 @@
     }
    ],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "income_tax_before_credits_income_from_work",
      "value": 62303,
      "unit": "ILS",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 1
     },
     {
@@ -501,11 +537,13 @@
      "value": 94229,
      "unit": "ILS",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "Israel Tax Authority",
+    "tier": "policy-publication",
     "title": "דע זכויותיך וחובותיך 2025 (guide to the 2025 individual annual return)",
     "url": "https://www.gov.il/BlobFolder/generalpage/income-tax-guide-knowyourright/he/Guides_IncomeTax_da-2025.pdf",
     "page": "PDF page 108; printed page 106; טבלה ב (table B), chapter 7",
@@ -539,12 +577,13 @@
     }
    ],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "income_tax_before_credits_income_from_work",
      "value": 114803,
      "unit": "ILS",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 1
     },
     {
@@ -552,11 +591,13 @@
      "value": 146729,
      "unit": "ILS",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "Israel Tax Authority",
+    "tier": "policy-publication",
     "title": "דע זכויותיך וחובותיך 2025 (guide to the 2025 individual annual return)",
     "url": "https://www.gov.il/BlobFolder/generalpage/income-tax-guide-knowyourright/he/Guides_IncomeTax_da-2025.pdf",
     "page": "PDF page 112; printed page 110; טבלה ב (table B), chapter 7",
@@ -590,12 +631,13 @@
     }
    ],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "income_tax_before_credits_income_from_work",
      "value": 153401,
      "unit": "ILS",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 1
     },
     {
@@ -603,11 +645,13 @@
      "value": 185327,
      "unit": "ILS",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "Israel Tax Authority",
+    "tier": "policy-publication",
     "title": "דע זכויותיך וחובותיך 2025 (guide to the 2025 individual annual return)",
     "url": "https://www.gov.il/BlobFolder/generalpage/income-tax-guide-knowyourright/he/Guides_IncomeTax_da-2025.pdf",
     "page": "PDF page 116; printed page 114; טבלה ב (table B), chapter 7",
@@ -641,12 +685,13 @@
     }
    ],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "income_tax_before_credits_income_from_work",
      "value": 153927,
      "unit": "ILS",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 1
     },
     {
@@ -654,11 +699,13 @@
      "value": 185853,
      "unit": "ILS",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "Israel Tax Authority",
+    "tier": "policy-publication",
     "title": "דע זכויותיך וחובותיך 2025 (guide to the 2025 individual annual return)",
     "url": "https://www.gov.il/BlobFolder/generalpage/income-tax-guide-knowyourright/he/Guides_IncomeTax_da-2025.pdf",
     "page": "PDF page 116; printed page 114; טבלה ב (table B), chapter 7",
@@ -682,17 +729,19 @@
    },
    "assumed": [],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "monthly_income_below_which_income_tax_is_zero",
      "value": 5445,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "Ministry of Finance, State Revenue Administration",
+    "tier": "reference",
     "title": "State Revenue Administration report 2023-2024, chapter 4",
     "url": "https://www.gov.il/he/pages/state-revenues-report-2023-2024",
     "page": "PDF page 6; סף מס הכנסה חודשי לפי מאפיינים נבחרים, 2025",
@@ -718,17 +767,19 @@
    },
    "assumed": [],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "monthly_income_below_which_income_tax_is_zero",
      "value": 6655,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "Ministry of Finance, State Revenue Administration",
+    "tier": "reference",
     "title": "State Revenue Administration report 2023-2024, chapter 4",
     "url": "https://www.gov.il/he/pages/state-revenues-report-2023-2024",
     "page": "PDF page 6; סף מס הכנסה חודשי לפי מאפיינים נבחרים, 2025",
@@ -756,17 +807,19 @@
    },
    "assumed": [],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "monthly_income_below_which_income_tax_is_zero",
      "value": 12588,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "Ministry of Finance, State Revenue Administration",
+    "tier": "reference",
     "title": "State Revenue Administration report 2023-2024, chapter 4",
     "url": "https://www.gov.il/he/pages/state-revenues-report-2023-2024",
     "page": "PDF page 6; סף מס הכנסה חודשי לפי מאפיינים נבחרים, 2025",
@@ -794,17 +847,19 @@
    },
    "assumed": [],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "monthly_income_below_which_income_tax_is_zero",
      "value": 13193,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "Ministry of Finance, State Revenue Administration",
+    "tier": "reference",
     "title": "State Revenue Administration report 2023-2024, chapter 4",
     "url": "https://www.gov.il/he/pages/state-revenues-report-2023-2024",
     "page": "PDF page 6; סף מס הכנסה חודשי לפי מאפיינים נבחרים, 2025",
@@ -833,17 +888,19 @@
    },
    "assumed": [],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "monthly_income_below_which_income_tax_is_zero",
      "value": 13798,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "Ministry of Finance, State Revenue Administration",
+    "tier": "reference",
     "title": "State Revenue Administration report 2023-2024, chapter 4",
     "url": "https://www.gov.il/he/pages/state-revenues-report-2023-2024",
     "page": "PDF page 6; סף מס הכנסה חודשי לפי מאפיינים נבחרים, 2025",
@@ -872,17 +929,19 @@
    },
    "assumed": [],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "monthly_income_below_which_income_tax_is_zero",
      "value": 15613,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "Ministry of Finance, State Revenue Administration",
+    "tier": "reference",
     "title": "State Revenue Administration report 2023-2024, chapter 4",
     "url": "https://www.gov.il/he/pages/state-revenues-report-2023-2024",
     "page": "PDF page 6; סף מס הכנסה חודשי לפי מאפיינים נבחרים, 2025",
@@ -912,17 +971,19 @@
    },
    "assumed": [],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "monthly_income_below_which_income_tax_is_zero",
      "value": 15008,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "Ministry of Finance, State Revenue Administration",
+    "tier": "reference",
     "title": "State Revenue Administration report 2023-2024, chapter 4",
     "url": "https://www.gov.il/he/pages/state-revenues-report-2023-2024",
     "page": "PDF page 6; סף מס הכנסה חודשי לפי מאפיינים נבחרים, 2025",
@@ -952,17 +1013,19 @@
    },
    "assumed": [],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "monthly_income_below_which_income_tax_is_zero",
      "value": 17365,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "Ministry of Finance, State Revenue Administration",
+    "tier": "reference",
     "title": "State Revenue Administration report 2023-2024, chapter 4",
     "url": "https://www.gov.il/he/pages/state-revenues-report-2023-2024",
     "page": "PDF page 6; סף מס הכנסה חודשי לפי מאפיינים נבחרים, 2025",
@@ -993,17 +1056,19 @@
    },
    "assumed": [],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "monthly_income_below_which_income_tax_is_zero",
      "value": 16193,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "Ministry of Finance, State Revenue Administration",
+    "tier": "reference",
     "title": "State Revenue Administration report 2023-2024, chapter 4",
     "url": "https://www.gov.il/he/pages/state-revenues-report-2023-2024",
     "page": "PDF page 6; סף מס הכנסה חודשי לפי מאפיינים נבחרים, 2025",
@@ -1034,17 +1099,19 @@
    },
    "assumed": [],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "monthly_income_below_which_income_tax_is_zero",
      "value": 18926,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "Ministry of Finance, State Revenue Administration",
+    "tier": "reference",
     "title": "State Revenue Administration report 2023-2024, chapter 4",
     "url": "https://www.gov.il/he/pages/state-revenues-report-2023-2024",
     "page": "PDF page 6; סף מס הכנסה חודשי לפי מאפיינים נבחרים, 2025",
@@ -1069,19 +1136,21 @@
    },
    "assumed": [],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "resident_points",
      "value": 2,
      "unit": "credit_points",
      "basis": "year",
-     "source_rounding": 0.25
+     "stated_in": "words",
+     "source_says": "Two credit points, written out."
     },
     {
      "output": "travel_points",
      "value": 0.25,
      "unit": "credit_points",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 0.25
     },
     {
@@ -1089,27 +1158,31 @@
      "value": 0.5,
      "unit": "credit_points",
      "basis": "year",
-     "source_rounding": 0.25
+     "stated_in": "words",
+     "source_says": "Half a credit point, written out."
     },
     {
      "output": "single_parent_points",
      "value": 1,
      "unit": "credit_points",
      "basis": "year",
-     "source_rounding": 0.25
+     "stated_in": "words",
+     "source_says": "One credit point, written out."
     },
     {
      "output": "youth_16_17_points",
      "value": 1,
      "unit": "credit_points",
      "basis": "year",
-     "source_rounding": 0.25
+     "stated_in": "words",
+     "source_says": "A credit point, in the singular."
     },
     {
      "output": "credit_point_value",
      "value": 2904,
      "unit": "ILS",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 1
     },
     {
@@ -1117,6 +1190,7 @@
      "value": 726,
      "unit": "ILS",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 1
     },
     {
@@ -1124,11 +1198,13 @@
      "value": 1452,
      "unit": "ILS",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "Israel Tax Authority",
+    "tier": "policy-publication",
     "title": "דע זכויותיך וחובותיך 2025 (guide to the 2025 individual annual return)",
     "url": "https://www.gov.il/BlobFolder/generalpage/income-tax-guide-knowyourright/he/Guides_IncomeTax_da-2025.pdf",
     "page": "PDF page 66, 93-95; printed page 64, 91-93",
@@ -1153,13 +1229,60 @@
     "parents": "married"
    },
    "assumed": [],
-   "supplied": [],
-   "printed": [
+   "supplied": [
+    {
+     "input": "child_is_in_birth_year",
+     "value": true,
+     "unit": "yes or no",
+     "should_come_from": "Income Tax Ordinance §40(ב)(3). The birth year is the tax year in which the child was born.",
+     "source": {
+      "publisher": "ספר החוקים הפתוח (the Open Law Book), he.wikisource.org",
+      "tier": "consolidation-knesset-linked",
+      "title": "Income Tax Ordinance §40(ב)(3)",
+      "url": "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94",
+      "page": "il/statute/income-tax-ordinance/section-40 in corpus release il-rulespec-2026-09-29",
+      "sha256": "87535c2b8cd8aa50b27d32301dc2ddd768390ef64e9fb4f391c3e65fe99dc228",
+      "retrieved": "2026-09-06"
+     }
+    },
+    {
+     "input": "child_is_in_maturity_year",
+     "value": false,
+     "unit": "yes or no",
+     "should_come_from": "Income Tax Ordinance §40(ב)(3). The maturity year is the tax year in which the child turned 18.",
+     "source": {
+      "publisher": "ספר החוקים הפתוח (the Open Law Book), he.wikisource.org",
+      "tier": "consolidation-knesset-linked",
+      "title": "Income Tax Ordinance §40(ב)(3)",
+      "url": "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94",
+      "page": "il/statute/income-tax-ordinance/section-40 in corpus release il-rulespec-2026-09-29",
+      "sha256": "87535c2b8cd8aa50b27d32301dc2ddd768390ef64e9fb4f391c3e65fe99dc228",
+      "retrieved": "2026-09-06"
+     }
+    },
+    {
+     "input": "child_is_before_maturity_year",
+     "value": true,
+     "unit": "yes or no",
+     "should_come_from": "Income Tax Ordinance §40(ב)(3). The maturity year is the tax year in which the child turned 18.",
+     "source": {
+      "publisher": "ספר החוקים הפתוח (the Open Law Book), he.wikisource.org",
+      "tier": "consolidation-knesset-linked",
+      "title": "Income Tax Ordinance §40(ב)(3)",
+      "url": "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94",
+      "page": "il/statute/income-tax-ordinance/section-40 in corpus release il-rulespec-2026-09-29",
+      "sha256": "87535c2b8cd8aa50b27d32301dc2ddd768390ef64e9fb4f391c3e65fe99dc228",
+      "retrieved": "2026-09-06"
+     }
+    }
+   ],
+   "figures": [
     {
      "output": "married_man_points",
      "value": 2.5,
      "unit": "credit_points",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 0.25
     },
     {
@@ -1167,11 +1290,13 @@
      "value": 2.5,
      "unit": "credit_points",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 0.25
     }
    ],
    "source": {
     "publisher": "Israel Tax Authority",
+    "tier": "policy-publication",
     "title": "דע זכויותיך וחובותיך 2025 (guide to the 2025 individual annual return)",
     "url": "https://www.gov.il/BlobFolder/generalpage/income-tax-guide-knowyourright/he/Guides_IncomeTax_da-2025.pdf",
     "page": "PDF page 67; printed page 65; section 64",
@@ -1197,13 +1322,60 @@
     "parents": "married"
    },
    "assumed": [],
-   "supplied": [],
-   "printed": [
+   "supplied": [
+    {
+     "input": "child_is_in_birth_year",
+     "value": false,
+     "unit": "yes or no",
+     "should_come_from": "Income Tax Ordinance §40(ב)(3). The birth year is the tax year in which the child was born.",
+     "source": {
+      "publisher": "ספר החוקים הפתוח (the Open Law Book), he.wikisource.org",
+      "tier": "consolidation-knesset-linked",
+      "title": "Income Tax Ordinance §40(ב)(3)",
+      "url": "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94",
+      "page": "il/statute/income-tax-ordinance/section-40 in corpus release il-rulespec-2026-09-29",
+      "sha256": "87535c2b8cd8aa50b27d32301dc2ddd768390ef64e9fb4f391c3e65fe99dc228",
+      "retrieved": "2026-09-06"
+     }
+    },
+    {
+     "input": "child_is_in_maturity_year",
+     "value": false,
+     "unit": "yes or no",
+     "should_come_from": "Income Tax Ordinance §40(ב)(3). The maturity year is the tax year in which the child turned 18.",
+     "source": {
+      "publisher": "ספר החוקים הפתוח (the Open Law Book), he.wikisource.org",
+      "tier": "consolidation-knesset-linked",
+      "title": "Income Tax Ordinance §40(ב)(3)",
+      "url": "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94",
+      "page": "il/statute/income-tax-ordinance/section-40 in corpus release il-rulespec-2026-09-29",
+      "sha256": "87535c2b8cd8aa50b27d32301dc2ddd768390ef64e9fb4f391c3e65fe99dc228",
+      "retrieved": "2026-09-06"
+     }
+    },
+    {
+     "input": "child_is_before_maturity_year",
+     "value": true,
+     "unit": "yes or no",
+     "should_come_from": "Income Tax Ordinance §40(ב)(3). The maturity year is the tax year in which the child turned 18.",
+     "source": {
+      "publisher": "ספר החוקים הפתוח (the Open Law Book), he.wikisource.org",
+      "tier": "consolidation-knesset-linked",
+      "title": "Income Tax Ordinance §40(ב)(3)",
+      "url": "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94",
+      "page": "il/statute/income-tax-ordinance/section-40 in corpus release il-rulespec-2026-09-29",
+      "sha256": "87535c2b8cd8aa50b27d32301dc2ddd768390ef64e9fb4f391c3e65fe99dc228",
+      "retrieved": "2026-09-06"
+     }
+    }
+   ],
+   "figures": [
     {
      "output": "married_man_points",
      "value": 4.5,
      "unit": "credit_points",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 0.25
     },
     {
@@ -1211,11 +1383,13 @@
      "value": 4.5,
      "unit": "credit_points",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 0.25
     }
    ],
    "source": {
     "publisher": "Israel Tax Authority",
+    "tier": "policy-publication",
     "title": "דע זכויותיך וחובותיך 2025 (guide to the 2025 individual annual return)",
     "url": "https://www.gov.il/BlobFolder/generalpage/income-tax-guide-knowyourright/he/Guides_IncomeTax_da-2025.pdf",
     "page": "PDF page 67; printed page 65; section 64",
@@ -1241,13 +1415,60 @@
     "parents": "married"
    },
    "assumed": [],
-   "supplied": [],
-   "printed": [
+   "supplied": [
+    {
+     "input": "child_is_in_birth_year",
+     "value": false,
+     "unit": "yes or no",
+     "should_come_from": "Income Tax Ordinance §40(ב)(3). The birth year is the tax year in which the child was born.",
+     "source": {
+      "publisher": "ספר החוקים הפתוח (the Open Law Book), he.wikisource.org",
+      "tier": "consolidation-knesset-linked",
+      "title": "Income Tax Ordinance §40(ב)(3)",
+      "url": "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94",
+      "page": "il/statute/income-tax-ordinance/section-40 in corpus release il-rulespec-2026-09-29",
+      "sha256": "87535c2b8cd8aa50b27d32301dc2ddd768390ef64e9fb4f391c3e65fe99dc228",
+      "retrieved": "2026-09-06"
+     }
+    },
+    {
+     "input": "child_is_in_maturity_year",
+     "value": false,
+     "unit": "yes or no",
+     "should_come_from": "Income Tax Ordinance §40(ב)(3). The maturity year is the tax year in which the child turned 18.",
+     "source": {
+      "publisher": "ספר החוקים הפתוח (the Open Law Book), he.wikisource.org",
+      "tier": "consolidation-knesset-linked",
+      "title": "Income Tax Ordinance §40(ב)(3)",
+      "url": "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94",
+      "page": "il/statute/income-tax-ordinance/section-40 in corpus release il-rulespec-2026-09-29",
+      "sha256": "87535c2b8cd8aa50b27d32301dc2ddd768390ef64e9fb4f391c3e65fe99dc228",
+      "retrieved": "2026-09-06"
+     }
+    },
+    {
+     "input": "child_is_before_maturity_year",
+     "value": true,
+     "unit": "yes or no",
+     "should_come_from": "Income Tax Ordinance §40(ב)(3). The maturity year is the tax year in which the child turned 18.",
+     "source": {
+      "publisher": "ספר החוקים הפתוח (the Open Law Book), he.wikisource.org",
+      "tier": "consolidation-knesset-linked",
+      "title": "Income Tax Ordinance §40(ב)(3)",
+      "url": "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94",
+      "page": "il/statute/income-tax-ordinance/section-40 in corpus release il-rulespec-2026-09-29",
+      "sha256": "87535c2b8cd8aa50b27d32301dc2ddd768390ef64e9fb4f391c3e65fe99dc228",
+      "retrieved": "2026-09-06"
+     }
+    }
+   ],
+   "figures": [
     {
      "output": "married_man_points",
      "value": 3.5,
      "unit": "credit_points",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 0.25
     },
     {
@@ -1255,11 +1476,13 @@
      "value": 3.5,
      "unit": "credit_points",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 0.25
     }
    ],
    "source": {
     "publisher": "Israel Tax Authority",
+    "tier": "policy-publication",
     "title": "דע זכויותיך וחובותיך 2025 (guide to the 2025 individual annual return)",
     "url": "https://www.gov.il/BlobFolder/generalpage/income-tax-guide-knowyourright/he/Guides_IncomeTax_da-2025.pdf",
     "page": "PDF page 67; printed page 65; section 64",
@@ -1285,13 +1508,60 @@
     "parents": "married"
    },
    "assumed": [],
-   "supplied": [],
-   "printed": [
+   "supplied": [
+    {
+     "input": "child_is_in_birth_year",
+     "value": false,
+     "unit": "yes or no",
+     "should_come_from": "Income Tax Ordinance §40(ב)(3). The birth year is the tax year in which the child was born.",
+     "source": {
+      "publisher": "ספר החוקים הפתוח (the Open Law Book), he.wikisource.org",
+      "tier": "consolidation-knesset-linked",
+      "title": "Income Tax Ordinance §40(ב)(3)",
+      "url": "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94",
+      "page": "il/statute/income-tax-ordinance/section-40 in corpus release il-rulespec-2026-09-29",
+      "sha256": "87535c2b8cd8aa50b27d32301dc2ddd768390ef64e9fb4f391c3e65fe99dc228",
+      "retrieved": "2026-09-06"
+     }
+    },
+    {
+     "input": "child_is_in_maturity_year",
+     "value": false,
+     "unit": "yes or no",
+     "should_come_from": "Income Tax Ordinance §40(ב)(3). The maturity year is the tax year in which the child turned 18.",
+     "source": {
+      "publisher": "ספר החוקים הפתוח (the Open Law Book), he.wikisource.org",
+      "tier": "consolidation-knesset-linked",
+      "title": "Income Tax Ordinance §40(ב)(3)",
+      "url": "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94",
+      "page": "il/statute/income-tax-ordinance/section-40 in corpus release il-rulespec-2026-09-29",
+      "sha256": "87535c2b8cd8aa50b27d32301dc2ddd768390ef64e9fb4f391c3e65fe99dc228",
+      "retrieved": "2026-09-06"
+     }
+    },
+    {
+     "input": "child_is_before_maturity_year",
+     "value": true,
+     "unit": "yes or no",
+     "should_come_from": "Income Tax Ordinance §40(ב)(3). The maturity year is the tax year in which the child turned 18.",
+     "source": {
+      "publisher": "ספר החוקים הפתוח (the Open Law Book), he.wikisource.org",
+      "tier": "consolidation-knesset-linked",
+      "title": "Income Tax Ordinance §40(ב)(3)",
+      "url": "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94",
+      "page": "il/statute/income-tax-ordinance/section-40 in corpus release il-rulespec-2026-09-29",
+      "sha256": "87535c2b8cd8aa50b27d32301dc2ddd768390ef64e9fb4f391c3e65fe99dc228",
+      "retrieved": "2026-09-06"
+     }
+    }
+   ],
+   "figures": [
     {
      "output": "married_man_points",
      "value": 2.5,
      "unit": "credit_points",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 0.25
     },
     {
@@ -1299,11 +1569,13 @@
      "value": 2.5,
      "unit": "credit_points",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 0.25
     }
    ],
    "source": {
     "publisher": "Israel Tax Authority",
+    "tier": "policy-publication",
     "title": "דע זכויותיך וחובותיך 2025 (guide to the 2025 individual annual return)",
     "url": "https://www.gov.il/BlobFolder/generalpage/income-tax-guide-knowyourright/he/Guides_IncomeTax_da-2025.pdf",
     "page": "PDF page 67; printed page 65; section 64",
@@ -1330,13 +1602,60 @@
     "parents": "married"
    },
    "assumed": [],
-   "supplied": [],
-   "printed": [
+   "supplied": [
+    {
+     "input": "child_is_in_birth_year",
+     "value": false,
+     "unit": "yes or no",
+     "should_come_from": "Income Tax Ordinance §40(ב)(3). The birth year is the tax year in which the child was born.",
+     "source": {
+      "publisher": "ספר החוקים הפתוח (the Open Law Book), he.wikisource.org",
+      "tier": "consolidation-knesset-linked",
+      "title": "Income Tax Ordinance §40(ב)(3)",
+      "url": "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94",
+      "page": "il/statute/income-tax-ordinance/section-40 in corpus release il-rulespec-2026-09-29",
+      "sha256": "87535c2b8cd8aa50b27d32301dc2ddd768390ef64e9fb4f391c3e65fe99dc228",
+      "retrieved": "2026-09-06"
+     }
+    },
+    {
+     "input": "child_is_in_maturity_year",
+     "value": false,
+     "unit": "yes or no",
+     "should_come_from": "Income Tax Ordinance §40(ב)(3). The maturity year is the tax year in which the child turned 18.",
+     "source": {
+      "publisher": "ספר החוקים הפתוח (the Open Law Book), he.wikisource.org",
+      "tier": "consolidation-knesset-linked",
+      "title": "Income Tax Ordinance §40(ב)(3)",
+      "url": "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94",
+      "page": "il/statute/income-tax-ordinance/section-40 in corpus release il-rulespec-2026-09-29",
+      "sha256": "87535c2b8cd8aa50b27d32301dc2ddd768390ef64e9fb4f391c3e65fe99dc228",
+      "retrieved": "2026-09-06"
+     }
+    },
+    {
+     "input": "child_is_before_maturity_year",
+     "value": true,
+     "unit": "yes or no",
+     "should_come_from": "Income Tax Ordinance §40(ב)(3). The maturity year is the tax year in which the child turned 18.",
+     "source": {
+      "publisher": "ספר החוקים הפתוח (the Open Law Book), he.wikisource.org",
+      "tier": "consolidation-knesset-linked",
+      "title": "Income Tax Ordinance §40(ב)(3)",
+      "url": "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94",
+      "page": "il/statute/income-tax-ordinance/section-40 in corpus release il-rulespec-2026-09-29",
+      "sha256": "87535c2b8cd8aa50b27d32301dc2ddd768390ef64e9fb4f391c3e65fe99dc228",
+      "retrieved": "2026-09-06"
+     }
+    }
+   ],
+   "figures": [
     {
      "output": "married_man_points",
      "value": 1,
      "unit": "credit_points",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 0.25
     },
     {
@@ -1344,11 +1663,13 @@
      "value": 2,
      "unit": "credit_points",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 0.25
     }
    ],
    "source": {
     "publisher": "Israel Tax Authority",
+    "tier": "policy-publication",
     "title": "דע זכויותיך וחובותיך 2025 (guide to the 2025 individual annual return)",
     "url": "https://www.gov.il/BlobFolder/generalpage/income-tax-guide-knowyourright/he/Guides_IncomeTax_da-2025.pdf",
     "page": "PDF page 67; printed page 65; section 64",
@@ -1374,13 +1695,60 @@
     "parents": "married"
    },
    "assumed": [],
-   "supplied": [],
-   "printed": [
+   "supplied": [
+    {
+     "input": "child_is_in_birth_year",
+     "value": false,
+     "unit": "yes or no",
+     "should_come_from": "Income Tax Ordinance §40(ב)(3). The birth year is the tax year in which the child was born.",
+     "source": {
+      "publisher": "ספר החוקים הפתוח (the Open Law Book), he.wikisource.org",
+      "tier": "consolidation-knesset-linked",
+      "title": "Income Tax Ordinance §40(ב)(3)",
+      "url": "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94",
+      "page": "il/statute/income-tax-ordinance/section-40 in corpus release il-rulespec-2026-09-29",
+      "sha256": "87535c2b8cd8aa50b27d32301dc2ddd768390ef64e9fb4f391c3e65fe99dc228",
+      "retrieved": "2026-09-06"
+     }
+    },
+    {
+     "input": "child_is_in_maturity_year",
+     "value": true,
+     "unit": "yes or no",
+     "should_come_from": "Income Tax Ordinance §40(ב)(3). The maturity year is the tax year in which the child turned 18.",
+     "source": {
+      "publisher": "ספר החוקים הפתוח (the Open Law Book), he.wikisource.org",
+      "tier": "consolidation-knesset-linked",
+      "title": "Income Tax Ordinance §40(ב)(3)",
+      "url": "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94",
+      "page": "il/statute/income-tax-ordinance/section-40 in corpus release il-rulespec-2026-09-29",
+      "sha256": "87535c2b8cd8aa50b27d32301dc2ddd768390ef64e9fb4f391c3e65fe99dc228",
+      "retrieved": "2026-09-06"
+     }
+    },
+    {
+     "input": "child_is_before_maturity_year",
+     "value": false,
+     "unit": "yes or no",
+     "should_come_from": "Income Tax Ordinance §40(ב)(3). The maturity year is the tax year in which the child turned 18.",
+     "source": {
+      "publisher": "ספר החוקים הפתוח (the Open Law Book), he.wikisource.org",
+      "tier": "consolidation-knesset-linked",
+      "title": "Income Tax Ordinance §40(ב)(3)",
+      "url": "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94",
+      "page": "il/statute/income-tax-ordinance/section-40 in corpus release il-rulespec-2026-09-29",
+      "sha256": "87535c2b8cd8aa50b27d32301dc2ddd768390ef64e9fb4f391c3e65fe99dc228",
+      "retrieved": "2026-09-06"
+     }
+    }
+   ],
+   "figures": [
     {
      "output": "married_man_points",
      "value": 0,
      "unit": "credit_points",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 0.25
     },
     {
@@ -1388,11 +1756,13 @@
      "value": 0.5,
      "unit": "credit_points",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 0.25
     }
    ],
    "source": {
     "publisher": "Israel Tax Authority",
+    "tier": "policy-publication",
     "title": "דע זכויותיך וחובותיך 2025 (guide to the 2025 individual annual return)",
     "url": "https://www.gov.il/BlobFolder/generalpage/income-tax-guide-knowyourright/he/Guides_IncomeTax_da-2025.pdf",
     "page": "PDF page 67; printed page 65; section 64",
@@ -1418,39 +1788,42 @@
    },
    "assumed": [],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "additional_tax_3_percent",
      "value": 0,
      "unit": "ILS",
      "basis": "year",
-     "source_rounding": 1
+     "stated_in": "words",
+     "source_says": "No additional tax at 3% is due."
     },
     {
      "output": "additional_tax_2_percent",
      "value": 0,
      "unit": "ILS",
      "basis": "year",
-     "source_rounding": 1
+     "stated_in": "words",
+     "source_says": "No additional tax at 2% is due."
     },
     {
      "output": "additional_tax_total",
      "value": 0,
      "unit": "ILS",
      "basis": "year",
-     "source_rounding": 1
+     "stated_in": "words",
+     "source_says": "Neither charge is due, so we read the total as 0."
     }
    ],
    "source": {
     "publisher": "Israel Tax Authority",
+    "tier": "policy-publication",
     "title": "הוראת ביצוע 5/2025, tax on high incomes, section 121B",
     "url": "https://www.gov.il/BlobFolder/policy/inst-05-2025/he/IncomeTax_inst-05-2025.pdf",
     "page": "PDF page 3; 3.1",
     "sha256": "f31aa82bcf2983ba0706cb8a007a77c24a30c8dea0e94040569c9af0f6d73e31",
     "published": "2025-02-25",
     "retrieved": "2026-12-23"
-   },
-   "notes": "The source says in words that no additional tax applies; 0 stands for that sentence."
+   }
   },
   {
    "id": "il-2025-surtax-example-3.2",
@@ -1469,12 +1842,13 @@
    },
    "assumed": [],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "income_above_threshold",
      "value": 378440,
      "unit": "ILS",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 1
     },
     {
@@ -1482,6 +1856,7 @@
      "value": 11353,
      "unit": "ILS",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 1
     },
     {
@@ -1489,18 +1864,21 @@
      "value": 0,
      "unit": "ILS",
      "basis": "year",
-     "source_rounding": 1
+     "stated_in": "words",
+     "source_says": "No additional tax at 2% is due."
     },
     {
      "output": "additional_tax_total",
      "value": 11353,
      "unit": "ILS",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "Israel Tax Authority",
+    "tier": "policy-publication",
     "title": "הוראת ביצוע 5/2025, tax on high incomes, section 121B",
     "url": "https://www.gov.il/BlobFolder/policy/inst-05-2025/he/IncomeTax_inst-05-2025.pdf",
     "page": "PDF page 3; 3.2",
@@ -1526,12 +1904,21 @@
    },
    "assumed": [],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "additional_tax_3_percent",
      "value": 23353,
      "unit": "ILS",
      "basis": "year",
+     "stated_in": "digits",
+     "source_rounding": 1
+    },
+    {
+     "output": "capital_income_above_threshold",
+     "value": 378440,
+     "unit": "ILS",
+     "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 1
     },
     {
@@ -1539,6 +1926,7 @@
      "value": 7569,
      "unit": "ILS",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 1
     },
     {
@@ -1546,11 +1934,13 @@
      "value": 30922,
      "unit": "ILS",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "Israel Tax Authority",
+    "tier": "policy-publication",
     "title": "הוראת ביצוע 5/2025, tax on high incomes, section 121B",
     "url": "https://www.gov.il/BlobFolder/policy/inst-05-2025/he/IncomeTax_inst-05-2025.pdf",
     "page": "PDF page 3-4; 3.3",
@@ -1574,17 +1964,19 @@
    },
    "assumed": [],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "employee_national_insurance_and_health_contributions",
      "value": 622.51,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.01
     }
    ],
    "source": {
     "publisher": "National Insurance Institute of Israel",
+    "tier": "policy-publication",
     "title": "Calculator: contributions deducted from an employee",
     "url": "https://www.btl.gov.il/Simulators/Pages/BituahCalculator.aspx",
     "page": "step 3, results table, total row",
@@ -1608,17 +2000,19 @@
    },
    "assumed": [],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "employee_national_insurance_and_health_contributions",
      "value": 128.1,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.01
     }
    ],
    "source": {
     "publisher": "National Insurance Institute of Israel",
+    "tier": "policy-publication",
     "title": "Calculator: contributions deducted from an employee",
     "url": "https://www.btl.gov.il/Simulators/Pages/BituahCalculator.aspx",
     "page": "step 3, results table, total row",
@@ -1642,17 +2036,19 @@
    },
    "assumed": [],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "employee_national_insurance_and_health_contributions",
      "value": 321.19,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.01
     }
    ],
    "source": {
     "publisher": "National Insurance Institute of Israel",
+    "tier": "policy-publication",
     "title": "Calculator: contributions deducted from an employee",
     "url": "https://www.btl.gov.il/Simulators/Pages/BituahCalculator.aspx",
     "page": "step 3, results table, total row",
@@ -1676,17 +2072,19 @@
    },
    "assumed": [],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "employee_national_insurance_and_health_contributions",
      "value": 321.31,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.01
     }
    ],
    "source": {
     "publisher": "National Insurance Institute of Israel",
+    "tier": "policy-publication",
     "title": "Calculator: contributions deducted from an employee",
     "url": "https://www.btl.gov.il/Simulators/Pages/BituahCalculator.aspx",
     "page": "step 3, results table, total row",
@@ -1710,17 +2108,19 @@
    },
    "assumed": [],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "employee_national_insurance_and_health_contributions",
      "value": 622.76,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.01
     }
    ],
    "source": {
     "publisher": "National Insurance Institute of Israel",
+    "tier": "policy-publication",
     "title": "Calculator: contributions deducted from an employee",
     "url": "https://www.btl.gov.il/Simulators/Pages/BituahCalculator.aspx",
     "page": "step 3, results table, total row",
@@ -1744,17 +2144,19 @@
    },
    "assumed": [],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "employee_national_insurance_and_health_contributions",
      "value": 1840,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "National Insurance Institute of Israel",
+    "tier": "policy-publication",
     "title": "Calculator: contributions deducted from an employee",
     "url": "https://www.btl.gov.il/Simulators/Pages/BituahCalculator.aspx",
     "page": "step 3, results table, total row",
@@ -1778,17 +2180,19 @@
    },
    "assumed": [],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "employee_national_insurance_and_health_contributions",
      "value": 5575,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "National Insurance Institute of Israel",
+    "tier": "policy-publication",
     "title": "Calculator: contributions deducted from an employee",
     "url": "https://www.btl.gov.il/Simulators/Pages/BituahCalculator.aspx",
     "page": "step 3, results table, total row",
@@ -1812,17 +2216,19 @@
    },
    "assumed": [],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "employee_national_insurance_and_health_contributions",
      "value": 5575,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "National Insurance Institute of Israel",
+    "tier": "policy-publication",
     "title": "Calculator: contributions deducted from an employee",
     "url": "https://www.btl.gov.il/Simulators/Pages/BituahCalculator.aspx",
     "page": "step 3, results table, total row",
@@ -1845,12 +2251,13 @@
    },
    "assumed": [],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "employee_national_insurance_reduced_rate",
      "value": 1.04,
      "unit": "percent_of_pay",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.01
     },
     {
@@ -1858,6 +2265,7 @@
      "value": 3.23,
      "unit": "percent_of_pay",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.01
     },
     {
@@ -1865,6 +2273,7 @@
      "value": 4.27,
      "unit": "percent_of_pay",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.01
     },
     {
@@ -1872,6 +2281,7 @@
      "value": 7.0,
      "unit": "percent_of_pay",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.01
     },
     {
@@ -1879,6 +2289,7 @@
      "value": 5.16,
      "unit": "percent_of_pay",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.01
     },
     {
@@ -1886,6 +2297,7 @@
      "value": 12.16,
      "unit": "percent_of_pay",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.01
     },
     {
@@ -1893,6 +2305,7 @@
      "value": 4.51,
      "unit": "percent_of_pay",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.01
     },
     {
@@ -1900,11 +2313,13 @@
      "value": 7.6,
      "unit": "percent_of_pay",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.01
     }
    ],
    "source": {
     "publisher": "National Insurance Institute of Israel",
+    "tier": "policy-publication",
     "title": "Employer circular 1514, dated 01/01/2025, contribution rates for January 2025 only",
     "url": "https://www.btl.gov.il/Insurance/HozrimBituah/Hozrim/%D7%A9%D7%99%D7%A0%D7%95%D7%99%20%D7%91%D7%AA%D7%A9%D7%9C%D7%95%D7%9D%20%D7%93%D7%9E%D7%99%20%D7%91%D7%99%D7%98%D7%95%D7%97%20%D7%9C%D7%90%D7%95%D7%9E%D7%99%20%D7%95%D7%93%D7%9E%D7%99%20%D7%91%D7%99%D7%98%D7%95%D7%97%20%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA%20%D7%91%D7%97%D7%95%D7%93%D7%A9%20%D7%99%D7%A0%D7%95%D7%90%D7%A8%202025.pdf",
     "page": "p. 5 table, first row, and p. 18 table by branch",
@@ -1926,12 +2341,13 @@
    },
    "assumed": [],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "employee_national_insurance_reduced_rate",
      "value": 1.04,
      "unit": "percent_of_pay",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.01
     },
     {
@@ -1939,6 +2355,7 @@
      "value": 3.23,
      "unit": "percent_of_pay",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.01
     },
     {
@@ -1946,6 +2363,7 @@
      "value": 4.27,
      "unit": "percent_of_pay",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.01
     },
     {
@@ -1953,6 +2371,7 @@
      "value": 7.0,
      "unit": "percent_of_pay",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.01
     },
     {
@@ -1960,6 +2379,7 @@
      "value": 5.17,
      "unit": "percent_of_pay",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.01
     },
     {
@@ -1967,6 +2387,7 @@
      "value": 12.17,
      "unit": "percent_of_pay",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.01
     },
     {
@@ -1974,6 +2395,7 @@
      "value": 4.51,
      "unit": "percent_of_pay",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.01
     },
     {
@@ -1981,11 +2403,13 @@
      "value": 7.6,
      "unit": "percent_of_pay",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.01
     }
    ],
    "source": {
     "publisher": "National Insurance Institute of Israel",
+    "tier": "policy-publication",
     "title": "Employer circular 1515, dated 01/01/2025, contribution rates from February 2025",
     "url": "https://www.btl.gov.il/Insurance/HozrimBituah/Hozrim/%D7%A9%D7%99%D7%A0%D7%95%D7%99%20%D7%91%D7%AA%D7%A9%D7%9C%D7%95%D7%9D%20%D7%93%D7%9E%D7%99%20%D7%91%D7%99%D7%98%D7%95%D7%97%20%D7%9C%D7%90%D7%95%D7%9E%D7%99%20%D7%95%D7%93%D7%9E%D7%99%20%D7%91%D7%99%D7%98%D7%95%D7%97%20%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA%20%D7%9C%D7%A9%D7%A0%D7%AA%202025%20%D7%94%D7%97%D7%9C%20%D7%9E%D7%97%D7%95%D7%93%D7%A9%20%D7%A4%D7%91%D7%A8%D7%95%D7%90%D7%A8%202025.pdf",
     "page": "p. 5 table, first row, and p. 18 table by branch",
@@ -2014,6 +2438,7 @@
      "should_come_from": "National Insurance Law §1, \"basic amount\" paragraph (3) (a nominal 6,964 with indexation)",
      "source": {
       "publisher": "National Insurance Institute of Israel",
+      "tier": "policy-publication",
       "title": "Benefit rates, January 2025 (Research and Planning Administration)",
       "url": "https://www.btl.gov.il/Publications/benefits_update/Documents/shiur25.pdf",
       "page": "p. 4",
@@ -2022,12 +2447,13 @@
      }
     }
    ],
-   "printed": [
+   "figures": [
     {
      "output": "maximum_income_for_contributions",
      "value": 50695,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     },
     {
@@ -2035,11 +2461,13 @@
      "value": 7522,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "National Insurance Institute of Israel",
+    "tier": "policy-publication",
     "title": "Employer circular 1514, dated 01/01/2025, contribution rates for January 2025 only",
     "url": "https://www.btl.gov.il/Insurance/HozrimBituah/Hozrim/%D7%A9%D7%99%D7%A0%D7%95%D7%99%20%D7%91%D7%AA%D7%A9%D7%9C%D7%95%D7%9D%20%D7%93%D7%9E%D7%99%20%D7%91%D7%99%D7%98%D7%95%D7%97%20%D7%9C%D7%90%D7%95%D7%9E%D7%99%20%D7%95%D7%93%D7%9E%D7%99%20%D7%91%D7%99%D7%98%D7%95%D7%97%20%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA%20%D7%91%D7%97%D7%95%D7%93%D7%A9%20%D7%99%D7%A0%D7%95%D7%90%D7%A8%202025.pdf",
     "page": "p. 4",
@@ -2061,12 +2489,13 @@
    },
    "assumed": [],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "allowance_child_1",
      "value": 169,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     },
     {
@@ -2074,6 +2503,7 @@
      "value": 214,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     },
     {
@@ -2081,6 +2511,7 @@
      "value": 214,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     },
     {
@@ -2088,6 +2519,7 @@
      "value": 214,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     },
     {
@@ -2095,6 +2527,7 @@
      "value": 169,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     },
     {
@@ -2102,6 +2535,7 @@
      "value": 169,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     },
     {
@@ -2109,11 +2543,13 @@
      "value": 169,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "National Insurance Institute of Israel",
+    "tier": "policy-publication",
     "title": "Benefit rates, January 2025 (Research and Planning Administration)",
     "url": "https://www.btl.gov.il/Publications/benefits_update/Documents/shiur25.pdf",
     "page": "p. 28 (printed XXVIII)",
@@ -2141,12 +2577,13 @@
     }
    ],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "supplement_family_with_three_children",
      "value": 111,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     },
     {
@@ -2154,11 +2591,13 @@
      "value": 222,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "National Insurance Institute of Israel",
+    "tier": "policy-publication",
     "title": "Benefit rates, January 2025 (Research and Planning Administration)",
     "url": "https://www.btl.gov.il/Publications/benefits_update/Documents/shiur25.pdf",
     "page": "p. 28",
@@ -2182,13 +2621,45 @@
     "parents": "married"
    },
    "assumed": [],
-   "supplied": [],
-   "printed": [
+   "supplied": [
+    {
+     "input": "child_is_in_birth_year",
+     "value": true,
+     "unit": "yes or no",
+     "should_come_from": "Income Tax Ordinance §40(ב)(3). The birth year is the tax year in which the child was born.",
+     "source": {
+      "publisher": "ספר החוקים הפתוח (the Open Law Book), he.wikisource.org",
+      "tier": "consolidation-knesset-linked",
+      "title": "Income Tax Ordinance §40(ב)(3)",
+      "url": "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94",
+      "page": "il/statute/income-tax-ordinance/section-40 in corpus release il-rulespec-2026-09-29",
+      "sha256": "87535c2b8cd8aa50b27d32301dc2ddd768390ef64e9fb4f391c3e65fe99dc228",
+      "retrieved": "2026-09-06"
+     }
+    },
+    {
+     "input": "child_is_in_maturity_year",
+     "value": false,
+     "unit": "yes or no",
+     "should_come_from": "Income Tax Ordinance §40(ב)(3). The maturity year is the tax year in which the child turned 18.",
+     "source": {
+      "publisher": "ספר החוקים הפתוח (the Open Law Book), he.wikisource.org",
+      "tier": "consolidation-knesset-linked",
+      "title": "Income Tax Ordinance §40(ב)(3)",
+      "url": "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94",
+      "page": "il/statute/income-tax-ordinance/section-40 in corpus release il-rulespec-2026-09-29",
+      "sha256": "87535c2b8cd8aa50b27d32301dc2ddd768390ef64e9fb4f391c3e65fe99dc228",
+      "retrieved": "2026-09-06"
+     }
+    }
+   ],
+   "figures": [
     {
      "output": "married_man_points",
      "value": 2.5,
      "unit": "credit_points",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 0.25
     },
     {
@@ -2196,6 +2667,7 @@
      "value": 2.5,
      "unit": "credit_points",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 0.25
     },
     {
@@ -2203,6 +2675,7 @@
      "value": 605,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     },
     {
@@ -2210,11 +2683,13 @@
      "value": 605,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "Knesset Research and Information Center",
+    "tier": "reference",
     "title": "תיאור וניתוח ההצעה לריווח מדרגות מס הכנסה החל משנת 2026",
     "url": "https://fs.knesset.gov.il/globaldocs/MMM/a4622f6b-9905-f111-a13e-005056aa7c52/2_a4622f6b-9905-f111-a13e-005056aa7c52_11_21431.pdf",
     "page": "PDF page 2; לוח 2 (table 2)",
@@ -2240,13 +2715,45 @@
     "parents": "married"
    },
    "assumed": [],
-   "supplied": [],
-   "printed": [
+   "supplied": [
+    {
+     "input": "child_is_in_birth_year",
+     "value": false,
+     "unit": "yes or no",
+     "should_come_from": "Income Tax Ordinance §40(ב)(3). The birth year is the tax year in which the child was born.",
+     "source": {
+      "publisher": "ספר החוקים הפתוח (the Open Law Book), he.wikisource.org",
+      "tier": "consolidation-knesset-linked",
+      "title": "Income Tax Ordinance §40(ב)(3)",
+      "url": "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94",
+      "page": "il/statute/income-tax-ordinance/section-40 in corpus release il-rulespec-2026-09-29",
+      "sha256": "87535c2b8cd8aa50b27d32301dc2ddd768390ef64e9fb4f391c3e65fe99dc228",
+      "retrieved": "2026-09-06"
+     }
+    },
+    {
+     "input": "child_is_in_maturity_year",
+     "value": false,
+     "unit": "yes or no",
+     "should_come_from": "Income Tax Ordinance §40(ב)(3). The maturity year is the tax year in which the child turned 18.",
+     "source": {
+      "publisher": "ספר החוקים הפתוח (the Open Law Book), he.wikisource.org",
+      "tier": "consolidation-knesset-linked",
+      "title": "Income Tax Ordinance §40(ב)(3)",
+      "url": "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94",
+      "page": "il/statute/income-tax-ordinance/section-40 in corpus release il-rulespec-2026-09-29",
+      "sha256": "87535c2b8cd8aa50b27d32301dc2ddd768390ef64e9fb4f391c3e65fe99dc228",
+      "retrieved": "2026-09-06"
+     }
+    }
+   ],
+   "figures": [
     {
      "output": "married_man_points",
      "value": 4.5,
      "unit": "credit_points",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 0.25
     },
     {
@@ -2254,6 +2761,7 @@
      "value": 4.5,
      "unit": "credit_points",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 0.25
     },
     {
@@ -2261,6 +2769,7 @@
      "value": 1089,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     },
     {
@@ -2268,11 +2777,13 @@
      "value": 1089,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "Knesset Research and Information Center",
+    "tier": "reference",
     "title": "תיאור וניתוח ההצעה לריווח מדרגות מס הכנסה החל משנת 2026",
     "url": "https://fs.knesset.gov.il/globaldocs/MMM/a4622f6b-9905-f111-a13e-005056aa7c52/2_a4622f6b-9905-f111-a13e-005056aa7c52_11_21431.pdf",
     "page": "PDF page 2; לוח 2 (table 2)",
@@ -2298,13 +2809,45 @@
     "parents": "married"
    },
    "assumed": [],
-   "supplied": [],
-   "printed": [
+   "supplied": [
+    {
+     "input": "child_is_in_birth_year",
+     "value": false,
+     "unit": "yes or no",
+     "should_come_from": "Income Tax Ordinance §40(ב)(3). The birth year is the tax year in which the child was born.",
+     "source": {
+      "publisher": "ספר החוקים הפתוח (the Open Law Book), he.wikisource.org",
+      "tier": "consolidation-knesset-linked",
+      "title": "Income Tax Ordinance §40(ב)(3)",
+      "url": "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94",
+      "page": "il/statute/income-tax-ordinance/section-40 in corpus release il-rulespec-2026-09-29",
+      "sha256": "87535c2b8cd8aa50b27d32301dc2ddd768390ef64e9fb4f391c3e65fe99dc228",
+      "retrieved": "2026-09-06"
+     }
+    },
+    {
+     "input": "child_is_in_maturity_year",
+     "value": false,
+     "unit": "yes or no",
+     "should_come_from": "Income Tax Ordinance §40(ב)(3). The maturity year is the tax year in which the child turned 18.",
+     "source": {
+      "publisher": "ספר החוקים הפתוח (the Open Law Book), he.wikisource.org",
+      "tier": "consolidation-knesset-linked",
+      "title": "Income Tax Ordinance §40(ב)(3)",
+      "url": "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94",
+      "page": "il/statute/income-tax-ordinance/section-40 in corpus release il-rulespec-2026-09-29",
+      "sha256": "87535c2b8cd8aa50b27d32301dc2ddd768390ef64e9fb4f391c3e65fe99dc228",
+      "retrieved": "2026-09-06"
+     }
+    }
+   ],
+   "figures": [
     {
      "output": "married_man_points",
      "value": 3.5,
      "unit": "credit_points",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 0.25
     },
     {
@@ -2312,6 +2855,7 @@
      "value": 3.5,
      "unit": "credit_points",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 0.25
     },
     {
@@ -2319,6 +2863,7 @@
      "value": 847,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     },
     {
@@ -2326,11 +2871,13 @@
      "value": 847,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "Knesset Research and Information Center",
+    "tier": "reference",
     "title": "תיאור וניתוח ההצעה לריווח מדרגות מס הכנסה החל משנת 2026",
     "url": "https://fs.knesset.gov.il/globaldocs/MMM/a4622f6b-9905-f111-a13e-005056aa7c52/2_a4622f6b-9905-f111-a13e-005056aa7c52_11_21431.pdf",
     "page": "PDF page 2; לוח 2 (table 2)",
@@ -2356,13 +2903,45 @@
     "parents": "married"
    },
    "assumed": [],
-   "supplied": [],
-   "printed": [
+   "supplied": [
+    {
+     "input": "child_is_in_birth_year",
+     "value": false,
+     "unit": "yes or no",
+     "should_come_from": "Income Tax Ordinance §40(ב)(3). The birth year is the tax year in which the child was born.",
+     "source": {
+      "publisher": "ספר החוקים הפתוח (the Open Law Book), he.wikisource.org",
+      "tier": "consolidation-knesset-linked",
+      "title": "Income Tax Ordinance §40(ב)(3)",
+      "url": "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94",
+      "page": "il/statute/income-tax-ordinance/section-40 in corpus release il-rulespec-2026-09-29",
+      "sha256": "87535c2b8cd8aa50b27d32301dc2ddd768390ef64e9fb4f391c3e65fe99dc228",
+      "retrieved": "2026-09-06"
+     }
+    },
+    {
+     "input": "child_is_in_maturity_year",
+     "value": false,
+     "unit": "yes or no",
+     "should_come_from": "Income Tax Ordinance §40(ב)(3). The maturity year is the tax year in which the child turned 18.",
+     "source": {
+      "publisher": "ספר החוקים הפתוח (the Open Law Book), he.wikisource.org",
+      "tier": "consolidation-knesset-linked",
+      "title": "Income Tax Ordinance §40(ב)(3)",
+      "url": "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94",
+      "page": "il/statute/income-tax-ordinance/section-40 in corpus release il-rulespec-2026-09-29",
+      "sha256": "87535c2b8cd8aa50b27d32301dc2ddd768390ef64e9fb4f391c3e65fe99dc228",
+      "retrieved": "2026-09-06"
+     }
+    }
+   ],
+   "figures": [
     {
      "output": "married_man_points",
      "value": 2.5,
      "unit": "credit_points",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 0.25
     },
     {
@@ -2370,6 +2949,7 @@
      "value": 2.5,
      "unit": "credit_points",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 0.25
     },
     {
@@ -2377,6 +2957,7 @@
      "value": 605,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     },
     {
@@ -2384,11 +2965,13 @@
      "value": 605,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "Knesset Research and Information Center",
+    "tier": "reference",
     "title": "תיאור וניתוח ההצעה לריווח מדרגות מס הכנסה החל משנת 2026",
     "url": "https://fs.knesset.gov.il/globaldocs/MMM/a4622f6b-9905-f111-a13e-005056aa7c52/2_a4622f6b-9905-f111-a13e-005056aa7c52_11_21431.pdf",
     "page": "PDF page 2; לוח 2 (table 2)",
@@ -2415,13 +2998,45 @@
     "parents": "married"
    },
    "assumed": [],
-   "supplied": [],
-   "printed": [
+   "supplied": [
+    {
+     "input": "child_is_in_birth_year",
+     "value": false,
+     "unit": "yes or no",
+     "should_come_from": "Income Tax Ordinance §40(ב)(3). The birth year is the tax year in which the child was born.",
+     "source": {
+      "publisher": "ספר החוקים הפתוח (the Open Law Book), he.wikisource.org",
+      "tier": "consolidation-knesset-linked",
+      "title": "Income Tax Ordinance §40(ב)(3)",
+      "url": "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94",
+      "page": "il/statute/income-tax-ordinance/section-40 in corpus release il-rulespec-2026-09-29",
+      "sha256": "87535c2b8cd8aa50b27d32301dc2ddd768390ef64e9fb4f391c3e65fe99dc228",
+      "retrieved": "2026-09-06"
+     }
+    },
+    {
+     "input": "child_is_in_maturity_year",
+     "value": false,
+     "unit": "yes or no",
+     "should_come_from": "Income Tax Ordinance §40(ב)(3). The maturity year is the tax year in which the child turned 18.",
+     "source": {
+      "publisher": "ספר החוקים הפתוח (the Open Law Book), he.wikisource.org",
+      "tier": "consolidation-knesset-linked",
+      "title": "Income Tax Ordinance §40(ב)(3)",
+      "url": "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94",
+      "page": "il/statute/income-tax-ordinance/section-40 in corpus release il-rulespec-2026-09-29",
+      "sha256": "87535c2b8cd8aa50b27d32301dc2ddd768390ef64e9fb4f391c3e65fe99dc228",
+      "retrieved": "2026-09-06"
+     }
+    }
+   ],
+   "figures": [
     {
      "output": "married_man_points",
      "value": 1,
      "unit": "credit_points",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 0.25
     },
     {
@@ -2429,6 +3044,7 @@
      "value": 2,
      "unit": "credit_points",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 0.25
     },
     {
@@ -2436,6 +3052,7 @@
      "value": 242,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     },
     {
@@ -2443,11 +3060,13 @@
      "value": 484,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "Knesset Research and Information Center",
+    "tier": "reference",
     "title": "תיאור וניתוח ההצעה לריווח מדרגות מס הכנסה החל משנת 2026",
     "url": "https://fs.knesset.gov.il/globaldocs/MMM/a4622f6b-9905-f111-a13e-005056aa7c52/2_a4622f6b-9905-f111-a13e-005056aa7c52_11_21431.pdf",
     "page": "PDF page 2; לוח 2 (table 2)",
@@ -2473,13 +3092,45 @@
     "parents": "married"
    },
    "assumed": [],
-   "supplied": [],
-   "printed": [
+   "supplied": [
+    {
+     "input": "child_is_in_birth_year",
+     "value": false,
+     "unit": "yes or no",
+     "should_come_from": "Income Tax Ordinance §40(ב)(3). The birth year is the tax year in which the child was born.",
+     "source": {
+      "publisher": "ספר החוקים הפתוח (the Open Law Book), he.wikisource.org",
+      "tier": "consolidation-knesset-linked",
+      "title": "Income Tax Ordinance §40(ב)(3)",
+      "url": "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94",
+      "page": "il/statute/income-tax-ordinance/section-40 in corpus release il-rulespec-2026-09-29",
+      "sha256": "87535c2b8cd8aa50b27d32301dc2ddd768390ef64e9fb4f391c3e65fe99dc228",
+      "retrieved": "2026-09-06"
+     }
+    },
+    {
+     "input": "child_is_in_maturity_year",
+     "value": true,
+     "unit": "yes or no",
+     "should_come_from": "Income Tax Ordinance §40(ב)(3). The maturity year is the tax year in which the child turned 18.",
+     "source": {
+      "publisher": "ספר החוקים הפתוח (the Open Law Book), he.wikisource.org",
+      "tier": "consolidation-knesset-linked",
+      "title": "Income Tax Ordinance §40(ב)(3)",
+      "url": "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94",
+      "page": "il/statute/income-tax-ordinance/section-40 in corpus release il-rulespec-2026-09-29",
+      "sha256": "87535c2b8cd8aa50b27d32301dc2ddd768390ef64e9fb4f391c3e65fe99dc228",
+      "retrieved": "2026-09-06"
+     }
+    }
+   ],
+   "figures": [
     {
      "output": "married_man_points",
      "value": 0,
      "unit": "credit_points",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 0.25
     },
     {
@@ -2487,6 +3138,7 @@
      "value": 0.5,
      "unit": "credit_points",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 0.25
     },
     {
@@ -2494,6 +3146,7 @@
      "value": 0,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     },
     {
@@ -2501,11 +3154,13 @@
      "value": 121,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "Knesset Research and Information Center",
+    "tier": "reference",
     "title": "תיאור וניתוח ההצעה לריווח מדרגות מס הכנסה החל משנת 2026",
     "url": "https://fs.knesset.gov.il/globaldocs/MMM/a4622f6b-9905-f111-a13e-005056aa7c52/2_a4622f6b-9905-f111-a13e-005056aa7c52_11_21431.pdf",
     "page": "PDF page 2; לוח 2 (table 2)",
@@ -2539,17 +3194,19 @@
     }
    ],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "income_tax_before_credits",
      "value": 701,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "Ministry of Finance, Wage and Labour Agreements Division",
+    "tier": "reference",
     "title": "מדרגות מס הכנסה, ביטוח לאומי, ביטוח בריאות, מס ארגון ועלויות מעסיק: אפריל 2026",
     "url": "https://www.gov.il/BlobFolder/reports/press-income-tax-brackets/he/SalaryDataDetails_tax_bracket_2026.pdf",
     "page": "PDF page 1; מס הכנסה, column סכום מצטבר",
@@ -2584,17 +3241,19 @@
     }
    ],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "income_tax_before_credits",
      "value": 1128,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "Ministry of Finance, Wage and Labour Agreements Division",
+    "tier": "reference",
     "title": "מדרגות מס הכנסה, ביטוח לאומי, ביטוח בריאות, מס ארגון ועלויות מעסיק: אפריל 2026",
     "url": "https://www.gov.il/BlobFolder/reports/press-income-tax-brackets/he/SalaryDataDetails_tax_bracket_2026.pdf",
     "page": "PDF page 1; מס הכנסה, column סכום מצטבר",
@@ -2629,17 +3288,19 @@
     }
    ],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "income_tax_before_credits",
      "value": 2916,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "Ministry of Finance, Wage and Labour Agreements Division",
+    "tier": "reference",
     "title": "מדרגות מס הכנסה, ביטוח לאומי, ביטוח בריאות, מס ארגון ועלויות מעסיק: אפריל 2026",
     "url": "https://www.gov.il/BlobFolder/reports/press-income-tax-brackets/he/SalaryDataDetails_tax_bracket_2026.pdf",
     "page": "PDF page 1; מס הכנסה, column סכום מצטבר",
@@ -2674,17 +3335,19 @@
     }
    ],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "income_tax_before_credits",
      "value": 4807,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "Ministry of Finance, Wage and Labour Agreements Division",
+    "tier": "reference",
     "title": "מדרגות מס הכנסה, ביטוח לאומי, ביטוח בריאות, מס ארגון ועלויות מעסיק: אפריל 2026",
     "url": "https://www.gov.il/BlobFolder/reports/press-income-tax-brackets/he/SalaryDataDetails_tax_bracket_2026.pdf",
     "page": "PDF page 1; מס הכנסה, column סכום מצטבר",
@@ -2719,17 +3382,19 @@
     }
    ],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "income_tax_before_credits",
      "value": 12364,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "Ministry of Finance, Wage and Labour Agreements Division",
+    "tier": "reference",
     "title": "מדרגות מס הכנסה, ביטוח לאומי, ביטוח בריאות, מס ארגון ועלויות מעסיק: אפריל 2026",
     "url": "https://www.gov.il/BlobFolder/reports/press-income-tax-brackets/he/SalaryDataDetails_tax_bracket_2026.pdf",
     "page": "PDF page 1; מס הכנסה, column סכום מצטבר",
@@ -2764,17 +3429,19 @@
     }
    ],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "income_tax_before_credits",
      "value": 18680,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "Ministry of Finance, Wage and Labour Agreements Division",
+    "tier": "reference",
     "title": "מדרגות מס הכנסה, ביטוח לאומי, ביטוח בריאות, מס ארגון ועלויות מעסיק: אפריל 2026",
     "url": "https://www.gov.il/BlobFolder/reports/press-income-tax-brackets/he/SalaryDataDetails_tax_bracket_2026.pdf",
     "page": "PDF page 1; מס הכנסה, column סכום מצטבר",
@@ -2809,17 +3476,19 @@
     }
    ],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "income_tax_before_credits",
      "value": 624.8,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.1
     }
    ],
    "source": {
     "publisher": "Knesset Research and Information Center",
+    "tier": "reference",
     "title": "תיאור וניתוח ההצעה לריווח מדרגות מס הכנסה החל משנת 2026",
     "url": "https://fs.knesset.gov.il/globaldocs/MMM/a4622f6b-9905-f111-a13e-005056aa7c52/2_a4622f6b-9905-f111-a13e-005056aa7c52_11_21431.pdf",
     "page": "PDF page 5; לוח 5 (table 5)",
@@ -2854,17 +3523,19 @@
     }
    ],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "income_tax_before_credits",
      "value": 1615.2,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.1
     }
    ],
    "source": {
     "publisher": "Knesset Research and Information Center",
+    "tier": "reference",
     "title": "תיאור וניתוח ההצעה לריווח מדרגות מס הכנסה החל משנת 2026",
     "url": "https://fs.knesset.gov.il/globaldocs/MMM/a4622f6b-9905-f111-a13e-005056aa7c52/2_a4622f6b-9905-f111-a13e-005056aa7c52_11_21431.pdf",
     "page": "PDF page 5; לוח 5 (table 5)",
@@ -2899,17 +3570,19 @@
     }
    ],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "income_tax_before_credits",
      "value": 1985.8,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.1
     }
    ],
    "source": {
     "publisher": "Knesset Research and Information Center",
+    "tier": "reference",
     "title": "תיאור וניתוח ההצעה לריווח מדרגות מס הכנסה החל משנת 2026",
     "url": "https://fs.knesset.gov.il/globaldocs/MMM/a4622f6b-9905-f111-a13e-005056aa7c52/2_a4622f6b-9905-f111-a13e-005056aa7c52_11_21431.pdf",
     "page": "PDF page 5; לוח 5 (table 5)",
@@ -2944,17 +3617,19 @@
     }
    ],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "income_tax_before_credits",
      "value": 2346.0,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.1
     }
    ],
    "source": {
     "publisher": "Knesset Research and Information Center",
+    "tier": "reference",
     "title": "תיאור וניתוח ההצעה לריווח מדרגות מס הכנסה החל משנת 2026",
     "url": "https://fs.knesset.gov.il/globaldocs/MMM/a4622f6b-9905-f111-a13e-005056aa7c52/2_a4622f6b-9905-f111-a13e-005056aa7c52_11_21431.pdf",
     "page": "PDF page 5; לוח 5 (table 5)",
@@ -2989,17 +3664,19 @@
     }
    ],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "income_tax_before_credits",
      "value": 3419.8,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.1
     }
    ],
    "source": {
     "publisher": "Knesset Research and Information Center",
+    "tier": "reference",
     "title": "תיאור וניתוח ההצעה לריווח מדרגות מס הכנסה החל משנת 2026",
     "url": "https://fs.knesset.gov.il/globaldocs/MMM/a4622f6b-9905-f111-a13e-005056aa7c52/2_a4622f6b-9905-f111-a13e-005056aa7c52_11_21431.pdf",
     "page": "PDF page 5; לוח 5 (table 5)",
@@ -3034,17 +3711,19 @@
     }
    ],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "income_tax_before_credits",
      "value": 4807.0,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.1
     }
    ],
    "source": {
     "publisher": "Knesset Research and Information Center",
+    "tier": "reference",
     "title": "תיאור וניתוח ההצעה לריווח מדרגות מס הכנסה החל משנת 2026",
     "url": "https://fs.knesset.gov.il/globaldocs/MMM/a4622f6b-9905-f111-a13e-005056aa7c52/2_a4622f6b-9905-f111-a13e-005056aa7c52_11_21431.pdf",
     "page": "PDF page 5; לוח 5 (table 5)",
@@ -3079,17 +3758,19 @@
     }
    ],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "income_tax_before_credits",
      "value": 6066.3,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.1
     }
    ],
    "source": {
     "publisher": "Knesset Research and Information Center",
+    "tier": "reference",
     "title": "תיאור וניתוח ההצעה לריווח מדרגות מס הכנסה החל משנת 2026",
     "url": "https://fs.knesset.gov.il/globaldocs/MMM/a4622f6b-9905-f111-a13e-005056aa7c52/2_a4622f6b-9905-f111-a13e-005056aa7c52_11_21431.pdf",
     "page": "PDF page 5; לוח 5 (table 5)",
@@ -3133,22 +3814,25 @@
      "unit": "ILS a year",
      "should_come_from": "Income Tax Ordinance §33א with §120א and §120ב (a nominal 504 with indexation)",
      "source": {
-      "publisher": "Knesset Research and Information Center",
-      "title": "תיאור וניתוח ההצעה לריווח מדרגות מס הכנסה החל משנת 2026",
-      "url": "https://fs.knesset.gov.il/globaldocs/MMM/a4622f6b-9905-f111-a13e-005056aa7c52/2_a4622f6b-9905-f111-a13e-005056aa7c52_11_21431.pdf",
-      "page": "PDF page 2",
-      "sha256": "b7e18223263f3d9e18cb6e07fd5550a59f223af4f0ca10f2ca6831a12c9461f0",
-      "published": "2026-02-09",
+      "publisher": "Israel Tax Authority",
+      "tier": "policy-publication",
+      "title": "לוח עזר לחישוב מס הכנסה ממשכורת ושכר עבודה לחודש ינואר 2026 ואילך, מעודכן לאפריל 2026",
+      "url": "https://www.gov.il/BlobFolder/generalpage/income-tax-monthly-deductions-booklet/he/generalInformation_income-tax-monthly-deductions-booklet_monthly-deductions-booklet-2026.pdf",
+      "page": "p. 12, part ג, item א",
+      "sha256": "de6fee7208bdde4ec8b8731be95bcea2106aba449d949e5e646c2a0d5f2182a1",
+      "published": "2026-04 (PDF created 2026-04-15)",
       "retrieved": "2026-12-23"
-     }
+     },
+     "conversion": "The booklet prints 242 a month. 242 × 12 = 2,904."
     }
    ],
-   "printed": [
+   "figures": [
     {
      "output": "income_tax_before_credits",
      "value": 839.6,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.1
     },
     {
@@ -3156,6 +3840,7 @@
      "value": 2.25,
      "unit": "credit_points",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 0.25
     },
     {
@@ -3163,11 +3848,13 @@
      "value": 295.1,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.1
     }
    ],
    "source": {
     "publisher": "Knesset Research and Information Center",
+    "tier": "reference",
     "title": "תיאור וניתוח ההצעה לריווח מדרגות מס הכנסה החל משנת 2026",
     "url": "https://fs.knesset.gov.il/globaldocs/MMM/a4622f6b-9905-f111-a13e-005056aa7c52/2_a4622f6b-9905-f111-a13e-005056aa7c52_11_21431.pdf",
     "page": "PDF page 2; 1.1-1.2",
@@ -3211,22 +3898,25 @@
      "unit": "ILS a year",
      "should_come_from": "Income Tax Ordinance §33א with §120א and §120ב (a nominal 504 with indexation)",
      "source": {
-      "publisher": "Knesset Research and Information Center",
-      "title": "תיאור וניתוח ההצעה לריווח מדרגות מס הכנסה החל משנת 2026",
-      "url": "https://fs.knesset.gov.il/globaldocs/MMM/a4622f6b-9905-f111-a13e-005056aa7c52/2_a4622f6b-9905-f111-a13e-005056aa7c52_11_21431.pdf",
-      "page": "PDF page 2",
-      "sha256": "b7e18223263f3d9e18cb6e07fd5550a59f223af4f0ca10f2ca6831a12c9461f0",
-      "published": "2026-02-09",
+      "publisher": "Israel Tax Authority",
+      "tier": "policy-publication",
+      "title": "לוח עזר לחישוב מס הכנסה ממשכורת ושכר עבודה לחודש ינואר 2026 ואילך, מעודכן לאפריל 2026",
+      "url": "https://www.gov.il/BlobFolder/generalpage/income-tax-monthly-deductions-booklet/he/generalInformation_income-tax-monthly-deductions-booklet_monthly-deductions-booklet-2026.pdf",
+      "page": "p. 12, part ג, item א",
+      "sha256": "de6fee7208bdde4ec8b8731be95bcea2106aba449d949e5e646c2a0d5f2182a1",
+      "published": "2026-04 (PDF created 2026-04-15)",
       "retrieved": "2026-12-23"
-     }
+     },
+     "conversion": "The booklet prints 242 a month. 242 × 12 = 2,904."
     }
    ],
-   "printed": [
+   "figures": [
     {
      "output": "income_tax_before_credits",
      "value": 839.6,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.1
     },
     {
@@ -3234,18 +3924,21 @@
      "value": 0.5,
      "unit": "credit_points",
      "basis": "year",
-     "source_rounding": 0.25
+     "stated_in": "words",
+     "source_says": "Another half credit point, written out."
     },
     {
      "output": "income_tax_after_credits",
      "value": 174.1,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.1
     }
    ],
    "source": {
     "publisher": "Knesset Research and Information Center",
+    "tier": "reference",
     "title": "תיאור וניתוח ההצעה לריווח מדרגות מס הכנסה החל משנת 2026",
     "url": "https://fs.knesset.gov.il/globaldocs/MMM/a4622f6b-9905-f111-a13e-005056aa7c52/2_a4622f6b-9905-f111-a13e-005056aa7c52_11_21431.pdf",
     "page": "PDF page 2; 1.1-1.2",
@@ -3269,17 +3962,19 @@
    },
    "assumed": [],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "reserve_duty_points",
      "value": 4,
      "unit": "credit_points",
      "basis": "year",
+     "stated_in": "digits",
      "source_rounding": 0.25
     }
    ],
    "source": {
     "publisher": "Israel Tax Authority",
+    "tier": "policy-publication",
     "title": "Letter to employers: section 39B, credit points for reserve duty as a combat soldier",
     "url": "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/employers-info161225-1/he/IncomeTax_employers-info161225-1.pdf",
     "page": "PDF page 1, table under point 3",
@@ -3303,17 +3998,19 @@
    },
    "assumed": [],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "employee_national_insurance_and_health_contributions",
      "value": 128.1,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.01
     }
    ],
    "source": {
     "publisher": "National Insurance Institute of Israel",
+    "tier": "policy-publication",
     "title": "Calculator: contributions deducted from an employee",
     "url": "https://www.btl.gov.il/Simulators/Pages/BituahCalculator.aspx",
     "page": "step 3, results table, total row",
@@ -3337,17 +4034,19 @@
    },
    "assumed": [],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "employee_national_insurance_and_health_contributions",
      "value": 328.92,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.01
     }
    ],
    "source": {
     "publisher": "National Insurance Institute of Israel",
+    "tier": "policy-publication",
     "title": "Calculator: contributions deducted from an employee",
     "url": "https://www.btl.gov.il/Simulators/Pages/BituahCalculator.aspx",
     "page": "step 3, results table, total row",
@@ -3371,17 +4070,19 @@
    },
    "assumed": [],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "employee_national_insurance_and_health_contributions",
      "value": 329.04,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.01
     }
    ],
    "source": {
     "publisher": "National Insurance Institute of Israel",
+    "tier": "policy-publication",
     "title": "Calculator: contributions deducted from an employee",
     "url": "https://www.btl.gov.il/Simulators/Pages/BituahCalculator.aspx",
     "page": "step 3, results table, total row",
@@ -3405,17 +4106,19 @@
    },
    "assumed": [],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "employee_national_insurance_and_health_contributions",
      "value": 608.46,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.01
     }
    ],
    "source": {
     "publisher": "National Insurance Institute of Israel",
+    "tier": "policy-publication",
     "title": "Calculator: contributions deducted from an employee",
     "url": "https://www.btl.gov.il/Simulators/Pages/BituahCalculator.aspx",
     "page": "step 3, results table, total row",
@@ -3439,17 +4142,19 @@
    },
    "assumed": [],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "employee_national_insurance_and_health_contributions",
      "value": 1825,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "National Insurance Institute of Israel",
+    "tier": "policy-publication",
     "title": "Calculator: contributions deducted from an employee",
     "url": "https://www.btl.gov.il/Simulators/Pages/BituahCalculator.aspx",
     "page": "step 3, results table, total row",
@@ -3473,17 +4178,19 @@
    },
    "assumed": [],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "employee_national_insurance_and_health_contributions",
      "value": 5709,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "National Insurance Institute of Israel",
+    "tier": "policy-publication",
     "title": "Calculator: contributions deducted from an employee",
     "url": "https://www.btl.gov.il/Simulators/Pages/BituahCalculator.aspx",
     "page": "step 3, results table, total row",
@@ -3507,17 +4214,19 @@
    },
    "assumed": [],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "employee_national_insurance_and_health_contributions",
      "value": 5709,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "National Insurance Institute of Israel",
+    "tier": "policy-publication",
     "title": "Calculator: contributions deducted from an employee",
     "url": "https://www.btl.gov.il/Simulators/Pages/BituahCalculator.aspx",
     "page": "step 3, results table, total row",
@@ -3540,12 +4249,13 @@
    },
    "assumed": [],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "employee_national_insurance_reduced_rate",
      "value": 1.04,
      "unit": "percent_of_pay",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.01
     },
     {
@@ -3553,6 +4263,7 @@
      "value": 3.23,
      "unit": "percent_of_pay",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.01
     },
     {
@@ -3560,6 +4271,7 @@
      "value": 4.27,
      "unit": "percent_of_pay",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.01
     },
     {
@@ -3567,6 +4279,7 @@
      "value": 7.0,
      "unit": "percent_of_pay",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.01
     },
     {
@@ -3574,6 +4287,7 @@
      "value": 5.17,
      "unit": "percent_of_pay",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.01
     },
     {
@@ -3581,6 +4295,7 @@
      "value": 12.17,
      "unit": "percent_of_pay",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.01
     },
     {
@@ -3588,6 +4303,7 @@
      "value": 4.51,
      "unit": "percent_of_pay",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.01
     },
     {
@@ -3595,11 +4311,13 @@
      "value": 7.6,
      "unit": "percent_of_pay",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 0.01
     }
    ],
    "source": {
     "publisher": "National Insurance Institute of Israel",
+    "tier": "policy-publication",
     "title": "Employer circular 1522, dated 01/04/2026, contribution rates for 2026",
     "url": "https://www.btl.gov.il/Insurance/HozrimBituah/Hozrim/%D7%A9%D7%99%D7%A0%D7%95%D7%99%20%D7%91%D7%AA%D7%A9%D7%9C%D7%95%D7%9D%20%D7%93%D7%9E%D7%99%20%D7%91%D7%99%D7%98%D7%95%D7%97%20%D7%9C%D7%90%D7%95%D7%9E%D7%99%20%D7%95%D7%93%D7%9E%D7%99%20%D7%91%D7%99%D7%98%D7%95%D7%97%20%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA%20%D7%9C%D7%A9%D7%A0%D7%AA%202026.pdf",
     "page": "p. 5 table, first row, and p. 18 table by branch",
@@ -3634,6 +4352,7 @@
      "should_come_from": "National Insurance Law §1, \"basic amount\" paragraph (3) (a nominal 6,964 with indexation)",
      "source": {
       "publisher": "National Insurance Institute of Israel",
+      "tier": "policy-publication",
       "title": "Benefits update, January 2026",
       "url": "https://www.btl.gov.il/Publications/benefits_update/Documents/hozerkizba2026.pdf",
       "page": "p. 4",
@@ -3648,6 +4367,7 @@
      "should_come_from": "The consumer price index of the Central Bureau of Statistics, which National Insurance Law §334 reads. The corpus does not hold it.",
      "source": {
       "publisher": "Bank of Israel",
+      "tier": "reference",
       "title": "Prices dataflow (PRI), series CP, the general consumer price index of the Central Bureau of Statistics",
       "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/PRI/1.0/CP?startPeriod=2024-11-01&endPeriod=2025-11-30&format=csv",
       "page": "row 2025-11, column OBS_VALUE",
@@ -3662,6 +4382,7 @@
      "should_come_from": "The consumer price index of the Central Bureau of Statistics, which National Insurance Law §334 reads. The corpus does not hold it.",
      "source": {
       "publisher": "Bank of Israel",
+      "tier": "reference",
       "title": "Prices dataflow (PRI), series CP, the general consumer price index of the Central Bureau of Statistics",
       "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/PRI/1.0/CP?startPeriod=2024-11-01&endPeriod=2025-11-30&format=csv",
       "page": "row 2024-11, column OBS_VALUE",
@@ -3670,12 +4391,13 @@
      }
     }
    ],
-   "printed": [
+   "figures": [
     {
      "output": "maximum_income_for_contributions",
      "value": 51910,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     },
     {
@@ -3683,11 +4405,13 @@
      "value": 7703,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "National Insurance Institute of Israel",
+    "tier": "policy-publication",
     "title": "Employer circular 1522, dated 01/04/2026, contribution rates for 2026",
     "url": "https://www.btl.gov.il/Insurance/HozrimBituah/Hozrim/%D7%A9%D7%99%D7%A0%D7%95%D7%99%20%D7%91%D7%AA%D7%A9%D7%9C%D7%95%D7%9D%20%D7%93%D7%9E%D7%99%20%D7%91%D7%99%D7%98%D7%95%D7%97%20%D7%9C%D7%90%D7%95%D7%9E%D7%99%20%D7%95%D7%93%D7%9E%D7%99%20%D7%91%D7%99%D7%98%D7%95%D7%97%20%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA%20%D7%9C%D7%A9%D7%A0%D7%AA%202026.pdf",
     "page": "p. 4",
@@ -3710,12 +4434,13 @@
    },
    "assumed": [],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "allowance_child_1",
      "value": 173,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     },
     {
@@ -3723,6 +4448,7 @@
      "value": 219,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     },
     {
@@ -3730,6 +4456,7 @@
      "value": 219,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     },
     {
@@ -3737,6 +4464,7 @@
      "value": 219,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     },
     {
@@ -3744,6 +4472,7 @@
      "value": 173,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     },
     {
@@ -3751,6 +4480,7 @@
      "value": 173,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     },
     {
@@ -3758,11 +4488,13 @@
      "value": 173,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "National Insurance Institute of Israel",
+    "tier": "policy-publication",
     "title": "Benefits update, January 2026",
     "url": "https://www.btl.gov.il/Publications/benefits_update/Documents/hozerkizba2026.pdf",
     "page": "p. 26",
@@ -3790,12 +4522,13 @@
     }
    ],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "supplement_family_with_three_children",
      "value": 113,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     },
     {
@@ -3803,11 +4536,13 @@
      "value": 226,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "National Insurance Institute of Israel",
+    "tier": "policy-publication",
     "title": "Benefits update, January 2026",
     "url": "https://www.btl.gov.il/Publications/benefits_update/Documents/hozerkizba2026.pdf",
     "page": "p. 27",
@@ -3858,6 +4593,7 @@
      "should_come_from": "National Insurance Law §1, \"basic amount\" paragraph (2)(א) (a nominal 150 with indexation)",
      "source": {
       "publisher": "National Insurance Institute of Israel",
+      "tier": "policy-publication",
       "title": "Benefits update, January 2026",
       "url": "https://www.btl.gov.il/Publications/benefits_update/Documents/hozerkizba2026.pdf",
       "page": "p. 26",
@@ -3872,6 +4608,7 @@
      "should_come_from": "National Insurance Law §1, \"basic amount\" paragraph (2)(ב) (a nominal 188 with indexation)",
      "source": {
       "publisher": "National Insurance Institute of Israel",
+      "tier": "policy-publication",
       "title": "Benefits update, January 2026",
       "url": "https://www.btl.gov.il/Publications/benefits_update/Documents/hozerkizba2026.pdf",
       "page": "p. 26",
@@ -3880,17 +4617,19 @@
      }
     }
    ],
-   "printed": [
+   "figures": [
     {
      "output": "family_child_allowance",
      "value": 173,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "National Insurance Institute of Israel",
+    "tier": "policy-publication",
     "title": "Calculator: child allowance",
     "url": "https://www.btl.gov.il/benefits/children/Pages/Calculator.aspx",
     "page": "step 2, results",
@@ -3942,6 +4681,7 @@
      "should_come_from": "National Insurance Law §1, \"basic amount\" paragraph (2)(א) (a nominal 150 with indexation)",
      "source": {
       "publisher": "National Insurance Institute of Israel",
+      "tier": "policy-publication",
       "title": "Benefits update, January 2026",
       "url": "https://www.btl.gov.il/Publications/benefits_update/Documents/hozerkizba2026.pdf",
       "page": "p. 26",
@@ -3956,6 +4696,7 @@
      "should_come_from": "National Insurance Law §1, \"basic amount\" paragraph (2)(ב) (a nominal 188 with indexation)",
      "source": {
       "publisher": "National Insurance Institute of Israel",
+      "tier": "policy-publication",
       "title": "Benefits update, January 2026",
       "url": "https://www.btl.gov.il/Publications/benefits_update/Documents/hozerkizba2026.pdf",
       "page": "p. 26",
@@ -3964,17 +4705,19 @@
      }
     }
    ],
-   "printed": [
+   "figures": [
     {
      "output": "family_child_allowance",
      "value": 392,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "National Insurance Institute of Israel",
+    "tier": "policy-publication",
     "title": "Calculator: child allowance",
     "url": "https://www.btl.gov.il/benefits/children/Pages/Calculator.aspx",
     "page": "step 2, results",
@@ -4019,17 +4762,19 @@
     }
    ],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "family_child_allowance",
      "value": 611,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "National Insurance Institute of Israel",
+    "tier": "policy-publication",
     "title": "Calculator: child allowance",
     "url": "https://www.btl.gov.il/benefits/children/Pages/Calculator.aspx",
     "page": "step 2, results",
@@ -4074,17 +4819,19 @@
     }
    ],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "family_child_allowance",
      "value": 1003,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "National Insurance Institute of Israel",
+    "tier": "policy-publication",
     "title": "Calculator: child allowance",
     "url": "https://www.btl.gov.il/benefits/children/Pages/Calculator.aspx",
     "page": "step 2, results",
@@ -4129,17 +4876,19 @@
     }
    ],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "family_child_allowance",
      "value": 1522,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "National Insurance Institute of Israel",
+    "tier": "policy-publication",
     "title": "Calculator: child allowance",
     "url": "https://www.btl.gov.il/benefits/children/Pages/Calculator.aspx",
     "page": "step 2, results",
@@ -4184,17 +4933,19 @@
     }
    ],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "family_child_allowance",
      "value": 392,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "National Insurance Institute of Israel",
+    "tier": "policy-publication",
     "title": "Calculator: child allowance",
     "url": "https://www.btl.gov.il/benefits/children/Pages/Calculator.aspx",
     "page": "step 2, results",
@@ -4239,17 +4990,19 @@
     }
    ],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "family_child_allowance",
      "value": 724,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "National Insurance Institute of Israel",
+    "tier": "policy-publication",
     "title": "Calculator: child allowance",
     "url": "https://www.btl.gov.il/benefits/children/Pages/Calculator.aspx",
     "page": "step 2, results",
@@ -4294,17 +5047,19 @@
     }
    ],
    "supplied": [],
-   "printed": [
+   "figures": [
     {
      "output": "family_child_allowance",
      "value": 1056,
      "unit": "ILS",
      "basis": "month",
+     "stated_in": "digits",
      "source_rounding": 1
     }
    ],
    "source": {
     "publisher": "National Insurance Institute of Israel",
+    "tier": "policy-publication",
     "title": "Calculator: child allowance",
     "url": "https://www.btl.gov.il/benefits/children/Pages/Calculator.aspx",
     "page": "step 2, results",

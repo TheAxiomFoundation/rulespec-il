@@ -1,8 +1,11 @@
 """The official cases are well formed, and the scorer reports a wrong value as wrong.
 
-Most tests use a stand-in engine. The last two run the real one: the binary that
-``AXIOM_RULES_ENGINE_BIN`` names, or else ``axiom-rules-engine`` on PATH, where the shared CI
-workflow puts the commit this repository pins. Without either, they are skipped.
+No test depends on what the modules under il/ answer today, so a re-encode or an engine update can
+land on its own. The scoreboard is a dated report. While it still names the modules and the pinned
+engine in this checkout, the last test scores every case again and compares. After either changes,
+that test is skipped until the scoreboard is written again; ``official_cases.py --check`` says so.
+It runs the binary that ``AXIOM_RULES_ENGINE_BIN`` names, or else ``axiom-rules-engine`` on PATH,
+where the shared CI workflow puts the pinned commit.
 """
 
 from __future__ import annotations
@@ -26,27 +29,52 @@ from rulespec_il import official_cases as oc
 
 DOCUMENT = json.loads(oc.CASES.read_text(encoding="utf-8"))
 CASES = {case["id"]: case for case in DOCUMENT["cases"]}
+BOARD = json.loads(oc.SCOREBOARD.read_text(encoding="utf-8"))
+MISSES = [row for row in BOARD["results"] if row["status"] == "mismatch"]
 BINARY = os.environ.get("AXIOM_RULES_ENGINE_BIN") or shutil.which("axiom-rules-engine")
-needs_engine = pytest.mark.skipif(not BINARY, reason="no axiom-rules-engine binary found")
+OUT_OF_DATE = oc.out_of_date(BOARD["stamp"])
+SUPPLEMENT = "supplement_family_with_three_children"
+TIERS = {"policy-publication", "consolidation-knesset-linked", "reference"}
 
 
 class StandIn:
-    """An engine that gives one answer to everything, or one per output, or refuses."""
+    """An engine that gives one answer to everything, one per output, or a function's answer."""
 
-    def __init__(self, answer=None, refusal: str | None = None) -> None:
-        self.answer, self.refusal = answer, refusal
+    def __init__(self, answer) -> None:
+        self.answer = answer
 
     def run(self, module, inputs, outputs, period):
-        if self.refusal:
-            raise oc.EngineRefusal(self.refusal)
-        given = self.answer
+        given = self.answer(inputs) if callable(self.answer) else self.answer
         answers = given if isinstance(given, dict) else dict.fromkeys(outputs, given)
         return {name: Decimal(str(answers[name])) for name in outputs}
+
+
+def _figure(case_id: str, output: str) -> dict:
+    return next(entry for entry in CASES[case_id]["figures"] if entry["output"] == output)
+
+
+def _score(case_id: str, output: str, answer) -> dict:
+    return oc.score_figure(CASES[case_id], _figure(case_id, output), StandIn(answer))
+
+
+@pytest.fixture
+def recorded(monkeypatch) -> None:
+    """Misses recorded for the test, so that a repair can take the real entries away."""
+    entries = {
+        ("il-2026-monthly-60130", "income_tax_before_credits"): ("18680", "224163.6", "2446.8"),
+        ("child-allowance-by-order-2025", "allowance_child_5"): ("169", "150"),
+        ("child-allowance-supplement-2026", SUPPLEMENT): ("113", "98"),
+        ("ni-bounds-2026", "reduced_rate_ceiling"): ("7703", "7699.59394243"),
+    }
+    misses = {key: ("entry", tuple(map(Decimal, numbers))) for key, numbers in entries.items()}
+    monkeypatch.setattr(oc, "RECORDED_MISSES", misses)
+    monkeypatch.setattr(oc, "UNEXPLAINED", frozenset())
 
 
 def _check_source(source: dict) -> None:
     for key in ("publisher", "title", "url", "page"):
         assert source[key]
+    assert source["tier"] in TIERS
     assert source["url"].startswith("https://")
     assert re.fullmatch(r"[0-9a-f]{64}", source["sha256"])
     assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", source["retrieved"])
@@ -57,7 +85,7 @@ def test_reference_file_schema() -> None:
     assert DOCUMENT["jurisdiction"] == "il"
     assert len(CASES) == len(DOCUMENT["cases"]), "case ids repeat"
     for case in DOCUMENT["cases"]:
-        required = {"id", "year", "kind", "period", "facts", "assumed", "supplied", "printed"}
+        required = {"id", "year", "kind", "period", "facts", "assumed", "supplied", "figures"}
         assert required | {"source"} <= set(case) <= required | {"source", "notes"}, case["id"]
         assert case["year"] in (2025, 2026)
         assert set(case["period"]) == {"period_kind", "start", "end"}
@@ -66,19 +94,51 @@ def test_reference_file_schema() -> None:
         _check_source(case["source"])
         for entry in case["assumed"]:
             assert set(entry) == {"fact", "value", "why"}
-        for entry in case["supplied"]:
-            assert set(entry) == {"input", "value", "unit", "should_come_from", "source"}
-            _check_source(entry["source"])
-        assert case["printed"], case["id"]
-        outputs = [printed["output"] for printed in case["printed"]]
+        assert case["figures"], case["id"]
+        outputs = [figure["output"] for figure in case["figures"]]
         assert len(outputs) == len(set(outputs)), case["id"]
-        for printed in case["printed"]:
-            assert set(printed) == {"output", "value", "unit", "basis", "source_rounding"}
-            assert type(printed["value"]) in (int, float)
-            assert printed["unit"] in DOCUMENT["units"]
-            assert printed["unit"] in oc.TOLERANCE
-            assert printed["source_rounding"] > 0
-            assert (case["kind"], printed["output"]) in oc.ROUTES, printed["output"]
+        for figure in case["figures"]:
+            common = {"output", "value", "unit", "basis", "stated_in"}
+            if figure["stated_in"] == "words":
+                assert set(figure) == common | {"source_says"}
+            else:
+                assert figure["stated_in"] == "digits"
+                assert set(figure) == common | {"source_rounding"}
+                assert figure["source_rounding"] > 0
+            assert type(figure["value"]) in (int, float)
+            assert figure["unit"] in DOCUMENT["units"]
+            assert figure["unit"] in oc.TOLERANCE
+            assert (case["kind"], figure["output"]) in oc.ROUTES, figure["output"]
+
+
+def test_supplied_inputs_are_sourced_and_disclosed() -> None:
+    for case in DOCUMENT["cases"]:
+        used = set()
+        for figure in case["figures"]:
+            target = oc.find_target(case, figure)
+            if isinstance(target, oc.Route):
+                used |= set(target.supplied)
+        assert {entry["input"] for entry in case["supplied"]} == used, case["id"]
+        for entry in case["supplied"]:
+            keys = {"input", "value", "unit", "should_come_from", "source"}
+            assert keys <= set(entry) <= keys | {"conversion"}
+            _check_source(entry["source"])
+            if entry["unit"].startswith("ILS"):
+                # docs/sources-and-provenance.md admits only this tier for a regulated amount.
+                assert entry["source"]["tier"] == "policy-publication", case["id"]
+
+
+def test_the_scorer_does_not_classify_a_child_by_age() -> None:
+    """Section 66 leaves the birth and maturity years to section 40(b)(3)."""
+    for case_id in ("il-2025-child-credit-points-age-18", "il-2026-child-credit-points-age-18"):
+        case = copy.deepcopy(CASES[case_id])
+        for entry in case["supplied"]:
+            entry["value"] = not entry["value"]
+        for figure in case["figures"][:2]:
+            (before,) = oc.find_target(CASES[case_id], figure).inputs(CASES[case_id])
+            (after,) = oc.find_target(case, figure).inputs(case)
+            flipped = {name for name in before if before[name] != after[name]}
+            assert len(flipped) == len(case["supplied"])
 
 
 def test_each_year_has_at_least_thirty_cases() -> None:
@@ -86,18 +146,17 @@ def test_each_year_has_at_least_thirty_cases() -> None:
         assert sum(case["year"] == year for case in DOCUMENT["cases"]) >= 30
 
 
-def test_a_wrong_printed_value_is_a_mismatch() -> None:
+def test_a_wrong_figure_is_a_mismatch() -> None:
     case = CASES["il-2026-monthly-10060"]
-    true_value = case["printed"][0]["value"]
+    true_value = case["figures"][0]["value"]
     # The route adds two rules and turns a year into a month.
     engine = StandIn(Decimal(true_value) * 12 / 2)
-    assert oc.score_output(case, case["printed"][0], engine)["status"] == "match"
+    assert oc.score_figure(case, case["figures"][0], engine)["status"] == "match"
 
-    planted = copy.deepcopy(case["printed"][0])
-    planted["value"] = true_value + 2
-    row = oc.score_output(case, planted, engine)
+    planted = case["figures"][0] | {"value": true_value + 2}
+    row = oc.score_figure(case, planted, engine)
     assert row["status"] == "mismatch"
-    assert (row["printed"], row["computed"], row["difference"]) == (true_value + 2, true_value, -2)
+    assert (row["stated"], row["computed"], row["difference"]) == (true_value + 2, true_value, -2)
 
 
 @pytest.mark.parametrize(
@@ -110,157 +169,206 @@ def test_a_wrong_printed_value_is_a_mismatch() -> None:
     ],
 )
 def test_tolerance(unit: str, off_by: str, status: str) -> None:
-    printed = {"value": 100, "unit": unit, "source_rounding": 1}
-    assert oc.compare(printed, Decimal(100) + Decimal(off_by))["status"] == status
+    figure = {"value": 100, "unit": unit}
+    assert oc.compare(figure, Decimal(100) + Decimal(off_by))["status"] == status
 
 
-def test_only_a_missing_version_counts_as_not_covered() -> None:
-    case = CASES["il-2025-annual-100000"]
-    refusal = f"derived `income_tax` {oc.NO_VERSION} 2025-01-01"
-    row = oc.score_output(case, case["printed"][0], StandIn(refusal=refusal))
-    assert row["status"] == "not_covered"
-    assert "§121" in row["missing"]
+@pytest.mark.parametrize("case_id", ["ni-bounds-2026", "il-2026-monthly-7010"])
+def test_a_refusal_by_the_engine_is_never_read_as_not_covered(case_id: str) -> None:
+    def refuse(inputs):
+        raise RuntimeError("derived `new_dependency` has no formula version at 2026-01-01")
 
-    with pytest.raises(oc.EngineRefusal):
-        oc.score_output(case, case["printed"][0], StandIn(refusal="missing input `x`"))
+    with pytest.raises(RuntimeError, match="new_dependency"):
+        _score(case_id, CASES[case_id]["figures"][-1]["output"], refuse)
 
 
-def test_every_gap_is_still_a_gap() -> None:
-    gaps = 0
-    for case in DOCUMENT["cases"]:
-        for printed in case["printed"]:
-            target = oc.ROUTES[case["kind"], printed["output"]]
-            if not isinstance(target, (oc.Route, oc.Gap)):
-                target = target(case)
-            if isinstance(target, oc.Gap):
-                oc.check_gap(target, case)
-                gaps += 1
-    assert gaps
+def test_each_benefit_has_to_give_the_supplement_alone(recorded) -> None:
+    names = (
+        "parent_receives_income_support_benefit",
+        "parent_receives_monthly_maintenance_payment",
+    )
+    scored = ("child-allowance-supplement-2026", SUPPLEMENT)
+    for name in names:
+        row = _score(*scored, lambda inputs, name=name: 113 if inputs[name] else 0)
+        assert (row["status"], row["computed"]) == ("mismatch", 0)
+        # The recorded 98 for two of the three does not cover the third.
+        assert _score(*scored, lambda inputs, name=name: 98 if inputs[name] else 0)["gap"] is None
+        assert _score(*scored, lambda inputs, name=name: 98 if inputs[name] else 105)["gap"] is None
+    assert _score(*scored, 113)["status"] == "match"
+    assert _score(*scored, 98)["gap"] == "entry"
+
+
+MODULE = """
+module:
+  deferred_outputs:
+  - output: il:statutes/act/section-1#left_out
+rules:
+- name: answer
+  versions:
+  - {effective_from: '2026-01-01', formula: known_input}
+"""
 
 
 @pytest.mark.parametrize(
-    "gap",
+    ("still_missing", "filled"),
     [
-        oc.Gap("encoded module", not_modules=(f"{oc.ITO}/section-121",)),
-        oc.Gap("output not deferred", deferred=(f"il:{oc.ITO}/section-121#income_tax",)),
-        oc.Gap("input that exists", not_inputs=((oc.PIPELINE, "child_2_age_at_month_years"),)),
-        oc.Gap("version in force", no_version=(f"il:{oc.ITO}/section-121#income_tax",)),
+        (
+            {"not_modules": ("statutes/act/section-2",)},
+            {"not_modules": ("statutes/act/section-1",)},
+        ),
+        (
+            {"deferred": ("il:statutes/act/section-1#left_out",)},
+            {"deferred": ("il:statutes/act/section-1#answer",)},
+        ),
+        (
+            {"not_inputs": (("statutes/act/section-1", "other_input"),)},
+            {"not_inputs": (("statutes/act/section-1", "known_input"),)},
+        ),
     ],
 )
-def test_a_gap_that_has_been_filled_is_an_error(gap) -> None:
+def test_a_gap_that_has_been_filled_is_an_error(tmp_path, still_missing, filled) -> None:
+    (tmp_path / "il/statutes/act").mkdir(parents=True)
+    (tmp_path / "il/statutes/act/section-1.yaml").write_text(MODULE)
+    case = CASES["il-2025-annual-100000"]
+    oc.check_gap(oc.Gap("missing", **still_missing), case, tmp_path)
     with pytest.raises(oc.StaleGap):
-        oc.check_gap(gap, CASES["il-2026-monthly-10060"])
+        oc.check_gap(oc.Gap("filled", **filled), case, tmp_path)
+
+
+def test_a_rule_with_no_version_yet_is_a_gap_until_it_has_one(tmp_path) -> None:
+    (tmp_path / "il/statutes/act").mkdir(parents=True)
+    (tmp_path / "il/statutes/act/section-1.yaml").write_text(MODULE)
+    gap = oc.Gap("no version", no_version=("il:statutes/act/section-1#answer",))
+    oc.check_gap(gap, CASES["il-2025-annual-100000"], tmp_path)
+    with pytest.raises(oc.StaleGap):
+        oc.check_gap(gap, CASES["il-2026-monthly-10060"], tmp_path)
+    gone = oc.Gap("renamed", no_version=("il:statutes/act/section-1#renamed",))
+    with pytest.raises(oc.StaleGap):
+        oc.check_gap(gone, CASES["il-2025-annual-100000"], tmp_path)
 
 
 def test_scoreboard_belongs_to_these_cases() -> None:
-    board = json.loads(oc.SCOREBOARD.read_text(encoding="utf-8"))
-    assert board["stamp"]["cases_sha256"] == hashlib.sha256(oc.CASES.read_bytes()).hexdigest()
-    assert board["summary"] == oc.summarise(board["results"])
-    assert oc.SCOREBOARD_DOC.read_text(encoding="utf-8") == oc.render(board)
-    printed = [
-        (case["id"], printed["output"], printed["value"])
+    assert BOARD["stamp"]["cases_sha256"] == hashlib.sha256(oc.CASES.read_bytes()).hexdigest()
+    assert BOARD["summary"] == oc.summarise(BOARD["results"])
+    assert oc.SCOREBOARD_DOC.read_text(encoding="utf-8") == oc.render(BOARD)
+    figures = [
+        (case["id"], figure["output"], figure["value"], figure["stated_in"])
         for case in DOCUMENT["cases"]
-        for printed in case["printed"]
+        for figure in case["figures"]
     ]
-    assert [(r["case"], r["output"], r["printed"]) for r in board["results"]] == printed
+    rows = [(r["case"], r["output"], r["stated"], r["stated_in"]) for r in BOARD["results"]]
+    assert rows == figures
 
 
-def _printed(case_id: str, output: str) -> dict:
-    return next(entry for entry in CASES[case_id]["printed"] if entry["output"] == output)
+def test_every_miss_has_an_entry_in_the_encoding_gaps() -> None:
+    """An unexplained miss is allowed when its entry says so and gives both numbers."""
+    entries = (ROOT / "docs/ENCODING-GAPS.md").read_text(encoding="utf-8").split("\n### ")
+    assert {(row["case"], row["output"]) for row in MISSES} == set(oc.RECORDED_MISSES)
+    for row in MISSES:
+        assert row["gap"], f"no entry covers {row['case']} {row['output']}"
+        (entry,) = [text for text in entries if text.startswith(f"`{row['gap']}`")]
+        heading = entry.partition("\n")[0]
+        assert ("`unexplained`" in heading) == (row["gap"] in oc.UNEXPLAINED), row["gap"]
+        if not row["explained"]:
+            assert f"{row['stated']:,}" in entry
+            assert f"{row['computed']:,.2f}" in entry
 
 
-def _misses() -> list[dict]:
-    board = json.loads(oc.SCOREBOARD.read_text(encoding="utf-8"))
-    return [row for row in board["results"] if row["status"] == "mismatch"]
-
-
-def test_every_miss_names_a_recorded_gap() -> None:
-    recorded = (ROOT / "docs/ENCODING-GAPS.md").read_text(encoding="utf-8")
-    for row in _misses():
-        assert row["known_gap"], f"unexplained: {row['case']} {row['output']}"
-        assert f"### `{row['known_gap']}`" in recorded
-
-
-def test_every_known_miss_is_still_a_miss() -> None:
-    assert {(row["case"], row["output"]) for row in _misses()} == set(oc.KNOWN_MISSES)
-
-
-# The engine answers 18,884.2 a month here: section 121 gives 224,163.6 a year, which is right, and
-# section 121b gives 2,446.8, which is wrong because of the threshold.
 SECTION_121, SECTION_121B = oc._before_credits
 
 
 @pytest.mark.parametrize(
     ("section_121", "section_121b", "status", "gap"),
     [
-        ("224163.6", "2446.8", "mismatch", oc.THRESHOLD_GAP),
+        ("224163.6", "2446.8", "mismatch", "entry"),
         ("230000", "2446.8", "mismatch", None),
         ("224163.6", "5000", "mismatch", None),
         ("200000", "0", "mismatch", None),
+        # The same 18,884.2 a month, with the whole error in section 121.
+        ("226610.4", "0", "mismatch", None),
         ("224163.6", "0", "match", None),
     ],
 )
-def test_a_wrong_answer_is_not_blamed_on_the_known_gap(
-    section_121: str, section_121b: str, status: str, gap: str | None
+def test_a_wrong_answer_is_not_blamed_on_the_recorded_gap(
+    recorded, section_121: str, section_121b: str, status: str, gap: str | None
 ) -> None:
-    case = CASES["il-2026-monthly-60130"]
-    engine = StandIn({SECTION_121: section_121, SECTION_121B: section_121b})
-    row = oc.score_output(case, case["printed"][0], engine)
-    assert (row["status"], row.get("known_gap")) == (status, gap)
+    answers = {SECTION_121: section_121, SECTION_121B: section_121b}
+    row = _score("il-2026-monthly-60130", "income_tax_before_credits", answers)
+    assert (row["status"], row.get("gap")) == (status, gap)
     assert oc.summarise([row])["all"]["mismatch_unexplained"] == (status == "mismatch" and not gap)
 
 
-def test_a_wrong_printed_figure_is_not_blamed_on_the_known_gap() -> None:
-    for (case_id, output), miss in oc.KNOWN_MISSES.items():
-        printed = _printed(case_id, output)
-        assert Decimal(str(printed["value"])) == miss.printed, (case_id, output)
-        assert oc.known_gap(case_id, output, printed["value"], miss.answer) == miss.gap
-        assert oc.known_gap(case_id, output, printed["value"] + 1, miss.answer) is None
+def test_an_answer_that_only_rounds_to_the_recorded_one_is_another_miss(recorded) -> None:
+    ceiling = ("ni-bounds-2026", "reduced_rate_ceiling")
+    assert _score(*ceiling, "7699.59394243")["gap"] == "entry"
+    assert _score(*ceiling, "7699.59394")["gap"] is None
 
+
+def test_a_miss_can_have_an_entry_and_no_cause(recorded, monkeypatch) -> None:
+    monkeypatch.setattr(oc, "UNEXPLAINED", frozenset({"entry"}))
+    row = _score("ni-bounds-2026", "reduced_rate_ceiling", "7699.59394243")
+    assert (row["gap"], row["explained"]) == ("entry", False)
+    assert oc.summarise([row])["all"]["mismatch_unexplained"] == 1
+
+
+def test_another_stated_figure_is_not_blamed_on_the_recorded_gap(recorded) -> None:
     case = CASES["child-allowance-by-order-2025"]
-    fifth = copy.deepcopy(_printed(case["id"], "allowance_child_5"))
-    assert oc.score_output(case, fifth, StandIn(150))["known_gap"] == oc.UPDATE_GAP
-    fifth["value"] = 999
-    row = oc.score_output(case, fifth, StandIn(150))
-    assert (row["status"], row["known_gap"]) == ("mismatch", None)
-
-
-def test_a_new_miss_elsewhere_on_the_same_rules_is_unexplained() -> None:
-    case = CASES["il-2026-monthly-10060"]
-    row = oc.score_output(case, case["printed"][0], StandIn(0))
-    assert (row["status"], row["known_gap"]) == ("mismatch", None)
-    zero = CASES["il-2025-surtax-example-3.3"]
-    for printed in zero["printed"]:
-        row = oc.score_output(zero, printed, StandIn(0))
-        assert (row["status"], row["known_gap"]) == ("mismatch", None)
+    fifth = _figure(case["id"], "allowance_child_5")
+    assert oc.score_figure(case, fifth, StandIn(150))["gap"] == "entry"
+    assert oc.score_figure(case, fifth | {"value": 999}, StandIn(150))["gap"] is None
 
 
 @pytest.mark.parametrize(
-    "case_id", [f"il-2025-surtax-example-{number}" for number in ("3.1", "3.2", "3.3")]
-)
-def test_the_threshold_alone_explains_the_additional_tax_misses(case_id: str) -> None:
-    """640,000 gives the recorded answer and 721,560 the printed one, on the same arithmetic."""
-    facts = CASES[case_id]["facts"]
-    capital = facts["dividend"] + facts["foreign_interest"]
-    for threshold, expected in (
+    ("case_id", "at_640_000"),
+    [
+        ("3.1", {"additional_tax_3_percent": 1800, "additional_tax_total": 1800}),
         (
-            640_000,
-            lambda output, entry: getattr(oc.KNOWN_MISSES.get((case_id, output)), "answer", entry),
+            "3.2",
+            {
+                "income_above_threshold": 460000,
+                "additional_tax_3_percent": 13800,
+                "additional_tax_2_percent": 1200,
+                "additional_tax_total": 15000,
+            },
         ),
-        (721_560, lambda output, entry: entry),
-    ):
-        excess = max(0, facts["total_income"] - threshold)
-        capital_excess = max(0, capital - threshold)
-        general, extra = Decimal(excess) * 3 / 100, Decimal(capital_excess) * 2 / 100
-        answers = {
+        (
+            "3.3",
+            {
+                "additional_tax_3_percent": 25800,
+                "capital_income_above_threshold": 460000,
+                "additional_tax_2_percent": 9200,
+                "additional_tax_total": 35000,
+            },
+        ),
+    ],
+)
+def test_the_threshold_alone_separates_640_000_from_the_directive(
+    case_id: str, at_640_000: dict[str, int]
+) -> None:
+    """The directive's sums with 721,560 give its figures. With 640,000 they give the amounts here.
+
+    This is arithmetic on the source. It does not read the modules or the recorded misses, so it
+    still holds after the threshold is repaired.
+    """
+    case = CASES[f"il-2025-surtax-example-{case_id}"]
+    facts = case["facts"]
+
+    def sums(threshold: int) -> dict[str, Decimal]:
+        excess = Decimal(max(0, facts["total_income"] - threshold))
+        capital = Decimal(max(0, facts["dividend"] + facts["foreign_interest"] - threshold))
+        general, extra = excess * 3 / 100, capital * 2 / 100
+        return {
             "income_above_threshold": excess,
+            "capital_income_above_threshold": capital,
             "additional_tax_3_percent": general,
             "additional_tax_2_percent": extra,
             "additional_tax_total": general + extra,
         }
-        for printed in CASES[case_id]["printed"]:
-            output = printed["output"]
-            assert abs(answers[output] - expected(output, printed["value"])) <= 1, output
+
+    for figure in case["figures"]:
+        assert abs(sums(721_560)[figure["output"]] - figure["value"]) <= 1, figure["output"]
+    for output, amount in at_640_000.items():
+        assert sums(640_000)[output] == amount
 
 
 # Change in the general consumer price index from one November to the next, in percent, for the
@@ -299,25 +407,31 @@ def test_the_yearly_update_gives_the_printed_child_amounts(rise_step: str) -> No
         assert {year: path(base)[year] for year in printed} == printed
     for year, special in ((2025, 158), (2026, 162)):
         by_order = f"child-allowance-by-order-{year}"
-        assert path(150)[year] == _printed(by_order, "allowance_child_1")["value"]
-        assert path(188)[year] == _printed(by_order, "allowance_child_2")["value"]
+        assert path(150)[year] == _figure(by_order, "allowance_child_1")["value"]
+        assert path(188)[year] == _figure(by_order, "allowance_child_2")["value"]
         assert path(140)[year] == special
-        supplement = _printed(
+        supplement = _figure(
             f"child-allowance-supplement-{year}", "supplement_family_with_three_children"
         )
         assert (special * Decimal("0.7")).quantize(Decimal(1), ROUND_HALF_UP) == supplement["value"]
 
 
-@needs_engine
-def test_real_engine_reports_a_planted_error(tmp_path) -> None:
-    engine = oc.Engine(Path(BINARY), tmp_path)
-    case = copy.deepcopy(CASES["il-2026-monthly-10060"])
-    assert oc.score_output(case, case["printed"][0], engine)["status"] == "match"
-    case["printed"][0]["value"] += 2
-    assert oc.score_output(case, case["printed"][0], engine)["status"] == "mismatch"
+@pytest.mark.parametrize("change", ["module", "pin"])
+def test_a_re_encode_or_a_new_pin_puts_the_scoreboard_out_of_date(tmp_path, change: str) -> None:
+    (tmp_path / "il").mkdir()
+    (tmp_path / ".axiom").mkdir()
+    module, pins = tmp_path / "il/module.yaml", tmp_path / ".axiom/workflow-toolchain.toml"
+    module.write_text("old")
+    pins.write_text('[workflow_toolchain]\naxiom_rules_engine_ref = "old"\n')
+    marks = {"rules_sha256": oc.rules_digest(tmp_path), "engine_checkout_commit": "old"}
+    assert oc.out_of_date(marks, tmp_path) == []
+    changed = module if change == "module" else pins
+    changed.write_text(changed.read_text().replace("old", "new"))
+    assert len(oc.out_of_date(marks, tmp_path)) == 1
 
 
-@needs_engine
+@pytest.mark.skipif(not BINARY, reason="no axiom-rules-engine binary found")
+@pytest.mark.skipif(bool(OUT_OF_DATE), reason=f"scoreboard out of date: {OUT_OF_DATE}")
 def test_real_engine_reproduces_the_scoreboard(tmp_path) -> None:
-    board = json.loads(oc.SCOREBOARD.read_text(encoding="utf-8"))
-    assert oc.score(DOCUMENT, oc.Engine(Path(BINARY), tmp_path)) == board["results"]
+    engine = oc.Engine(Path(BINARY), tmp_path)
+    assert oc.score(DOCUMENT, engine) == BOARD["results"]

@@ -55,7 +55,7 @@
       "id": "official-published-cases",
       "name": "Official published cases for Israel, tax years 2025 and 2026",
       "url": "https://github.com/TheAxiomFoundation/rulespec-il/blob/main/data/oracles/official-cases.json",
-      "role": "Figures printed by the Israel Tax Authority, the National Insurance Institute, the Ministry of Finance and the Knesset research center, each with its page and file digest. src/rulespec_il/official_cases.py compares them with what the encoded modules compute. They are evidence, not law, and no module takes an amount from them.",
+      "role": "Figures stated by the Israel Tax Authority, the National Insurance Institute, the Ministry of Finance and the Knesset research center, each with its page and file digest. src/rulespec_il/official_cases.py compares them with what the encoded modules compute. They are evidence, not law, and no encoded module holds an amount from them. For some cases the scorer gives the engine an official amount or a classification as an input. Those inputs stay in the case file, each with its source, and the scoreboard lists the matches that rest on them.",
       "coverage": [
         "income_tax",
         "tax_credits",
