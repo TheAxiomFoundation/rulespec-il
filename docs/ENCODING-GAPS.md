@@ -236,13 +236,16 @@ On 17 December 2026 the Finance Ministry published a
 [draft order for 2027](https://www.tazkirim.gov.il/s/legislativeworkactivity/a13Wn00000FWoHCIA1/%D7%94%D7%A4%D7%A6%D7%94-%D7%9C%D7%94%D7%A2%D7%A8%D7%95%D7%AA-%D7%A6%D7%99%D7%91%D7%95%D7%A8?language=iw),
 open for comments until 27 December. It needs a consultation with the Labour Minister and the approval of
 the Knesset's Labour and Welfare Committee. The two-month limit had already passed. The ministry says that
-this is because of the election and a time without a committee. On 25 December 2026 we found no approval and
-no published order. So the lower-band rates for January 2027 are not settled.
+this is because of the election and a time without a committee. On 25 December 2026 a web search and the
+ministry's page showed no approval and no published order. We did not search קובץ התקנות itself. So the
+lower-band rates for January 2027 are not settled.
 
 Example: an assessed income of 7,000 in January 2027. The module gives 7,000 × 3.95% = 276.50. If the 2026
 rates were extended it would be 388.50.
 **Resolution:** use no 2027 contribution figure from here until this is settled. If the order is made, ingest it
-and encode 2027 from it. It could still be made after 1 January.
+and encode 2027 from it. On our reading it could still be made after
+1 January. An order also sets the Treasury's share under §32(א) for 2027: 44.26%, because ס״ח 3384, §20(2),
+p. 396, replaced the 47.74% printed in ס״ח 3347.
 
 ### `inputs-names-and-tests-that-mislead`
 None of these gives a wrong figure when it is read as meant.
@@ -1035,10 +1038,12 @@ rates back. Every other rate in the two tables was compared with the acts, and n
 
 The National Insurance Institute's rates agree. Its
 [employee-rates page](https://www.btl.gov.il/Insurance/Rates/Pages/%D7%9C%D7%A2%D7%95%D7%91%D7%93%D7%99%D7%9D%20%D7%A9%D7%9B%D7%99%D7%A8%D7%99%D7%9D.aspx)
-prints a rate for each group of employees, with the health rate of 5.17 included. Comparing groups that seem
+prints a rate for each group of employees. For the groups used here it includes the health rate, 5.17.
+Comparing groups that seem
 to differ by one branch gives three of the gazette's rates above the bracket: 17.36 − 16.99 = 0.37 for
 unemployment, 7.29 − 7.23 = 0.06 for insolvency and 7.62 − 7.29 = 0.33 for long-term care. The fourth comes by
-subtraction, for a person of 67 to 70 without a pension: 10.03 − 5.17 − 0.87 − 0.14 = 3.85. The page does not
+subtraction, from the employee's own share for a person of 67 to 70 without a pension: 10.03, less health
+(5.17), maternity (0.87) and long-term care (0.14), is 3.85. The page does not
 say which branches a group pays for, so this supports the gazette's rates and does not prove them.
 
 **What it touches.** The branch rates of `schedule-j/sign-1`. No merged file reads them. An encoding of §337
