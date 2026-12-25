@@ -13,17 +13,19 @@ every miss. No issue is ever filed against an external reference.
 On 24 December 2026 AI agents that did not write the modules read them against the Hebrew text,
 section by section. Nothing was run on the engine: what a module "gives" below is what its formula
 gives by hand. A "wrong answer" means that true inputs give a result the law does not. Every fix is an
-encoder run with the entry as its findings file, never a hand edit.
+encoder run with the entry as its findings file, never a hand edit. The law here is the words of the
+text. How the National Insurance Institute applies them was mostly not checked, and each entry says so
+where it matters.
 
 The wrong answers, the ones that reach the composed pipeline first:
 
 | Wrong answer | Who it touches | Does another merged file read the rule? | Entry |
 |---|---|---|---|
 | Additional tax starts at 640,000, not at the indexed amount | Income above 640,000 a year | Yes: the composed pipeline | `additional-tax-threshold-is-the-statute-s-nominal-figure` |
-| The high-income exclusion from child allowance looks at the wrong parent | Couples with one parent above the threshold | Yes: the composed pipeline | `composed-capstone-does-not-apply-nii-67-or-68b-c` |
+| The high-income exclusion from child allowance looks at the wrong parent | Couples whose only earner is the mother, above the threshold | Yes: the composed pipeline | `composed-capstone-does-not-apply-nii-67-or-68b-c` |
 | Child allowance stays at the printed 150, 188 and 140 | Most families from 2018 on, and all from 2019 | Yes: §68, and the pipeline's nominal line. The pipeline's main figure uses supplied amounts | `nii-section-1-update-rule-not-encoded` |
 | Every employee is charged the full National Insurance rate | Household workers, old-age and disability pensioners, minors, controlling shareholders, non-residents | No | `nii-section-337-charges-every-employee-the-full-rate` |
-| A child with only one parent is counted with nobody | Widowed and other lone parents | No | `nii-section-67-counts-a-lone-parent-s-child-with-nobody` |
+| The counting rule answers "not counted" for a child with only one parent | Widowed and other lone parents | No | `nii-section-67-counts-a-lone-parent-s-child-with-nobody` |
 | Contribution rates start in the wrong year | Employees in 2019 to 2023 get the older, lower rate. The self-employed before 2017 get the newer one | Not for those years | `nii-schedule-j-rates-have-wrong-start-dates` |
 | The 2% tax on capital income is charged before 2025 | Capital income above the threshold | Not for those years | `section-121b-a1-capital-charge-not-dated-from-2025` |
 | Other rules answer for years before they began | Child credit points before 2024, child allowance before 2015, and others | Only §68, which reads the §1 amounts | `effective-from-is-not-commencement` |
@@ -33,17 +35,21 @@ The module charges every employee the full rate of לוח י׳: in 2026, 5.55% u
 above it. §337(א)(1) sets the rate "לפי סעיף 335", and §335 lists the branches that each person pays for.
 Household workers have a rate of their own.
 
-Take pay of 5,000 a month in 2026, below the bracket. The module gives 277.50 to everyone. The law's
-words and the printed branch rates give:
+The module takes the income already assessed for contributions, as `employee_monthly_income_counted_for_contributions`.
+§348(ב) and לוח י״א פרט 1 raise an employee's lower income to the minimum wage, and no module does that. So
+the examples use an assessed income of 7,000 a month in 2026. That is above the monthly minimum wage, which
+is [6,443.85 from April](https://www.btl.gov.il/Mediniyut/GeneralData/Pages/%D7%A9%D7%9B%D7%A8%20%D7%9E%D7%99%D7%A0%D7%99%D7%9E%D7%95%D7%9D.aspx),
+and below the bracket. The module gives 388.50 to everyone. The law's words and the printed branch
+rates give:
 
 | Employee | What the law says | Rate | Contribution |
 |---|---|---|---|
-| Household worker insured under chapter 11 | §340א(א)(1): "על אף האמור בסעיפים 337 ו־340", 7.85% in 2025 and 2026 | 7.85% | 392.50 |
-| Controlling shareholder of a close company (חברת מעטים) | §335(ה) and (ו), unemployment and insolvency: "למעט בעל שליטה בחברת מעטים" | 5.48% | 274.00 |
-| Neither a resident nor a temporary resident (תושב ארעי) | §335(א): maternity. Work injury (§75) and insolvency (§§180, 181) do not ask for residence | 0.85% | 42.50 |
-| Draws an old-age pension | §351(ב): "לא ישולמו דמי ביטוח לפי סעיף 335(ב), (ה), (ז), (ח) ו־(ט)". Accident insurance ends at retirement age (§150) | 0.61% | 30.50 |
-| Draws a pension for a stable disability (§105 or §200) | §351(ד) leaves only work injury and insolvency, "אף אם יש לו הכנסה אחרת" | 0.61% | 30.50 |
-| Under 18 | §§150, 158, 195 and 240 insure from 18. Work injury and insolvency remain | 0.61% | 30.50 |
+| Household worker insured under chapter 11 | §340א(א)(1): "על אף האמור בסעיפים 337 ו־340", 7.85% in 2025 and 2026. The employer pays it by the quarter, on the wages paid in it | 7.85% | 549.50 a month: 1,648.50 on a quarter's 21,000 |
+| Controlling shareholder of a close company (חברת מעטים) | §335(ה) and (ו), unemployment and insolvency: "למעט בעל שליטה בחברת מעטים" | 5.48% | 383.60 |
+| Neither a resident nor a temporary resident (תושב ארעי) | §335(א): maternity. Work injury (§75) and insolvency (§§180, 181) do not ask for residence | 0.85% | 59.50 |
+| Draws an old-age pension | §351(ב): "לא ישולמו דמי ביטוח לפי סעיף 335(ב), (ה), (ז), (ח) ו־(ט)". Accident insurance ends at retirement age (§150) | 0.61% | 42.70 |
+| Draws a pension for a stable disability (§105 or §200) | §351(ד) leaves only work injury and insolvency, "אף אם יש לו הכנסה אחרת" | 0.61% | 42.70 |
+| Under 18 | §§150, 158, 195 and 240 insure from 18. Work injury and insolvency remain | 0.61% | 42.70 |
 
 The Institute's employee-rates page prints the same 5.48% for a controlling shareholder and 0.61% for an
 old-age pensioner and a minor. We found no page that prints the rate for a non-resident.
@@ -64,20 +70,22 @@ first: above the bracket the branch rates do not add up to the total.
 `child_has_two_parents` is false and the module answers `not_holds`. The test
 `father_default_requires_two_parents` fixes that answer.
 
-§67(ב) only chooses between parents: "ילד שיש לו שני הורים, יבוא במנין האב המבוטח". It takes nothing from
-a lone parent. §66 gives the allowance to "הורה מבוטח ... בעד כל ילד". So an insured widower with one child
-gets 150 a month at the printed amount, and a caller who relies on this module gives him 0. The same goes
-for a mother whose child has no legal father.
+§67(ב) only chooses between parents: "ילד שיש לו שני הורים, יבוא במנין האב המבוטח". It says nothing about
+a child with one parent, so the module has no rule for that case, and its `not_holds` reads as an answer
+that the section does not give. The right comes from §66: "הורה מבוטח זכאי לקצבת ילדים חודשית ... בעד כל
+ילד". We infer from §§65 to 68 that such a child is in the lone parent's count.
 
-Two cases are less clear. If only one of two parents is insured, we read §66 the same way. But a person who
-lives in Israel is often insured for this chapter under §65(א)(2), so the case is rare. And §67(ב) does
-not say which of two mothers counts a child who lives with both. Entered simply as a child with two parents,
-that child is counted by the module with neither.
+The module computes no allowance, and no merged file reads this rule. So the loss is only possible: a
+caller who took `not_holds` as "no allowance" would give an insured widower with one child 0, where §§66 and
+68 give 150 a month at the printed amount. The same goes for a mother whose child has no legal father. The
+composed pipeline assumes that every child is in the modelled parent's count.
 
-No merged file reads this rule. The composed pipeline assumes that every child is in the modelled
-parent's count.
-**Resolution:** an encoder run that asks whether each parent exists and is insured. With one insured
-parent, the child is in that parent's count. Use the widower as a test.
+Two other cases stay open. §67(ב) does not say what happens if only one of two parents is insured. And it
+does not say which of two mothers counts a child who lives with both; entered simply as a child with two
+parents, that child is counted by the module with neither.
+**Resolution:** an encoder run that gives a child with one insured parent and no other to that parent, on
+§66, or that names the output for children with two parents only. Use the widower as a test. Settle the two
+open cases from a source before encoding them.
 
 ### `nii-schedule-j-rates-have-wrong-start-dates`
 The module starts the rates of לוח י׳ on 1 April 2011, from the heading "בעד אפריל שנת 2011 ואילך". Later
@@ -155,7 +163,7 @@ with its mother, makes two counts of two: 2 × (150 + 188) = 676.
 **Resolution:** encode §69א, and make §67 give way to it.
 
 ### `nii-child-allowance-months-and-neighbouring-rules-not-encoded`
-Four rules next to §66 are missing.
+Five rules next to §66 are missing.
 * **The first and last month, §72(א).** Entitlement that arises after the 15th is paid "החל ב־1 בחודש
   שלאחריו". Payment ends "ביום האחרון של החודש שבו נפסקה הזכאות". The pipeline takes one age for the month
   and does not say for which day. A first child born on 20 January brings nothing for January; the pipeline
@@ -164,9 +172,12 @@ Four rules next to §66 are missing.
 * **The first days and a death, §72(ב) and (ג).** The allowance is paid only for a child who lived seven days
   or left hospital. After a child's death it goes on for "שלושה חודשים מתום החודש שבו נפטר".
 * **A parent's death, §71.** The allowance goes on after the insured parent dies or stops being insured.
+* **A parent abroad, §70.** A parent who is away for up to six months may direct that the allowance be paid
+  "לאדם פלוני בישראל" for that time. This is about who is paid. §65(ב) is a different rule: it is about a
+  child who is abroad.
 * **Married minors, §1.** "ילד" is defined there "למעט נער ונערה נשואים". We read that as reaching this
   chapter. The pipeline tests age and presence only, so a married 17-year-old draws the allowance.
-**Resolution:** encode §§71 and 72. Add the marriage test when §65 is encoded.
+**Resolution:** encode §§70, 71 and 72. Add the marriage test when §65 is encoded.
 
 ### `nii-section-351-exemptions-not-encoded`
 `liable_for_own_insurance_contributions` follows §342(א) and answers `holds` for a resident housewife. But
@@ -194,8 +205,10 @@ benefit's rate. Regulation 5(ב) rounds contributions, and an employer's total d
 Regulation 1 drops a remainder under 50 agorot and counts one over 50 as a shekel. It does not say what to do
 with exactly 50. No module has a rounding step.
 
-Example: 70% of 140 is 98, so §68(ג) is not wrong today. With the 162 of 2026 it will be 113.4, which is
-paid as 113. A contribution of 5,010 × 5.55% = 278.055 is 278. Later changes to the regulations were not
+Example: the §68(ג) supplement for 2026 is 70% of 162, or 113.4, which is paid as 113. The module gives 98,
+and that is wrong for 2026. The cause is not the rounding, since 70% of 140 is exactly 98. It is the 140,
+which is out of date (`nii-section-1-update-rule-not-encoded`). A contribution of 7,010 × 5.55% = 389.055 is
+389. Later changes to the regulations were not
 checked.
 **Resolution:** ingest the regulations and add rounding per child, before the children are added up.
 
@@ -205,8 +218,8 @@ Finance Minister "להאריך, בצו, את תקופת הוראת השעה" for
 §7(ג) the order must reach the Knesset committee at least two months before the year starts. We did not look
 for an order.
 
-Example: pay of 5,000 in January 2027. The module gives 5,000 × 3.95% = 197.50. If the 2026 rates were
-extended it would be 277.50.
+Example: an assessed income of 7,000 in January 2027. The module gives 7,000 × 3.95% = 276.50. If the 2026
+rates were extended it would be 388.50.
 **Resolution:** look for an order before using a 2027 figure, and encode it if there is one.
 
 ### `inputs-names-and-tests-that-mislead`
@@ -272,8 +285,9 @@ was generated locally for this pilot, is not committed, and is known to no share
 manifests are therefore honest records of what ran — run id, model, encoder commit, prompt
 digest, applied-file digests, and the chain of superseded runs — but their signatures verify
 against nothing anyone else holds. Since 2026-10-11 the generated-content guard is on
-(`run-generated-guard: true`, #12). It checks only the modules a pull request changes, so the existing
-ones stay as they are.
+(`run-generated-guard: true`, #12). On an ordinary content pull request it checks only the modules that the
+pull request changes, so the existing ones stay as they are. When a pull request changes a pinned dependency
+or the shared workflow ref, it audits every manifest before and after, and fails only on new issues.
 **Resolution:** the re-encode at the pinned ref produces manifests signed with the real key.
 
 ### `encoder-hebrew-fixes-pending-upstream` — five encoder fixes live only in this bootstrap
@@ -352,10 +366,11 @@ does not already say. Findings files cannot change it — the repair is determin
 every apply.
 
 The consequence, stated plainly: **the 504 ILS credit point and the 150 / 188 / 140 child-
-allowance base amounts are not exercised by a companion case in their own modules.** They are
-exercised where they are consumed: the composed pipeline's fixtures assert the §1 base amounts
-through `statutory_nominal_monthly_child_allowance_ils`, and every proof atom on those
-parameters is checked verbatim against the corpus body. The rates of לוח י׳ are exercised only where §337
+allowance base amounts are not exercised by a companion case in their own modules.** Some are exercised
+where they are read. The composed pipeline's fixtures assert the 150 and 188 through
+`statutory_nominal_monthly_child_allowance_ils`, and §68's own cases use the 140. No case exercises the 504:
+the pipeline takes the current value of a credit point as an input. CI checks every proof atom on these
+parameters against the corpus body. The rates of לוח י׳ are exercised only where §337
 reads two of them, the employee's totals. The [official cases](official-cases.md) also check the two totals of
 the deduction from the wage, for 2025 and 2026. Nothing here checks the rates for the self-employed or for
 people who do not work.
@@ -554,10 +569,12 @@ undated rules before 2025. A direct call to the §121ב module for a 2024 period
 its findings file; if that encoder also declines to date the rules, the encoder's handling of
 amendment commencement is the defect to file against axiom-encode, not this module.
 
-### `section-66-proof-excerpts-quote-the-earlier-corpus-render` — CLOSED
-Closed 2026-09-10 by commit `4bb1177`, which restored the spacing of thirteen excerpts from the provision's
-own text. CI now accepts all of them. The module's bytes no longer match its apply manifest (#20). What
-follows is the record from before that commit.
+### `section-66-proof-excerpts-quote-the-earlier-corpus-render`
+Two excerpts of 310 in this repository are still not word for word. Both are in §66, at lines 144 and 283,
+and lack the space before the fraction: "ל־1⁄2" where the released text has "ל־ 1⁄2", and "ו־1⁄2" where it has
+"ו־ 1⁄2". CI accepts them, so a green run does not show that every excerpt is verbatim. The value, one half, is
+right. The other thirteen were restored from the provision's own text on 2026-09-10 by commit `4bb1177`. The
+module's bytes no longer match its apply manifest (#20). What follows is the record from before that commit.
 
 The corpus adapter's rendering of a mixed number changed on the ingest branch (axiom-corpus
 #646, commit 3c41ce39): OpenLaw's superscript-over-subscript typesetting had been flattened
@@ -637,7 +654,7 @@ the updated basic amount. Two do, on the pages cited in
 `nii-section-1-update-rule-not-encoded`: 158 for 2025 and 162 for 2026. 70% of 158 is 110.6 and 70%
 of 162 is 113.4, which round to the printed 111 and 113.
 
-The encoded rule still gives 98, because it reads the 140. That is the gap in
+The encoded rule still gives 98, because it reads the 140. That is wrong for 2025 and 2026. It is the gap in
 `nii-section-1-update-rule-not-encoded`, and its resolution covers this one.
 
 The OECD TaxBEN Israel description gives the special basic amount as 153 ("0.7*153 or ILS 107").
@@ -829,11 +846,12 @@ is not modelled: the Ordinance's §1 residence definition is not encoded. §36א
 residence requirement and the encoding does not add one.
 
 Two sections change who gets the points of §§34 and 36, and no module has them. §48 lets the Minister apply
-them to residents of the Area who are not Israeli citizens "כאילו היו תושבי ישראל", and the consolidated text
-notes a 1995 order that does. A literal "not resident" gives a man among them 0 points from
-these sections, where the law, by that note, gives 2.25. §48א lets the Minister cut or remove credits for a foreign worker, "אף אם רואים אותו כתושב". We did not
-read the 1995 order or the 2014 regulations under §48א.
-**Resolution:** ingest and encode both. Until then the residence input has to be answered with them in
+them, by order, to all or some residents of the Area who are not Israeli citizens "כאילו היו תושבי ישראל". An
+editor's note in the consolidated text mentions such an order from 1995. A note is not law, and we have not
+read the order, so what it gives, to whom, and whether it is in force are all unverified. If it covers a man
+among them, he has the 2.25 points of §§34 and 36, and a literal "not resident" gives him 0. §48א lets the Minister cut or remove credits for a foreign worker, "אף אם רואים אותו כתושב". We did not
+read the 2014 regulations under §48א.
+**Resolution:** find the order and the regulations, then ingest and encode what is in force. Until then the residence input has to be answered with them in
 mind.
 
 ### `composed-capstone-bounds`
@@ -857,19 +875,25 @@ modelled parent's count — and it does not apply §68(ב) (pre-June-2003 multip
 (the income-support increment); no fixture is on income support or has a child born before
 June 2003. §67 and §68 are encoded and tested in their own modules.
 
-**This gives a wrong answer for some couples.** §67(ב) counts a child who lives with both parents with
-"האב המבוטח", and §66 shuts out the parent whose income is liable to the additional tax. So for a couple the
-father's income decides. The pipeline tests the income of the parent it models. Take children of 2 and 8
-and the 2026 amounts the fixtures supply, 173 + 219 = 392 a month:
-* The mother earns 74,000 a month and the insured father 10,000. The law pays 392. The pipeline, modelling
-  the mother, gives 0.
-* The mother earns 10,000 and the father 74,000. The law pays nothing. The pipeline, modelling the mother,
-  gives 392.
+**This gives a wrong answer for some couples with one earner.** Three rules apply, and each asks something
+different:
+* Counting, §67(ב): a child who lives with both parents counts with "האב המבוטח".
+* Entitlement, §66: an insured parent whose income is liable to the additional tax has no right to the
+  allowance.
+* Payment, §69(א): "קצבת ילדים תשולם לאם", unless the child is with the father alone and he is entitled.
 
-This follows the words of the law. Whether the Institute applies the exclusion is not known: see
-`child-allowance-surtax-exclusion-vs-oecd`. The pipeline also adds the allowance to a father's net pay,
-though §69(א) says "קצבת ילדים תשולם לאם" unless the child is with him alone. Running it for both parents
-counts the allowance twice.
+Example: the mother is the only earner, at 74,000 a month in 2026. The father has no income. Both live in
+Israel with their children of 2 and 8, and both are insured for this chapter. The children count with the
+father, and no income of his is liable to the additional tax. So the words of the law give the allowance, and
+it is paid to the mother: 173 + 219 = 392 a month at the 2026 amounts the fixtures supply. The pipeline tests
+the income of the parent it models, the mother, and gives 0. If the father is the only earner, both give 0.
+
+This follows the words of the law only. Whether the Institute applies the exclusion at all, and to which
+parent, is not known: see `child-allowance-surtax-exclusion-vs-oecd`.
+
+The pipeline also adds the allowance to the net pay of a father it models, though §69(א) pays it to the mother
+of a child who lives with both. The household's total is right. Running the pipeline for both parents would
+count the allowance twice; that is outside its bound of one earner.
 **Resolution:** correct §67 first, then have the composition ask for the counting parent's income and pay
 the parent §69 names.
 
@@ -949,12 +973,22 @@ the rates the National Insurance Institute publishes for an employee (1.04% and 
 14.6% in all). Checked by `ops/il-lane/contributions/pipeline/schedule_j_identity.py` over the encoded
 module, and by summing the corpus text directly.
 
-New evidence, above the bracket. The Institute's employee-rates page prints totals for groups who miss some
-branches, so subtracting one from another leaves single branches. By our calculation that gives 3.85 for
-old age and survivors in the deduction column, where the table prints 1.52. In the employee column it
-gives 0.37, 0.06 and 0.33 for unemployment, insolvency and long-term care, where the table prints 0.33,
-0.04 and 0.28. With these the rows sum to 7.00 and 14.60. That points to old numbers in the printed rows.
-We have not compared the gazette table, so the cause stays open.
+New evidence, above the bracket. The Institute's
+[employee-rates page](https://www.btl.gov.il/Insurance/Rates/Pages/%D7%9C%D7%A2%D7%95%D7%91%D7%93%D7%99%D7%9D%20%D7%A9%D7%9B%D7%99%D7%A8%D7%99%D7%9D.aspx)
+prints a rate for each group of employees, with health insurance included. Take away the health rate of 5.17
+that the page prints, and compare two groups that seem to differ by one branch:
+
+| Branch | Groups compared | Arithmetic | Table prints |
+|---|---|---|---|
+| Unemployment, employee column | A woman past retirement age but under a man's, less a person of 67 to 70. Neither draws a pension | 12.19 − 11.82 = 0.37 | 0.33 |
+| Insolvency, employee column | An old-age pensioner, less one who is a controlling shareholder | 2.12 − 2.06 = 0.06 | 0.04 |
+| Long-term care, employee column | A person of 67 to 70 who first became resident after 62, less an old-age pensioner | 2.45 − 2.12 = 0.33 | 0.28 |
+| Old age and survivors, deduction column | A person of 67 to 70 without a pension, less the table's own maternity (0.87) and care (0.14) | 4.86 − 0.87 − 0.14 = 3.85 | 1.52 |
+
+This assumes that each pair differs in that branch alone, that the last group pays for no fourth branch, and
+that the page's groups follow §§335 and 351. The page does not say which branches a group pays for. With these
+four values the rows sum to 14.60 and 7.00. A matching sum does not prove each value. It points to old numbers
+in the printed rows. We have not compared the gazette table, so the cause stays open.
 **Resolution:** compare the consolidation's table with the gazette text of לוח י׳ and its amendments,
 and correct whichever is wrong.
 

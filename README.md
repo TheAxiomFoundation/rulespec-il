@@ -50,7 +50,7 @@ against the Hebrew statute:
 | `il/statutes/income-tax-ordinance/section-66.yaml` | §66 | separate calculation (חישוב נפרד) for a non-registered spouse under §66(א)(1), and the §66(ג)(4)(א) and §66(ג)(5) child credit-point ladders by age band | 36 | `565292ca` / gpt-6-astra |
 | `il/statutes/national-insurance-law-1995/section-1.yaml` | חוק הביטוח הלאומי §1 | the הסכום הבסיסי definition, paragraph (2) — the child-allowance base amounts | 3 | `cc386cda` / gpt-5.6-terra |
 | `il/statutes/national-insurance-law-1995/section-66.yaml` | §66 | the right to a monthly child allowance, and its exclusion of a parent liable to the ITO §121ב additional tax | 1 | `4a2c295e` / gpt-6-astra |
-| `il/statutes/national-insurance-law-1995/section-67.yaml` | §67 | which of two parents a child is counted with — §67(ב)'s father limb and its `זולת אם` exception, the natural/other-parent limb with its `והם מבוטחים` condition, and §67(א)'s one-parent-at-a-time limit. **Wrong** for a child with only one parent: see `docs/ENCODING-GAPS.md` | 3 | `d1f0cc50` / gpt-6-astra |
+| `il/statutes/national-insurance-law-1995/section-67.yaml` | §67 | which of two parents a child is counted with — §67(ב)'s father limb and its `זולת אם` exception, the natural/other-parent limb with its `והם מבוטחים` condition, and §67(א)'s one-parent-at-a-time limit. It answers `not_holds` for a child with only one parent, a case §67(ב) does not cover: see `docs/ENCODING-GAPS.md` | 3 | `d1f0cc50` / gpt-6-astra |
 | `il/statutes/national-insurance-law-1995/section-68.yaml` | §68 | the monthly allowance per child, the pre-June-2003 fourth/fifth-child multipliers, and the §68(ג) income-support increment | 8 | `bbcab920` / gpt-5.6-terra |
 | `il/statutes/national-insurance-law-1995/section-334.yaml` | §334 | מדרגת הגבייה המופחתת — the reduced collection bracket, 7,522 ILS updated each 1 January by the price-index ratio (2026–2028) or the average-wage ratio (from 2029), and §334(ב)'s deeming of a statutory-salary holder as an employee | 6 | `7674bd8a` / gpt-6-astra |
 | `il/statutes/national-insurance-law-1995/section-337.yaml` | §337 | the §337(א)(1) monthly contribution for an employee: the לוח י׳ טור ג׳ total rates (5.55% / 14.6% in 2025–2026) on the income up to the bracket and above it. That is employer and employee together, not the employee's own deduction (טור ד׳), whatever the output name `employee_monthly_insurance_contributions` suggests. **Wrong** for household workers, old-age and disability pensioners, minors, controlling shareholders and non-residents: see `docs/ENCODING-GAPS.md` | 2 | `1f07bdc9` / gpt-6-astra, imports re-pinned by `repair-proof-import-hashes` |
@@ -64,7 +64,9 @@ Every module that reads a fact has a companion `.test.yaml` in which **every** l
 `#input` fact is assigned, including the false ones. The three modules that read none —
 §33א, NII §1 and לוח י׳, which are nothing but the amounts and rates their provisions print — have an empty
 companion file, because the encoder deterministically empties the companion file of a
-parameter-only module. The amounts are exercised in the composed pipeline's fixtures. Of the rates in
+parameter-only module. The composed pipeline's fixtures exercise the 150 and 188 of NII §1, and §68's
+companion cases exercise the 140. Nothing exercises the 504 of §33א: the pipeline takes the current value of a
+credit point as an input. Of the rates in
 לוח י׳, companion cases exercise only the two that §337 reads. See `docs/ENCODING-GAPS.md`,
 `parameter-only-modules-carry-no-companion-cases`.
 
@@ -72,7 +74,8 @@ parameter-only module. The amounts are exercised in the composed pipeline's fixt
 
 The encoded source is the Hebrew text. English in this repository — rule names,
 summaries, this README — is a working aid and is never the authority. Proof
-excerpts are verbatim NFC substrings of the captured Hebrew provision, with
+excerpts are verbatim NFC substrings of the captured Hebrew provision (but for two, named under
+"Corpus anchoring"), with
 gershayim (״), geresh (׳) and maqaf (־) preserved as captured. Section suffixes
 transliterate by ordinal, not by sound: §121ב → `section-121b`, §36א →
 `section-36a`.
@@ -171,8 +174,9 @@ any income above 640,000 a year. See `docs/ENCODING-GAPS.md`,
 ## Corpus anchoring
 
 Every proof excerpt in this repository is checked in CI against the signed corpus release that
-`.axiom/toolchain.toml` names, today `il-rulespec-2026-09-29`. Each excerpt is a verbatim NFC substring of
-the corpus body. The first modules were encoded from an ingest branch (`axiom-corpus`,
+`.axiom/toolchain.toml` names, today `il-rulespec-2026-09-29`. Of the 310 excerpts, 308 are verbatim NFC
+substrings of the corpus body. The other two, in ITO §66, lack one space before a fraction, and CI accepts
+them: see `docs/ENCODING-GAPS.md`, `section-66-proof-excerpts-quote-the-earlier-corpus-render`. The first modules were encoded from an ingest branch (`axiom-corpus`,
 `ingest/il-taxben-pilot`), before the first release was signed.
 
 **No module pins a digest of the statutory text it encodes.** Each declares
@@ -196,8 +200,10 @@ pins its content digest. It changes only in a pull request of its own, as in #14
 
 The shared generated-content guard (`run-generated-guard`) is on. The apply manifests here were signed
 with a throwaway local key, because the encoder ref that the guard's validator pins needs a signed Israel
-corpus release, and none existed when the first modules were encoded. The guard checks the modules a pull
-request changes, so the existing modules stay as they are on main. Any change to them has to come from the
+corpus release, and none existed when the first modules were encoded. On an ordinary content
+pull request the guard checks the modules it changes, so the existing modules stay as they are on main. When a
+pull request changes a pinned dependency or the shared workflow ref, the guard audits every manifest before and
+after, and fails only on new issues. Any change to them has to come from the
 supervised encoder at the pinned ref. The workflow file says the same, in a comment.
 
 CI checks the modules' proofs against the pinned release and runs the companion cases on the engine. A

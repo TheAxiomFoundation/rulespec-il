@@ -86,7 +86,8 @@ The snapshots above were ingested into axiom-corpus as
 National Insurance Law as of 2026-06-15. **The corpus is the source of record for
 provision text**, and every module in this repository was encoded from a corpus
 citation, not from a snapshot file. Every proof excerpt is a verbatim NFC
-substring of a corpus body.
+substring of a corpus body, except two in ITO §66 that lack one space (`ENCODING-GAPS.md`,
+`section-66-proof-excerpts-quote-the-earlier-corpus-render`).
 
 The snapshots themselves live in the dispatching workspace
 (`ops/il-lane/sources/`); they are not committed here. Signed, immutable
