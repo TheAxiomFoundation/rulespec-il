@@ -80,12 +80,15 @@ caller who took `not_holds` as "no allowance" would give an insured widower with
 68 give 150 a month at the printed amount. The same goes for a mother whose child has no legal father. The
 composed pipeline assumes that every child is in the modelled parent's count.
 
-Two other cases stay open. §67(ב) does not say what happens if only one of two parents is insured. And it
-does not say which of two mothers counts a child who lives with both; entered simply as a child with two
-parents, that child is counted by the module with neither.
+Other cases stay open. For a child with two parents, §67(ב) names "האב המבוטח", unless the child is with the
+mother alone. So an insured father who lives with the child counts it, whether or not the mother is insured,
+and the module agrees. The text does not name a parent when the father is not insured and the child is not
+with the mother alone, or when the child is with the mother alone and she is not insured. Nor does it say
+which of two mothers counts a child who lives with both; entered simply as a child with two parents, that
+child is counted by the module with neither.
 **Resolution:** an encoder run that gives a child with one insured parent and no other to that parent, on
-§66, or that names the output for children with two parents only. Use the widower as a test. Settle the two
-open cases from a source before encoding them.
+§66, or that names the output for children with two parents only. Use the widower as a test. Settle the open
+cases from a source before encoding them.
 
 ### `nii-schedule-j-rates-have-wrong-start-dates`
 The module starts the rates of לוח י׳ on 1 April 2011, from the heading "בעד אפריל שנת 2011 ואילך". Later
@@ -848,9 +851,11 @@ residence requirement and the encoding does not add one.
 Two sections change who gets the points of §§34 and 36, and no module has them. §48 lets the Minister apply
 them, by order, to all or some residents of the Area who are not Israeli citizens "כאילו היו תושבי ישראל". An
 editor's note in the consolidated text mentions such an order from 1995. A note is not law, and we have not
-read the order, so what it gives, to whom, and whether it is in force are all unverified. If it covers a man
-among them, he has the 2.25 points of §§34 and 36, and a literal "not resident" gives him 0. §48א lets the Minister cut or remove credits for a foreign worker, "אף אם רואים אותו כתושב". We did not
-read the 2014 regulations under §48א.
+read the order, so what it gives, to whom, and whether it is in force are all unverified. §48 also lets an
+order apply §§34, 36 and 37 "כולן או מקצתן" and "בשינויים המחוייבים". So the points depend on its terms: a man
+covered by an order in force that applies both §34 and §36 to him unchanged has 2.25 points, and under one that
+applies §34 alone he has 2. A literal "not resident" gives him 0 either way. §48א lets the Minister cut or remove credits for a foreign worker,
+"אף אם רואים אותו כתושב". We did not read the 2014 regulations under §48א.
 **Resolution:** find the order and the regulations, then ingest and encode what is in force. Until then the residence input has to be answered with them in
 mind.
 
@@ -892,8 +897,9 @@ This follows the words of the law only. Whether the Institute applies the exclus
 parent, is not known: see `child-allowance-surtax-exclusion-vs-oecd`.
 
 The pipeline also adds the allowance to the net pay of a father it models, though §69(א) pays it to the mother
-of a child who lives with both. The household's total is right. Running the pipeline for both parents would
-count the allowance twice; that is outside its bound of one earner.
+of a child who lives with both. The household's total is right. Running the pipeline once for each parent
+would count the allowance twice if both runs pass its income test. In the example above only the father's run
+passes, so it would be counted once. Two runs are outside the pipeline's bound of one earner in any case.
 **Resolution:** correct §67 first, then have the composition ask for the counting parent's income and pay
 the parent §69 names.
 
