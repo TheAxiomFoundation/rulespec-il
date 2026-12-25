@@ -25,7 +25,7 @@ The wrong answers, the ones that reach the composed pipeline first:
 | The high-income exclusion from child allowance looks at the wrong parent | Couples whose only earner is the mother, above the threshold | Yes: the composed pipeline | `composed-capstone-does-not-apply-nii-67-or-68b-c` |
 | Child allowance stays at the printed 150, 188 and 140 | Most families from 2018 on, and all from 2019 | Yes: §68, and the pipeline's nominal line. The pipeline's main figure uses supplied amounts | `nii-section-1-update-rule-not-encoded` |
 | Every employee is charged the full National Insurance rate | Household workers, old-age and disability pensioners, minors, controlling shareholders, non-residents | No | `nii-section-337-charges-every-employee-the-full-rate` |
-| The counting rule answers "not counted" for a child with only one parent | Widowed and other lone parents | No | `nii-section-67-counts-a-lone-parent-s-child-with-nobody` |
+| The counting rule answers "not counted" for a child with only one parent, or with a natural and an "other" parent of whom one is not insured | Widowed and other lone parents, and parents who share a child with an "other" parent (הורה אחר) | No | `nii-section-67-counts-a-lone-parent-s-child-with-nobody` |
 | Contribution rates start in the wrong year | Employees in 2019 to 2023 get the older, lower rate. The self-employed before 2017 get the newer one | Not for those years | `nii-schedule-j-rates-have-wrong-start-dates` |
 | The 2% tax on capital income is charged before 2025 | Capital income above the threshold | Not for those years | `section-121b-a1-capital-charge-not-dated-from-2025` |
 | Other rules answer for years before they began | Child credit points before 2024, child allowance before 2015, and others | Only §68, which reads the §1 amounts | `effective-from-is-not-commencement` |
@@ -46,7 +46,7 @@ rates give:
 |---|---|---|---|
 | Household worker insured under chapter 11 | §340א(א)(1): "על אף האמור בסעיפים 337 ו־340", 7.85% in 2025 and 2026. The employer pays it by the quarter, on the wages paid in it | 7.85% | 549.50 a month: 1,648.50 on a quarter's 21,000 |
 | Controlling shareholder of a close company (חברת מעטים) | §335(ה) and (ו), unemployment and insolvency: "למעט בעל שליטה בחברת מעטים" | 5.48% | 383.60 |
-| Neither a resident nor a temporary resident (תושב ארעי) | §335(א): maternity. Work injury (§75) and insolvency (§§180, 181) do not ask for residence | 0.85% | 59.50 |
+| Neither a resident nor a temporary resident (תושב ארעי) | §335(א): maternity. Work injury (§75) and insolvency (§§180, 181) do not ask for residence | 0.85% | 59.50. For a person who lives in the Area and is not an Israeli resident there, §340(ג) takes 70% of the maternity rate: 0.778%, 54.46 |
 | Draws an old-age pension | §351(ב): "לא ישולמו דמי ביטוח לפי סעיף 335(ב), (ה), (ז), (ח) ו־(ט)". Accident insurance ends at retirement age (§150) | 0.61% | 42.70 |
 | Draws a pension for a stable disability (§105 or §200) | §351(ד) leaves only work injury and insolvency, "אף אם יש לו הכנסה אחרת" | 0.61% | 42.70 |
 | Under 18 | §§150, 158, 195 and 240 insure from 18. Work injury and insolvency remain | 0.61% | 42.70 |
@@ -81,14 +81,24 @@ caller who took `not_holds` as "no allowance" would give an insured widower with
 composed pipeline assumes that every child is in the modelled parent's count.
 
 Other cases stay open. For a child with two parents, §67(ב) names "האב המבוטח", unless the child is with the
-mother alone. So an insured father who lives with the child counts it, whether or not the mother is insured,
-and the module agrees. The text does not name a parent when the father is not insured and the child is not
-with the mother alone, or when the child is with the mother alone and she is not insured. Nor does it say
-which of two mothers counts a child who lives with both; entered simply as a child with two parents, that
-child is counted by the module with neither.
+mother alone. So an insured father who lives with the child counts it, whether or not the mother is insured.
+We infer that a child who is with an insured mother alone counts with her. For two ordinary parents the module
+agrees with both. A second limb covers a natural parent and an "other" parent (הורה אחר), and only if "והם
+מבוטחים". When one of those two is not insured, we read the first limb as still deciding, but the module
+answers `not_holds` for the insured one, and the test `overlapping_parent_facts_require_other_parent_insured`
+fixes that for a father.
+
+In these cases the text names no single parent:
+* The father is not insured and the child is not with the mother alone.
+* The child is with the mother alone and she is not insured.
+* A natural and an "other" parent are both insured and the child lives with both. The module counts the child
+  with each of them, though §67(א) allows only one.
+* Two mothers live with the child. Entered simply as a child with two parents, the child is counted by the
+  module with neither.
+
 **Resolution:** an encoder run that gives a child with one insured parent and no other to that parent, on
-§66, or that names the output for children with two parents only. Use the widower as a test. Settle the open
-cases from a source before encoding them.
+§66, or that names the output for children with two parents only. Use the widower as a test, and a
+natural and an "other" parent of whom one is not insured. Settle the open cases from a source before encoding them.
 
 ### `nii-schedule-j-rates-have-wrong-start-dates`
 The module starts the rates of לוח י׳ on 1 April 2011, from the heading "בעד אפריל שנת 2011 ואילך". Later
@@ -848,13 +858,15 @@ a condition that enters as a Boolean input rather than being derived. Residence 
 is not modelled: the Ordinance's §1 residence definition is not encoded. §36א states no
 residence requirement and the encoding does not add one.
 
-Two sections change who gets the points of §§34 and 36, and no module has them. §48 lets the Minister apply
+Three sections change who gets the points of §§34 and 36, and no module has them. §3א(ו) applies the Ordinance to
+an Israeli citizen, as §3א(א) defines one, who lives or works in the Area, "כאילו היה תושב ישראל". It needs no
+order, and a literal "not resident" for such a person loses the points. §48 lets the Minister apply
 them, by order, to all or some residents of the Area who are not Israeli citizens "כאילו היו תושבי ישראל". An
 editor's note in the consolidated text mentions such an order from 1995. A note is not law, and we have not
 read the order, so what it gives, to whom, and whether it is in force are all unverified. §48 also lets an
 order apply §§34, 36 and 37 "כולן או מקצתן" and "בשינויים המחוייבים". So the points depend on its terms: a man
-covered by an order in force that applies both §34 and §36 to him unchanged has 2.25 points, and under one that
-applies §34 alone he has 2. A literal "not resident" gives him 0 either way. §48א lets the Minister cut or remove credits for a foreign worker,
+covered by an order in force that applies both §34 and §36 to him unchanged has the 2.25 points of those two
+sections, and under one that applies §34 alone he has its 2. A literal "not resident" gives him none of them. §48א lets the Minister cut or remove credits for a foreign worker,
 "אף אם רואים אותו כתושב". We did not read the 2014 regulations under §48א.
 **Resolution:** find the order and the regulations, then ingest and encode what is in force. Until then the residence input has to be answered with them in
 mind.
@@ -898,8 +910,9 @@ parent, is not known: see `child-allowance-surtax-exclusion-vs-oecd`.
 
 The pipeline also adds the allowance to the net pay of a father it models, though §69(א) pays it to the mother
 of a child who lives with both. The household's total is right. Running the pipeline once for each parent
-would count the allowance twice if both runs pass its income test. In the example above only the father's run
-passes, so it would be counted once. Two runs are outside the pipeline's bound of one earner in any case.
+would count the allowance twice if both runs pass the §66 test: both parents are insured, as §65 defines it, and
+neither has income liable to the additional tax. In the example above only the father's run passes, so it would be
+counted once. Two runs are outside the pipeline's bound of one earner in any case.
 **Resolution:** correct §67 first, then have the composition ask for the counting parent's income and pay
 the parent §69 names.
 
