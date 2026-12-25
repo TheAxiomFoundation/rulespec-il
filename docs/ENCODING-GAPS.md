@@ -1008,8 +1008,8 @@ the rates the National Insurance Institute publishes for an employee (1.04% and 
 14.6% in all). Checked by `ops/il-lane/contributions/pipeline/schedule_j_identity.py` over the encoded
 module, and by summing the corpus text directly.
 
-**Cause.** The totals are right and seven branch rates are not. The consolidation prints rates from
-earlier, temporary versions of the table. We read the acts on the page images of ספר החוקים:
+**Cause.** The totals are right and seven branch rates are not. Six of them are the
+rates of earlier, temporary versions of the table. We read the acts on the page images of ספר החוקים:
 
 | Column | Branch | Consolidation | Gazette | Source of the gazette's rate | Where the wrong rate comes from |
 |---|---|---|---|---|---|
