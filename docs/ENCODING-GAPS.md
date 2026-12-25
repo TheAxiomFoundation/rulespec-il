@@ -868,8 +868,16 @@ order apply §§34, 36 and 37 "כולן או מקצתן" and "בשינויים �
 covered by an order in force that applies both §34 and §36 to him unchanged has the 2.25 points of those two
 sections, and under one that applies §34 alone he has its 2. A literal "not resident" gives him none of them. §48א lets the Minister cut or remove credits for a foreign worker,
 "אף אם רואים אותו כתושב". We did not read the 2014 regulations under §48א.
-**Resolution:** find the order and the regulations, then ingest and encode what is in force. Until then the residence input has to be answered with them in
-mind.
+
+**The composed pipeline cannot give the points of an order that applies only one of the two sections.** Its one
+input `taxpayer_is_israeli_resident` feeds the rules of both §34 and §36, so a man has either no points or 2.25.
+Under an order that applies §34 alone, neither answer gives his 2. Nor can that input express a cut in the points
+of either section, which §48 ("בשינויים המחוייבים") and §48א leave room for. The two modules are separate, and each
+can be asked on its own whether its points are due.
+**Resolution:** find the order and the regulations, then ingest and encode what is in force. Then derive, through
+the encoder, who gets the points of each section and how many, and have the composition read one answer for each.
+Until then the pipeline can be right about these two sections only for a person who has the points of both in full,
+or of neither.
 
 ### `composed-capstone-bounds`
 The composed pipeline is bounded to: at most two children; one earner; separate calculation
@@ -909,10 +917,16 @@ This follows the words of the law only. Whether the Institute applies the exclus
 parent, is not known: see `child-allowance-surtax-exclusion-vs-oecd`.
 
 The pipeline also adds the allowance to the net pay of a father it models, though §69(א) pays it to the mother
-of a child who lives with both. The household's total is right. Running the pipeline once for each parent
-would count the allowance twice if both runs pass the §66 test: both parents are insured, as §65 defines it, and
-neither has income liable to the additional tax. In the example above only the father's run passes, so it would be
-counted once. Two runs are outside the pipeline's bound of one earner in any case.
+of a child who lives with both. If the right to the allowance and its amount are correct, this moves money between
+the parents and leaves the household's total unchanged. The pipeline can also get the right itself wrong, as in the
+example above, and then the total is wrong too. That can happen when the father is the earner: at 60,000 a month,
+720,000 a year, he is below the indexed threshold of 721,560 and the two children of the example bring 392 a month.
+The pipeline starts the additional tax at 640,000, so it charges 2,400 for the year and gives no allowance: see
+`additional-tax-threshold-is-the-statute-s-nominal-figure`.
+
+Running the pipeline once for each parent would count the allowance twice if both runs pass the §66 test: both
+parents are insured, as §65 defines it, and neither has income liable to the additional tax. In the example with
+the mother as the only earner, only the father's run passes, so it would be counted once. Two runs are outside the pipeline's bound of one earner in any case.
 **Resolution:** correct §67 first, then have the composition ask for the counting parent's income and pay
 the parent §69 names.
 
