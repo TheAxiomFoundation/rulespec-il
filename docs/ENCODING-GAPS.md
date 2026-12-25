@@ -62,8 +62,8 @@ applies.
 No merged file reads this rule. The figures cover employer and employee together. The rules for permit
 workers in other laws were not checked.
 **Resolution:** an encoder run that builds the rate from the §335 branches that apply to the person and
-leaves household workers out, then one for §340א. Settle `schedule-j-rows-do-not-sum-to-printed-totals`
-first: above the bracket the branch rates do not add up to the total.
+leaves household workers out, then one for §340א. Use the gazette's branch rates: seven of the
+consolidation's are wrong, see `schedule-j-rows-do-not-sum-to-printed-totals`.
 
 ### `nii-section-67-counts-a-lone-parent-s-child-with-nobody`
 `child_counted_with_insured_parent` holds only for a child with two parents. For a widower's child,
@@ -989,7 +989,7 @@ provenance record: `btl-employee-contribution-rates.html` (sha256 `d4e5cbce…`)
 **Resolution:** settle the reading with the Open Law Book's maintainers, correct the consolidation or the
 encoding, and re-encode לוח י׳.
 
-### `schedule-j-rows-do-not-sum-to-printed-totals` — `unexplained`
+### `schedule-j-rows-do-not-sum-to-printed-totals` — explained by the gazette
 Each column of לוח י׳ lists a rate per insurance branch and a printed total, ”סך הכל“. In the corpus text,
 three columns' branch rows do not add up to that total:
 
@@ -1008,24 +1008,39 @@ the rates the National Insurance Institute publishes for an employee (1.04% and 
 14.6% in all). Checked by `ops/il-lane/contributions/pipeline/schedule_j_identity.py` over the encoded
 module, and by summing the corpus text directly.
 
-New evidence, above the bracket. The Institute's
+**Cause.** The totals are right and seven branch rates are not. The consolidation prints rates from
+earlier, temporary versions of the table. We read the acts on the page images of ספר החוקים:
+
+| Column | Branch | Consolidation | Gazette | Source of the gazette's rate | Where the wrong rate comes from |
+|---|---|---|---|---|---|
+| טור ג׳, employee, above the bracket, both tables | Unemployment | 0.33 | 0.37 | ס״ח 2382, p. 756 | 2014, ס״ח 2429, p. 266 |
+| the same | Insolvency | 0.04 | 0.06 | the same | the same |
+| the same | Long-term care | 0.28 | 0.33 | the same | the same |
+| טור ד׳, deduction above the bracket, both tables | Old age and survivors | 1.52 | 3.85 | ס״ח 2023, p. 813 | not found |
+| טור ג׳, employee, up to the bracket, permanent table | Maternity | 0.16 | 0.15 | ס״ח 2023, p. 813 | August 2009 to March 2011, ס״ח 2203, p. 259 |
+| the same | Children | 1.47 | 1.32 | the same | the same |
+| the same | Old age and survivors | 1.67 | 1.52 | the same | the same |
+
+With the gazette's rates every column adds up to its printed total. No act was found that brings the wrong
+rates back. Every other rate in the two tables was compared with the acts, and none differs. Orders in
+קובץ התקנות were not searched.
+
+The National Insurance Institute's rates agree. Its
 [employee-rates page](https://www.btl.gov.il/Insurance/Rates/Pages/%D7%9C%D7%A2%D7%95%D7%91%D7%93%D7%99%D7%9D%20%D7%A9%D7%9B%D7%99%D7%A8%D7%99%D7%9D.aspx)
-prints a rate for each group of employees, with health insurance included. Take away the health rate of 5.17
-that the page prints, and compare two groups that seem to differ by one branch:
+prints a rate for each group of employees. Comparing groups that seem to differ by one branch gives the
+gazette's four rates above the bracket.
 
-| Branch | Groups compared | Arithmetic | Table prints |
-|---|---|---|---|
-| Unemployment, employee column | A woman past retirement age but under a man's, less a person of 67 to 70. Neither draws a pension | 12.19 − 11.82 = 0.37 | 0.33 |
-| Insolvency, employee column | An old-age pensioner, less one who is a controlling shareholder | 2.12 − 2.06 = 0.06 | 0.04 |
-| Long-term care, employee column | A person of 67 to 70 who first became resident after 62, less an old-age pensioner | 2.45 − 2.12 = 0.33 | 0.28 |
-| Old age and survivors, deduction column | A person of 67 to 70 without a pension, less the table's own maternity (0.87) and care (0.14) | 4.86 − 0.87 − 0.14 = 3.85 | 1.52 |
+**What it touches.** The branch rates of `schedule-j/sign-1`. No merged file reads them. An encoding of §337
+by branch, or of §351, would.
+**Resolution:** the corpus keeps the page's lines and flags them. Give the gazette's rates to the encoder run
+of לוח י׳, because the encoder does not read the flags.
 
-This assumes that each pair differs in that branch alone, that the last group pays for no fourth branch, and
-that the page's groups follow §§335 and 351. The page does not say which branches a group pays for. With these
-four values the rows sum to 14.60 and 7.00. A matching sum does not prove each value. It points to old numbers
-in the printed rows. We have not compared the gazette table, so the cause stays open.
-**Resolution:** compare the consolidation's table with the gazette text of לוח י׳ and its amendments,
-and correct whichever is wrong.
+### `nii-section-342-e-names-an-old-column`
+In the consolidation, §342(ה)(3) and (4) speak of deduction at the rate in "טור ה׳ בלוח י׳". That is the
+Treasury's column. ס״ח 2023, §66(3), p. 809, changed both to "טור ד׳", the column of deductions from the
+wage, from 1 January 2006. No later act listed for the section changes it back. The module for §342 does
+not have these paragraphs, which are about regulations for people with more than one employer.
+**Resolution:** use the gazette's column if they are encoded.
 
 ### `schedule-j-treasury-column-is-kept-as-printed`
 טור ה׳ of לוח י׳ is headed "הקצבת אוצר המדינה לפי סעיף 32(ג1)" and prints no unit. §32(ג1)(1) says the
