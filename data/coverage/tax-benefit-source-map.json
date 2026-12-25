@@ -50,6 +50,9 @@
       ],
       "not_encoded": [
         "every other section of the Ordinance",
+        "§41, credit points for a year in which a couple was married for part of the time (docs/ENCODING-GAPS.md, ito-section-41-part-year-marriage-not-encoded)",
+        "§3א(ו), §48 and §48א, credit points for Israeli citizens in the Area, for other residents of the Area and for foreign workers (docs/ENCODING-GAPS.md, credit-conditions-are-inputs-not-derived)",
+        "§66(ג)(1א), separate calculation at the request of either spouse (docs/ENCODING-GAPS.md, ito-section-66-registered-spouse-route-not-encoded)",
         "§35 עולה credit",
         "§37-§39 credits",
         "§40(א) נקודות קיצבה and §40(ב) single-parent credit points",
@@ -118,6 +121,8 @@
       "not_encoded": [
         "§65 as a module — its age-and-presence proviso is applied in the composition, see applied_without_a_module; its maintained-child limb and §65(ב)'s three-month rule are not modelled at all",
         "every other benefit chapter",
+        "§69, §69א, §70, §71 and §72: who is paid the child allowance, children of several women, a parent abroad, a parent's death, and the first and last month (docs/ENCODING-GAPS.md: composed-capstone-does-not-apply-nii-67-or-68b-c for §69, nii-section-69a-children-of-several-women-not-encoded for §69א, and nii-child-allowance-months-and-neighbouring-rules-not-encoded for the rest)",
+        "§335's branches, §340א's rate for household workers and §351's exemptions (docs/ENCODING-GAPS.md, nii-section-337-charges-every-employee-the-full-rate and nii-section-351-exemptions-not-encoded)",
         "health insurance contributions (National Health Insurance Law §14), and the composed take-home output, which need an encoding of that section and of §342(ג)(1). The pinned release il-rulespec-2026-09-29 holds the current text, but the full rate for January 2025 (5.16%) only in an editorial note",
         "the self-employed and non-employee contribution amounts under §337(א)(2) and §342(א) (§342(א)'s liability judgment is encoded)",
         "§337(ג)'s proportional change to the deduction after an order under §337(ב)",

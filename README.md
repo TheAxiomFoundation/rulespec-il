@@ -4,7 +4,10 @@ Israel RuleSpec source registry — **bounded pilot**.
 
 > **This is a pilot, not coverage.** Two instruments, a handful of sections, one
 > composed capstone. Nothing here is certified, complete, or fit for
-> administrative use. `app_visibility` is `experimental`.
+> administrative use. The app lists it publicly (`app_visibility = "public"`).
+>
+> **Some modules give wrong answers.** They are listed at the top of
+> [encoding gaps](docs/ENCODING-GAPS.md). Read that table before you use a figure from here.
 
 ## How this content was produced
 
@@ -18,7 +21,8 @@ Hebrew source text, listed in `docs/ENCODING-GAPS.md` under
 `encoder-hebrew-fixes-pending-upstream`. The fixes were made as the pilot ran, so the
 manifests carry versions from `0.2.1197` to `0.2.1197.5` — each one records the exact
 version and commit sha of the build that produced it. Repair rounds were driven by
-written findings files, never by editing the YAML.
+written findings files, not by editing the YAML. The one exception is thirteen proof quotes in ITO §66,
+whose spacing a script restored from the provision's text (#20).
 
 The one file that is not encoder-generated is the composed pipeline,
 `il/statutes/composed/worker-with-children-monthly-net-pipeline.yaml`. A composition is
@@ -37,38 +41,41 @@ against the Hebrew statute:
 | Module | Provision | What it encodes | Rules | Encoder run |
 |---|---|---|---|---|
 | `il/statutes/income-tax-ordinance/section-121.yaml` | §121 | the individual rate schedule — the §121(א) general bands and the §121(ב)(1) reduced bands for earned income (הכנסה מיגיעה אישית), withdrawn by §121(ב)(2) where acceptable books were not kept | 10 | `f9f8d0e4` / gpt-6-astra |
-| `il/statutes/income-tax-ordinance/section-121b.yaml` | §121ב | מס נוסף — the 3% additional tax above 640,000 ILS and the 2% additional tax on capital-source income, with the §121ב(ה) definition that separates the two bases | 10 | `17f7e7e7` / gpt-6-astra |
-| `il/statutes/income-tax-ordinance/section-120b.yaml` | §120ב | the §120ב(ה)(1) suspension of indexation for tax years 2025–2027. The indexation mechanism itself is NOT encoded | 1 | `44dee41d` / gpt-5.6-terra |
-| `il/statutes/income-tax-ordinance/section-33a.yaml` | פקודת מס הכנסה §33א | the definition of נקודת זיכוי — a nominal 504 ILS a tax year, index-linked under §120א — and the §33א(2) pension-point divisor | 2 | `e27027ce` / gpt-5.6-terra |
+| `il/statutes/income-tax-ordinance/section-121b.yaml` | §121ב | מס נוסף — the 3% additional tax above the printed 640,000 ILS (the indexed threshold is higher) and the 2% additional tax on capital-source income, with the §121ב(ה) definition that separates the two bases | 10 | `17f7e7e7` / gpt-6-astra |
+| `il/statutes/income-tax-ordinance/section-120b.yaml` | §120ב | the §120ב(ה)(1) suspension of indexation. Whether the year is one of the frozen years, 2025 to 2027, is an input. The indexation mechanism itself is NOT encoded | 1 | `44dee41d` / gpt-5.6-terra |
+| `il/statutes/income-tax-ordinance/section-33a.yaml` | פקודת מס הכנסה §33א | the definition of נקודת זיכוי — a nominal 504 ILS a tax year, index-linked under §120א — and the divisor of 12 for נקודת קיצבה, the child allowance point | 2 | `e27027ce` / gpt-5.6-terra |
 | `il/statutes/income-tax-ordinance/section-34.yaml` | §34 | the resident credit — two credit points for an individual resident in Israel in the tax year | 2 | `5283d2a1` / gpt-5.6-terra |
 | `il/statutes/income-tax-ordinance/section-36.yaml` | §36 | the travel-to-work credit — ¼ of a credit point | 4 | `71a86074` / gpt-5.6-terra |
 | `il/statutes/income-tax-ordinance/section-36a.yaml` | §36א | the woman's credit — ½ a credit point | 2 | `3c640046` / gpt-5.6-terra |
-| `il/statutes/income-tax-ordinance/section-66.yaml` | §66 | separate calculation (חישוב נפרד) for a non-registered spouse, and the §66(ג)(4)(א) and §66(ג)(5) child credit-point ladders by age band | 36 | `565292ca` / gpt-6-astra |
+| `il/statutes/income-tax-ordinance/section-66.yaml` | §66 | separate calculation (חישוב נפרד) for a non-registered spouse under §66(א)(1), and the §66(ג)(4)(א) and §66(ג)(5) child credit-point ladders by age band | 36 | `565292ca` / gpt-6-astra |
 | `il/statutes/national-insurance-law-1995/section-1.yaml` | חוק הביטוח הלאומי §1 | the הסכום הבסיסי definition, paragraph (2) — the child-allowance base amounts | 3 | `cc386cda` / gpt-5.6-terra |
 | `il/statutes/national-insurance-law-1995/section-66.yaml` | §66 | the right to a monthly child allowance, and its exclusion of a parent liable to the ITO §121ב additional tax | 1 | `4a2c295e` / gpt-6-astra |
-| `il/statutes/national-insurance-law-1995/section-67.yaml` | §67 | which parent a child is counted with — §67(ב)'s father limb and its `זולת אם` exception, the natural/other-parent limb with its `והם מבוטחים` condition, and §67(א)'s one-parent-at-a-time limit | 3 | `d1f0cc50` / gpt-6-astra |
+| `il/statutes/national-insurance-law-1995/section-67.yaml` | §67 | which of two parents a child is counted with — §67(ב)'s father limb and its `זולת אם` exception, the natural/other-parent limb with its `והם מבוטחים` condition, and §67(א)'s one-parent-at-a-time limit. It answers `not_holds` for a child with only one parent, a case §67(ב) does not cover: see `docs/ENCODING-GAPS.md` | 3 | `d1f0cc50` / gpt-6-astra |
 | `il/statutes/national-insurance-law-1995/section-68.yaml` | §68 | the monthly allowance per child, the pre-June-2003 fourth/fifth-child multipliers, and the §68(ג) income-support increment | 8 | `bbcab920` / gpt-5.6-terra |
 | `il/statutes/national-insurance-law-1995/section-334.yaml` | §334 | מדרגת הגבייה המופחתת — the reduced collection bracket, 7,522 ILS updated each 1 January by the price-index ratio (2026–2028) or the average-wage ratio (from 2029), and §334(ב)'s deeming of a statutory-salary holder as an employee | 6 | `7674bd8a` / gpt-6-astra |
-| `il/statutes/national-insurance-law-1995/section-337.yaml` | §337 | the §337(א)(1) monthly contribution for an employee: the לוח י׳ טור ג׳ total rates (5.55% / 14.6% in 2025–2026) on the income up to the bracket and above it. That is employer and employee together, not the employee's own deduction (טור ד׳), whatever the output name `employee_monthly_insurance_contributions` suggests | 2 | `1f07bdc9` / gpt-6-astra, imports re-pinned by `repair-proof-import-hashes` |
+| `il/statutes/national-insurance-law-1995/section-337.yaml` | §337 | the §337(א)(1) monthly contribution for an employee: the לוח י׳ טור ג׳ total rates (5.55% / 14.6% in 2025–2026) on the income up to the bracket and above it. That is employer and employee together, not the employee's own deduction (טור ד׳), whatever the output name `employee_monthly_insurance_contributions` suggests. **Wrong** for household workers, old-age and disability pensioners, minors, controlling shareholders and non-residents: see `docs/ENCODING-GAPS.md` | 2 | `1f07bdc9` / gpt-6-astra, imports re-pinned by `repair-proof-import-hashes` |
 | `il/statutes/national-insurance-law-1995/section-342.yaml` | §342 | the §342(א) self-payer judgment, the §342(ד) multiple-employer shortfall and refund, and §342(ג)(2)'s cessation age for a man (70). The §342(ג)(1) employee deduction itself is deferred by the encoder, for want of Schedule A1 Part D (`docs/ENCODING-GAPS.md`, `nii-schedule-a1-part-d-not-encoded`) | 4 | `ba681bc7` / gpt-6-astra |
 | `il/statutes/national-insurance-law-1995/section-348.yaml` | §348 | the §348(א) maximum on the income contributions are levied on, and the §348(א1) exclusion of small non-work income | 4 | `acd42bb2` / gpt-6-astra, imports re-pinned by `repair-proof-import-hashes` |
 | `il/statutes/national-insurance-law-1995/schedule-j/sign-1.yaml` | לוח י׳ | the contribution and deduction rate table (טור ג׳ and ד׳), by branch and in total, for employees, the self-employed and others, with its dated temporary rates. טור ה׳, the Treasury allocation, is deferred as a rate, because its heading prints no unit; its figures are kept as printed | 19 | `1d4a7a99` / gpt-6-astra |
 | `il/statutes/national-insurance-law-1995/schedule-k/sign-1.yaml` | לוח י״א | the maximum and minimum insurable income; the employee's monthly maximum is five times basic amount 3 | 9 | `2a7325d6` / gpt-6-astra |
-| `il/statutes/composed/worker-with-children-monthly-net-pipeline.yaml` | composed | gross monthly wage → income tax after credit points → §121ב additional tax → child allowance, counted over the children NII §65(א) admits → monthly net | 23 | assembled, not encoded |
+| `il/statutes/composed/worker-with-children-monthly-net-pipeline.yaml` | composed | gross monthly wage → income tax after credit points → §121ב additional tax → child allowance, counted over the children NII §65(א) admits → monthly net | 27 | assembled, not encoded |
 
 Every module that reads a fact has a companion `.test.yaml` in which **every** local
-`#input` fact is assigned, including the false ones. The two modules that read none —
-§33א and NII §1, which are nothing but the amounts their provisions print — have an empty
+`#input` fact is assigned, including the false ones. The three modules that read none —
+§33א, NII §1 and לוח י׳, which are nothing but the amounts and rates their provisions print — have an empty
 companion file, because the encoder deterministically empties the companion file of a
-parameter-only module. Those amounts are exercised where they are consumed, in the composed
-pipeline's fixtures. See `docs/ENCODING-GAPS.md`,
+parameter-only module. The composed pipeline's fixtures exercise the 150 and 188 of NII §1, and §68's
+companion cases exercise the 140. Nothing exercises the 504 of §33א: the pipeline takes the current value of a
+credit point as an input. Of the rates in
+לוח י׳, companion cases exercise only the two that §337 reads. See `docs/ENCODING-GAPS.md`,
 `parameter-only-modules-carry-no-companion-cases`.
 
 ## Hebrew is the only authentic language
 
 The encoded source is the Hebrew text. English in this repository — rule names,
 summaries, this README — is a working aid and is never the authority. Proof
-excerpts are verbatim NFC substrings of the captured Hebrew provision, with
+excerpts are verbatim NFC substrings of the captured Hebrew provision (but for two, named under
+"Corpus anchoring"), with
 gershayim (״), geresh (׳) and maqaf (־) preserved as captured. Section suffixes
 transliterate by ordinal, not by sound: §121ב → `section-121b`, §36א →
 `section-36a`.
@@ -124,9 +131,10 @@ force** rather than being answered with the wrong year's schedule. The 2025 amou
 different text that is not in this repository's corpus.
 
 That applies to §121 and to the pipeline, not to the repository: the other modules are
-dated `0001-01-01` and their fixtures run in the year each was written for, so of 68
-companion cases only the pipeline's 11 and §121's 5 are evaluated in 2026, and §120ב's
-run in 2025 and 2028. `docs/ENCODING-GAPS.md`, `effective-from-is-not-commencement`,
+mostly dated `0001-01-01` and their fixtures run in the year each was written for. Of 106
+companion cases, 55 are evaluated in 2026: the pipeline's 15, §121's 5, and 35 in NII §§67, 334, 337,
+342 and 348. The rest run in 2024, 2025 and 2027 to 2029.
+`docs/ENCODING-GAPS.md`, `effective-from-is-not-commencement`,
 records why. `tests/test_fixture_periods_are_in_force.py` holds the line that matters:
 no companion case, in any module, may be dated before a rule it **reaches** commences —
 including rules reached through a declared import and never named in the case's own
@@ -137,8 +145,11 @@ the captured consolidation states no commencement date for the provision it enco
 **That is not a claim that the rule has always been in force**; the consolidations carry
 amendment *lists* but no commencement clauses, and asserting a historical date would
 state something the sources do not support. It is a gap, and dating each of them from its
-gazette act the way §121 is now dated is the resolution. The exception is ITO §120ב, at
-`2025-01-01`, because §120ב(ה)(1) names the tax years it suspends indexation for. See
+gazette act the way §121 is now dated is the resolution. Until then a direct request for an
+earlier year can get a wrong answer; the gaps file lists the start dates found so far. The exceptions
+are ITO §120ב, at `2025-01-01`, because §120ב(ה)(1) names the tax years it suspends indexation for;
+NII §§334 and 337, whose main rules start in 2026; and לוח י׳, which starts most rates on 1 April 2011, the
+wrong date for some of them. See
 `docs/ENCODING-GAPS.md`, `effective-from-is-not-commencement`.
 
 ## Amounts that are NOT in this repository
@@ -155,21 +166,23 @@ National Insurance Institute rate table — and no module rests on a hand-made
 capture either, because every module here is encoder-generated from a corpus citation.
 The composed pipeline therefore takes the current credit-point value and the current
 child-allowance base amounts as **supplied inputs**, and every fixture states where its
-number came from. The §121ב threshold is not supplied at all: the pipeline applies the
-statute's own 640,000, which is a narrower claim than an indexed figure would be. See
-`docs/ENCODING-GAPS.md`.
+number came from. The §121ב threshold is not supplied at all: the pipeline applies the printed
+640,000. The law indexes that amount, and the figure in force is 721,560, so the pipeline is wrong for
+any income above 640,000 a year. See `docs/ENCODING-GAPS.md`,
+`additional-tax-threshold-is-the-statute-s-nominal-figure`.
 
 ## Corpus anchoring
 
-Every proof excerpt in this repository is checked against the Israel corpus ingest branch
-(`axiom-corpus`, `ingest/il-taxben-pilot`), which is the source of record for provision
-text — the encoder read its provisions from there and each excerpt is a verbatim NFC
-substring of the corpus body.
+Every proof excerpt in this repository is checked in CI against the signed corpus release that
+`.axiom/toolchain.toml` names, today `il-rulespec-2026-09-29`. Of the 310 excerpts, 308 are verbatim NFC
+substrings of the corpus body. The other two, in ITO §66, lack one space before a fraction, and CI accepts
+them: see `docs/ENCODING-GAPS.md`, `section-66-proof-excerpts-quote-the-earlier-corpus-render`. The first modules were encoded from an ingest branch (`axiom-corpus`,
+`ingest/il-taxben-pilot`), before the first release was signed.
 
 **No module pins a digest of the statutory text it encodes.** Each declares
 `source_verification.corpus_citation_path` and no `source_sha256`: that is what the encoder
 writes when it resolves a citation out of a corpus checkout rather than out of a signed
-release, and there is no release digest to pin to yet.
+release, as the local encoder build behind these modules did.
 
 `sha256` values do appear here, in two places, and neither is a digest of statutory text.
 In `.axiom/encoding-manifests/` they are digests of the generated module and its companion
@@ -177,40 +190,24 @@ file — what the encoder produced. Inside five module YAMLs they are `import.ha
 pinning the imported RULE definition (`sha256:local` where the import is same-module), so
 that a change to an imported rule is detectable by its consumer. Both identify RuleSpec
 artifacts. Neither would change if the corpus text did. What anchors an encoding to its text is
-therefore the citation path plus the named corpus ingest, re-checked by re-running the proof
-check against that ingest; a byte-level anchor arrives with the signed release. Until
-`il-rulespec-2026-09-06` is cut, signed and registered, an excerpt is checked against a branch
-that can still be edited. See `docs/ENCODING-GAPS.md`, `no-signed-corpus-release` and
-`no-source-sha256-pins`.
+therefore the citation path plus the signed release, whose content digest the toolchain file pins.
+See `docs/ENCODING-GAPS.md`, `no-signed-corpus-release` and `no-source-sha256-pins`.
 
 ## Toolchain binding
 
-`.axiom/toolchain.toml` is deliberately **absent**: no signed `il-rulespec-*` corpus
-release exists yet, and binding a repository to a release that does not exist would be a
-false claim. `.github/workflows/repository-checks.yml` is structurally the shared
-validate workflow used by the other jurisdiction repos, and toolchain binding lands in a
-dedicated PR after the Israel corpus release is cut, signed, and registered — never
-combined with content changes.
+`.axiom/toolchain.toml` binds this repository to the signed corpus release `il-rulespec-2026-09-29` and
+pins its content digest. It changes only in a pull request of its own, as in #14.
 
-The shared generated-content guard (`run-generated-guard`) is on. The apply manifests
-here were signed with a throwaway local key, because the encoder ref that the guard's
-validator pins hard-requires a signed Israel corpus release that does not exist yet. The
-guard checks the modules a pull request changes, so the existing modules stay as they are
-on main, and any change to them has to come from the supervised encoder at the pinned ref
-once that release is cut, signed and registered. The workflow file says the same, in a
-comment.
+The shared generated-content guard (`run-generated-guard`) is on. The apply manifests here were signed
+with a throwaway local key, because the encoder ref that the guard's validator pins needs a signed Israel
+corpus release, and none existed when the first modules were encoded. On an ordinary content
+pull request the guard checks the modules it changes, so the existing modules stay as they are on main. When a
+pull request changes a pinned dependency or the shared workflow ref, the guard audits every manifest before and
+after, and fails only on new issues. Any change to them has to come from the
+supervised encoder at the pinned ref. The workflow file says the same, in a comment.
 
-**CI is red on this branch, on purpose.** The shared workflow fails with
-
-```
-RuleSpec toolchain error: a regular .axiom/toolchain.toml is required
-```
-
-because it is fail-closed on the toolchain binding. The check is behaving correctly;
-making it green would mean either pinning a release that does not exist or weakening the
-gate, and neither is acceptable. What could be verified locally was verified — see
-`docs/ENCODING-GAPS.md`, `validators-not-run-as-shipped`, for the commands and their
-results.
+CI checks the modules' proofs against the pinned release and runs the companion cases on the engine. A
+green run says that a module matches its own quotes and tests, not that it matches the law.
 
 ## Context
 

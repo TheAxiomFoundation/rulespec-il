@@ -86,6 +86,9 @@ rules can tell. The scoreboard lists every match that rests on a supplied input.
 
 ## Why figures miss
 
+The cases test only what official sources print. Reading the modules against the law found other wrong
+answers that no case here reaches. They are at the top of [encoding gaps](ENCODING-GAPS.md).
+
 All but one of the misses have one of two recorded causes. In both, the module holds the amount
 printed in the law and not the amount in force in the year. The other miss, the reduced-rate ceiling
 for 2026, is unexplained.
@@ -117,9 +120,11 @@ index, except in 2025. The module holds the printed amounts. The Institute pays 
 amount, which the Institute prints as 158 for 2025 and 162 for 2026. The module reads 140, so it
 gives 98 where the Institute prints 111 and 113.
 
-The published index and yearly rounding to a whole shekel give all six printed amounts. The law does
-not state the rounding. We infer it from the printed amounts. See
-`nii-section-1-update-rule-not-encoded` in [encoding gaps](ENCODING-GAPS.md).
+The published index and yearly rounding to a whole shekel give all six printed amounts. §1 does not state
+the rounding. The 1985 rounding regulations do: a sum used to set a benefit's rate, and the allowance for
+each child, are rounded to whole shekels. That this covers the yearly basic amount is our reading. See
+`nii-section-1-update-rule-not-encoded` and `nii-rounding-regulations-not-encoded` in
+[encoding gaps](ENCODING-GAPS.md).
 
 **Fix:** a missing provision, then a re-encode. Ingest the Institute's rate table for each year and
 encode the amounts, or re-encode §1 with its update rule. Then §68 should read them, and the
