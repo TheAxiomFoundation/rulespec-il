@@ -183,7 +183,8 @@ Five rules next to §66 are missing.
   pays the first-child amount if the caller enters age 0. A child who turns 18 on 10 March is paid for all of
   March; the pipeline pays nothing if the caller enters 18.
 * **The first days and a death, §72(ב) and (ג).** The allowance is paid only for a child who lived seven days
-  or left hospital. After a child's death it goes on for "שלושה חודשים מתום החודש שבו נפטר".
+  or left hospital. If a child for whom it was paid dies ("ילד שבעדו שולמה קצבת ילדים"), it goes on for "שלושה
+  חודשים מתום החודש שבו נפטר".
 * **A parent's death, §71.** The allowance goes on after the insured parent dies or stops being insured.
 * **A parent abroad, §70.** A parent who is away for up to six months may direct that the allowance be paid
   "לאדם פלוני בישראל" for that time. This is about who is paid. §65(ב) is a different rule: it is about a
@@ -870,7 +871,8 @@ sections, and under one that applies §34 alone he has its 2. A literal "not res
 "אף אם רואים אותו כתושב". We did not read the 2014 regulations under §48א.
 
 **The composed pipeline cannot give the points of an order that applies only one of the two sections.** Its one
-input `taxpayer_is_israeli_resident` feeds the rules of both §34 and §36, so a man has either no points or 2.25.
+input `taxpayer_is_israeli_resident` feeds the rules of both §34 and §36, so the two sections together give a man
+either no points or 2.25.
 Under an order that applies §34 alone, neither answer gives his 2. Nor can that input express a cut in the points
 of either section, which §48 ("בשינויים המחוייבים") and §48א leave room for. The two modules are separate, and each
 can be asked on its own whether its points are due.
