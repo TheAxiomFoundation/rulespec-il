@@ -204,7 +204,8 @@ def test_pilot_is_bound_to_the_published_corpus_release() -> None:
     assert candidate["status"] == "published"
     assert candidate["name"] == toolchain["axiom_corpus_release"]
     assert candidate["content_sha256"] == toolchain["axiom_corpus_release_content_sha256"]
-    assert [scope["release"] for scope in payload["corpus_scopes"]] == [candidate["name"]]
+    assert payload["corpus_scopes"]
+    assert {scope["release"] for scope in payload["corpus_scopes"]} == {candidate["name"]}
 
 
 def test_workflow_toolchain_mirrors_the_validation_workflow() -> None:

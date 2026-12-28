@@ -416,8 +416,8 @@ re-encode.
 ### `no-signed-corpus-release` — CLOSED
 The first encoder runs read the provisions from an ingest branch (`axiom-corpus`,
 `ingest/il-taxben-pilot`), before any Israel release was signed. Since #4 (2026-09-07)
-`.axiom/toolchain.toml` binds the repository to a signed release, and since #14 (2026-10-13) that release
-is `il-rulespec-2026-09-29`. CI checks every proof excerpt against it.
+`.axiom/toolchain.toml` binds the repository to a signed release. Today that is `il-rulespec-2026-12-25`.
+CI checks every proof excerpt against it.
 
 ### `no-source-sha256-pins` — the modules pin a citation path, not a digest
 Each module declares `source_verification.corpus_citation_path` and no `source_sha256`. That
@@ -453,13 +453,16 @@ Three modules are dated properly, from the gazette rather than from the consolid
   (`amend-2026-economic-efficiency-law-sefer-hachukim-3511.pdf`, sha256 `4196057a…`) and
   listed in `docs/sources-and-provenance.md`. A request for 2025 now finds no version in
   force rather than being answered with the 2026 schedule, which is the correct behaviour:
-  the pre-288 amounts are not in this repository's corpus.
+  the module does not encode the pre-288 amounts.
 * **the composed pipeline** — every version `2026-01-01`, because it imports §121 and so
   cannot answer an earlier period however its own rules are dated.
 * **ITO §120ב** — `2025-01-01`, because §120ב(ה)(1) names the tax years it suspends
   indexation for.
 
 The main rules of NII §§334 and 337 also start on `2026-01-01`, the first year §334 updates its amount.
+
+The pinned corpus release gives 29 rows a start date (`effective_date`): the first day from which the row's
+whole wording applies. The modules here were encoded before that and do not use it.
 
 These start dates are known and not yet encoded. A direct request for an earlier period gets a wrong
 answer. None reaches the composed pipeline, which starts in 2026.
@@ -482,7 +485,7 @@ modules it imports.
 version those modules the same way.
 
 ### `corpus-holds-one-expression-per-provision`
-The Israel ingest holds a single expression of each provision: the Income Tax Ordinance as of
+The Israel ingest holds a single expression of each provision, except ITO §121: the Income Tax Ordinance as of
 2026-06-08 and the National Insurance Law as of 2026-06-15, each the consolidation's own
 "נוסח עדכני נכון ליום" date. **This pilot therefore speaks for the current text and cannot
 speak for an earlier year.** The consequence that matters is ITO §121: the bands encoded here
@@ -495,12 +498,15 @@ statement was in this file until review round 2: ס״ח 3511 פרק ג׳ §5 rep
 act left alone. What dates the whole module to 2026-01-01 is that the corpus holds one
 expression and §6 commences the act that produced it — not that every figure in it is
 amendment 288's work. The 2025 schedule (193,800 / 269,280 in the middle bands)
-is a different text and is not in the corpus, so no fixture in this repository computes a 2025
-liability, and the OECD TaxBEN Israel 2025 table is not a like-for-like comparison for the
+is a different text. The corpus holds it since `il-rulespec-2026-12-25`, at its own path,
+`il/statute/income-tax-ordinance-as-of-2025-12-31`, but no module encodes it. Its line for the 35% band is a
+misprint, and the release has no source for the top of that band in 2025. So no fixture in this repository
+computes a 2025 liability, and the OECD TaxBEN Israel 2025 table is not a like-for-like comparison for the
 middle of the schedule. Since review round 1 the §121 module *says* so: its versions commence
 2026-01-01 and an earlier request finds no version in force. See
 `effective-from-is-not-commencement`.
-**Resolution:** ingest the earlier expressions and encode the years separately.
+**Resolution:** add a source for the top of the 35% band in 2025 and encode §121 for that year. Ingest the
+other earlier expressions and encode the years separately.
 
 ### `amendment-288-indexation-baseline-not-encoded`
 The same act read for its commencement, ס״ח 3511 פרק ג׳, carries a §7 that this pilot has not
@@ -1048,9 +1054,9 @@ say which branches a group pays for, so this supports the gazette's rates and do
 
 **What it touches.** The branch rates of `schedule-j/sign-1`. No merged file reads them. An encoding of §337
 by branch, or of §351, would.
-**Resolution:** give the gazette's rates to the encoder run of לוח י׳. The corpus release pinned here does not mark
-the wrong lines. [axiom-corpus pull request 1216](https://github.com/TheAxiomFoundation/axiom-corpus/pull/1216)
-proposes a release that does, but the encoder does not read such marks.
+**Resolution:** give the gazette's rates to the encoder run of לוח י׳. The corpus release pinned here marks the wrong
+lines (`source_defects`, from [axiom-corpus pull request 1216](https://github.com/TheAxiomFoundation/axiom-corpus/pull/1216)),
+but the encoder does not read such marks.
 
 ### `nii-section-342-e-names-an-old-column`
 In the consolidation, §342(ה)(3) and (4) speak of deduction at the rate in "טור ה׳ בלוח י׳". That is the
@@ -1131,7 +1137,7 @@ not take-home pay and must not be presented as such.**
 
 Israel splits the employee's payroll deduction between two acts: the National Insurance Law's own
 rate table (לוח י׳, `il/statute/national-insurance-law-1995/schedule-j/sign-1`) and the National
-Health Insurance Law 1994 §14. The pinned release `il-rulespec-2026-09-29` holds both. What is
+Health Insurance Law 1994 §14. The pinned release `il-rulespec-2026-12-25` holds both. What is
 missing is the encoding of §14 and of the deduction, not the current source text. January 2025 is
 the exception: the Institute's circular prints a full health rate of 5.16% for that month, and the
 release has it only in an editorial note. Encoding one without the

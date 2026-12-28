@@ -7,6 +7,6 @@
 [workflow_toolchain]
 axiom_encode_ref = "ffa8f3f1d7fef9e26a3d4d2ab0ebe78a40b546cb"
 axiom_rules_engine_ref = "363c6a6c56f7ad130996b63f7a09cfd4c3d9b021"
-axiom_corpus_ref = "6920fabd47f721ab2e18717bfb8fbb05d965be40"
+axiom_corpus_ref = "0988a53f5a7b855d75500a6c5ecdaabde90f770e"
 rulespec_us_ref = "0f291b367bf7e15555f9973112278c5cbf221653"
 shared_workflow_ref = "ac3fe2105d17168e3df7f0a29f2623c65cbd5a4f"

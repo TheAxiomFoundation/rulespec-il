@@ -24,11 +24,12 @@ jobs:
       # contains the Israel ILS currency seed (engine#169) and dated
       # single-version rules (engine#130).
       axiom-rules-engine-ref: 363c6a6c56f7ad130996b63f7a09cfd4c3d9b021
-      # axiom-corpus#767 as merged to main: the Israel scope il/statute @
-      # 2026-09-29-il-taxben-contributions, published as release
-      # il-rulespec-2026-09-29 (pinned in .axiom/toolchain.toml). The validator
-      # requires this checkout to contain the release's provenance commit.
-      axiom-corpus-ref: 6920fabd47f721ab2e18717bfb8fbb05d965be40
+      # axiom-corpus#1216 as merged to main: the Israel scopes il/statute @
+      # 2026-12-25-il-taxben-start-dates and 2026-12-24-il-ito-section-121-2025,
+      # published as release il-rulespec-2026-12-25 (pinned in
+      # .axiom/toolchain.toml). The validator requires this checkout to contain
+      # the release's provenance commit.
+      axiom-corpus-ref: 0988a53f5a7b855d75500a6c5ecdaabde90f770e
       rulespec-us-ref: 0f291b367bf7e15555f9973112278c5cbf221653
       validate-roots: auto
       # Every atomic module here is encoder-produced and carries an apply

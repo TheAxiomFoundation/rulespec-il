@@ -174,7 +174,7 @@ any income above 640,000 a year. See `docs/ENCODING-GAPS.md`,
 ## Corpus anchoring
 
 Every proof excerpt in this repository is checked in CI against the signed corpus release that
-`.axiom/toolchain.toml` names, today `il-rulespec-2026-09-29`. Of the 310 excerpts, 308 are verbatim NFC
+`.axiom/toolchain.toml` names, today `il-rulespec-2026-12-25`. Of the 310 excerpts, 308 are verbatim NFC
 substrings of the corpus body. The other two, in ITO §66, lack one space before a fraction, and CI accepts
 them: see `docs/ENCODING-GAPS.md`, `section-66-proof-excerpts-quote-the-earlier-corpus-render`. The first modules were encoded from an ingest branch (`axiom-corpus`,
 `ingest/il-taxben-pilot`), before the first release was signed.
@@ -195,7 +195,7 @@ See `docs/ENCODING-GAPS.md`, `no-signed-corpus-release` and `no-source-sha256-pi
 
 ## Toolchain binding
 
-`.axiom/toolchain.toml` binds this repository to the signed corpus release `il-rulespec-2026-09-29` and
+`.axiom/toolchain.toml` binds this repository to the signed corpus release `il-rulespec-2026-12-25` and
 pins its content digest. It changes only in a pull request of its own, as in #14.
 
 The shared generated-content guard (`run-generated-guard`) is on. The apply manifests here were signed
