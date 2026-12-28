@@ -32,6 +32,8 @@ SECTION_121_COMMENCEMENT = dt.date(2026, 1, 1)
 # §121(א)(1) -> 301,200; §121(א)(2) -> 301,201 עד 560,280 @35%;
 # §121(ב)(1)(ג) upper -> 228,000; §121(ב)(1)(ד) -> 228,001 עד 301,200 @31%.
 # 84,120 and 120,720 are NOT in this set — that act does not touch them.
+# 560,280 may also have been the top of the 35% band in 2025. The corpus has no source for
+# that yet. If one shows it, take 560,280 out of the set before encoding 2025.
 AMENDMENT_288_FIGURES = {301200, 301201, 560280, 228000, 228001}
 
 
@@ -216,11 +218,12 @@ def test_amendment_288_figures_are_dated_from_its_commencement() -> None:
 def test_no_earlier_period_receives_the_amendment_288_schedule() -> None:
     """A pre-2026 request must find the old amounts or nothing — never the new ones.
 
-    Today no pre-288 expression is in this repository's corpus, so a 2025 request finds
-    no version in force at all. That is the honest behaviour, and it is what this test
-    enforces; it does NOT forbid the recorded resolution in docs/ENCODING-GAPS.md
-    (`ito-section-121-dated-from-amendment-288`), which is to ingest the earlier
-    expression and encode it as its own, earlier-dated version.
+    Today no module encodes the pre-288 expression, so a 2025 request finds no version in
+    force at all. That is the honest behaviour, and it is what this test enforces; it does
+    NOT forbid the recorded resolution in docs/ENCODING-GAPS.md
+    (`corpus-holds-one-expression-per-provision`), which is to encode the earlier
+    expression as its own, earlier-dated version. If that version ends its 35% band at
+    560,280 too, AMENDMENT_288_FIGURES has to drop the amount first.
     """
     earlier = dt.date(2025, 12, 31)
     covering = [
