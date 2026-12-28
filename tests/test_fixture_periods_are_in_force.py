@@ -32,6 +32,8 @@ SECTION_121_COMMENCEMENT = dt.date(2026, 1, 1)
 # §121(א)(1) -> 301,200; §121(א)(2) -> 301,201 עד 560,280 @35%;
 # §121(ב)(1)(ג) upper -> 228,000; §121(ב)(1)(ד) -> 228,001 עד 301,200 @31%.
 # 84,120 and 120,720 are NOT in this set — that act does not touch them.
+# 560,280 may also have been the top of the 35% band in 2025. The corpus has no source for
+# that yet. If one shows it, take 560,280 out of the set before encoding 2025.
 AMENDMENT_288_FIGURES = {301200, 301201, 560280, 228000, 228001}
 
 

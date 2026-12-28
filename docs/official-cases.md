@@ -154,7 +154,8 @@ out.
 
 The Institute's circular for January 2025 prints a full employee health rate of 5.16%. The one from
 February 2025 prints 5.17%. The text of §14 in the pinned corpus release says 5.17%. It gives 5.16%
-for January only in an editorial note, and an editorial note is not law here. So encoding §14 from
+for January only in an editorial note, and from `il-rulespec-2026-12-25` on also in the note on the row's
+start date (`effective_basis`). Neither is law here. So encoding §14 from
 the release would be wrong for January 2025. That month needs the provision that set 5.16%, ingested
 from the gazette with its dates.
 
@@ -168,7 +169,7 @@ and the case file uses the top one. The other 14 are also not covered.
 | Income Tax Ordinance §121 for 2025 | From `il-rulespec-2026-12-25` on, except the top of the 35% band | Ingest a source for that amount, then encode the section |
 | Value of a credit point (§33א, §120א, §120ב) | The law, not the year's amount | Ingest the year's amounts, then encode |
 | Employee health contribution (National Health Insurance Law §14), from February 2025 | Yes | Encode |
-| The same for January 2025, full rate | No, only an editorial note | Ingest the provision that set 5.16%, then encode it |
+| The same for January 2025, full rate | No, only in notes | Ingest the provision that set 5.16%, then encode it |
 | Employee and employer deductions (National Insurance Law §342) | Yes | Re-encode the deferred parts |
 | Single parent, ages 16 and 17, reserve duty (§40, §40ב, §39ב) | Yes | Encode |
 | Three or more children, and the supplement for families on income support | Yes, and §68 is encoded | Change the composed pipeline |

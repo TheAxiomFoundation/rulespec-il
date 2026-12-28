@@ -486,8 +486,8 @@ version those modules the same way.
 
 ### `corpus-holds-one-expression-per-provision`
 The Israel ingest holds a single expression of each provision, except ITO §121: the Income Tax Ordinance as of
-2026-06-08 and the National Insurance Law as of 2026-06-15, each the consolidation's own
-"נוסח עדכני נכון ליום" date. **This pilot therefore speaks for the current text and cannot
+2026-06-08 and the National Insurance Law as of 2026-06-15, each the law's latest publication date in the
+Knesset's open data. **This pilot therefore speaks for the current text and cannot
 speak for an earlier year.** The consequence that matters is ITO §121: the bands encoded here
 — 84,120 / 120,720 / 228,000 / 301,200 / 560,280 — are the current expression, which ITO
 amendment 288 produced with effect from 1 January 2026. Read precisely, because the looser
@@ -495,7 +495,7 @@ statement was in this file until review round 2: ס״ח 3511 פרק ג׳ §5 rep
 §121(א)(1)'s amount with 301,200, §121(א)(2) with `מ־301,201 ... עד 560,280 ... 35%`,
 §121(ב)(1)(ג)'s upper edge with 228,000, and §121(ב)(1)(ד) with `מ־228,001 ... עד 301,200 ...
 31%`. It does NOT touch 84,120, 120,720 or the 10/14/20/47% rates, which are older text this
-act left alone. What dates the whole module to 2026-01-01 is that the corpus holds one
+act left alone. What dates the whole module to 2026-01-01 is that it encodes one
 expression and §6 commences the act that produced it — not that every figure in it is
 amendment 288's work. The 2025 schedule (193,800 / 269,280 in the middle bands)
 is a different text. The corpus holds it from release `il-rulespec-2026-12-25` on, at its own path,
@@ -1140,8 +1140,9 @@ Israel splits the employee's payroll deduction between two acts: the National In
 rate table (לוח י׳, `il/statute/national-insurance-law-1995/schedule-j/sign-1`) and the National
 Health Insurance Law 1994 §14. The corpus has held both since release `il-rulespec-2026-09-29`. What is
 missing is the encoding of §14 and of the deduction, not the current source text. January 2025 is
-the exception: the Institute's circular prints a full health rate of 5.16% for that month, and the
-release has it only in an editorial note. Encoding one without the
+the exception: the Institute's circular prints a full health rate of 5.16% for that month, and no
+provision text in the corpus gives it. Editorial notes do, and from release `il-rulespec-2026-12-25` on the
+row's `effective_basis` does too. Encoding one without the
 other would produce a figure that looks even more like take-home pay than a figure that deducts
 neither, so this repository deducts neither and says so.
 **Resolution:** encode the National Health Insurance Law 1994 §14 and NII §342(ג)(1), and wire
