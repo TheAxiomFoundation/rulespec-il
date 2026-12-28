@@ -101,8 +101,8 @@ and no `source_sha256`: no module pins a digest of the text it encodes. See
 The §121 bracket amounts differ between tax year 2025 and tax year 2026. The
 current Wikisource revision carries the 2026 amounts; the last revision of
 calendar 2025 (`oldid=2971879`) carries the 2025 amounts. Both pages are
-captured, but **only the 2026 expression was ingested into the corpus, and so
-only tax year 2026 is encoded.** The §121 module's versions all commence
+captured, and corpus release `il-rulespec-2026-12-25` holds both, but **only the
+2026 expression is encoded, and so only tax year 2026 is covered.** The §121 module's versions all commence
 2026-01-01 and a request for an earlier period finds no version in force — it is
 not answered with the 2026 schedule. The composed pipeline commences on the same
 date for the same reason.
@@ -113,8 +113,9 @@ whose §6 reads
 
     תחילתו של פרק זה ביום י״ב בטבת התשפ״ו (1 בינואר 2026) והוא יחול על הכנסה שהופקה או נצמחה ביום האמור או לאחריו
 
-The 2025 revision is retained in the capture set so that the second expression
-can be ingested and encoded without re-fetching a page that will have moved on.
+The corpus holds the 2025 text at `il/statute/income-tax-ordinance-as-of-2025-12-31`.
+Its line for the 35% band is a misprint, and the corpus has no source for the top of
+that band in 2025, so the band cannot be encoded yet.
 See `docs/ENCODING-GAPS.md`, `corpus-holds-one-expression-per-provision` and
 `effective-from-is-not-commencement`.
 

@@ -216,11 +216,11 @@ def test_amendment_288_figures_are_dated_from_its_commencement() -> None:
 def test_no_earlier_period_receives_the_amendment_288_schedule() -> None:
     """A pre-2026 request must find the old amounts or nothing — never the new ones.
 
-    Today no pre-288 expression is in this repository's corpus, so a 2025 request finds
-    no version in force at all. That is the honest behaviour, and it is what this test
-    enforces; it does NOT forbid the recorded resolution in docs/ENCODING-GAPS.md
-    (`ito-section-121-dated-from-amendment-288`), which is to ingest the earlier
-    expression and encode it as its own, earlier-dated version.
+    Today no module encodes the pre-288 expression, so a 2025 request finds no version in
+    force at all. That is the honest behaviour, and it is what this test enforces; it does
+    NOT forbid the recorded resolution in docs/ENCODING-GAPS.md
+    (`corpus-holds-one-expression-per-provision`), which is to encode the earlier
+    expression as its own, earlier-dated version.
     """
     earlier = dt.date(2025, 12, 31)
     covering = [

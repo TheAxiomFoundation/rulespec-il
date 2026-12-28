@@ -299,7 +299,7 @@ def _resident(case: dict) -> list[dict]:
 
 SCHEDULE_2025 = (
     "Income Tax Ordinance §121 as it stood in 2025 (20% band to 193,800, 31% band to 269,280). "
-    "The corpus holds only the text in force from 1 January 2026."
+    "This repository encodes only the text in force from 1 January 2026."
 )
 DEDUCTION = (
     "National Health Insurance Law §14(ב)(1) and §14(ו1), the employee's health contribution, "

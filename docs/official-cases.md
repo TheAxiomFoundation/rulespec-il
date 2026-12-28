@@ -165,7 +165,7 @@ and the case file uses the top one. The other 14 are also not covered.
 
 | Missing | In the pinned corpus release | Next step |
 |---|---|---|
-| Income Tax Ordinance §121 for 2025 | No, only the 2026 text | Ingest the earlier text, then encode it |
+| Income Tax Ordinance §121 for 2025 | From `il-rulespec-2026-12-25` on, except the top of the 35% band | Ingest a source for that amount, then encode the section |
 | Value of a credit point (§33א, §120א, §120ב) | The law, not the year's amount | Ingest the year's amounts, then encode |
 | Employee health contribution (National Health Insurance Law §14), from February 2025 | Yes | Encode |
 | The same for January 2025, full rate | No, only an editorial note | Ingest the provision that set 5.16%, then encode it |
