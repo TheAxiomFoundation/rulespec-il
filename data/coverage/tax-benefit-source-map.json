@@ -161,6 +161,6 @@
     "income-tax-ordinance": "2026-06-08",
     "national-insurance-law-1995": "2026-06-15"
   },
-  "corpus_expression_note": "The Israel corpus ingest holds ONE expression of each provision, dated by the law's latest publication date in the Knesset's open data (corpus_expression_dates), with one exception: since release il-rulespec-2026-12-25 it also holds ITO §121 as it stood on 31 December 2025, at il/statute/income-tax-ordinance-as-of-2025-12-31. No module encodes that text. This repository therefore encodes the current text and cannot compute a 2025 liability; ITO §121's bands are the post-amendment-288 text.",
+  "corpus_expression_note": "The Israel corpus ingest holds ONE expression of each provision, with one exception: since release il-rulespec-2026-12-25 it also holds ITO §121 as it stood on 31 December 2025, at il/statute/income-tax-ordinance-as-of-2025-12-31. No module encodes that text. This repository therefore encodes the current text and cannot compute a 2025 liability; ITO §121's bands are the post-amendment-288 text. The dates of the two laws in corpus_expression_dates are their latest publication dates in the Knesset's open data.",
   "policy_publications_note": "Empty deliberately. Every module in this repository is encoder-generated from a corpus citation, and no il/policy scope has been ingested, so no current-year regulated amount is encoded here. The composed pipeline takes those as supplied inputs and its fixtures state where each number came from."
 }

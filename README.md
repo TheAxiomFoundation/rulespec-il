@@ -196,8 +196,9 @@ See `docs/ENCODING-GAPS.md`, `no-signed-corpus-release` and `no-source-sha256-pi
 ## Toolchain binding
 
 `.axiom/toolchain.toml` binds this repository to one signed corpus release and
-pins its content digest. It changes only in a pull request that changes nothing but the pins, because the
-shared validator accepts no other. The coverage map records each release first.
+pins its content digest. A new release also needs a newer corpus checkout, and the shared validator takes a
+new checkout only in a pull request that changes nothing but configuration. So the coverage map records each
+release first.
 
 The shared generated-content guard (`run-generated-guard`) is on. The apply manifests here were signed
 with a throwaway local key, because the encoder ref that the guard's validator pins needs a signed Israel

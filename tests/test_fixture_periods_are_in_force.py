@@ -222,7 +222,8 @@ def test_no_earlier_period_receives_the_amendment_288_schedule() -> None:
     force at all. That is the honest behaviour, and it is what this test enforces; it does
     NOT forbid the recorded resolution in docs/ENCODING-GAPS.md
     (`corpus-holds-one-expression-per-provision`), which is to encode the earlier
-    expression as its own, earlier-dated version.
+    expression as its own, earlier-dated version. If that version ends its 35% band at
+    560,280 too, AMENDMENT_288_FIGURES has to drop the amount first.
     """
     earlier = dt.date(2025, 12, 31)
     covering = [

@@ -191,13 +191,13 @@ CORPUS_RELEASES = {
     "il-rulespec-2026-09-29": (
         "28ecce4a009cc620ed38435a07bc4c50cf66410f30cecf919c9905e4503a2e5a",
         "TheAxiomFoundation/axiom-corpus#767, "
-        "merge commit 6920fabd47f721ab2e18717bfb8fbb05d965be40, publish run 38447030732",
+        "merge commit 6920fabd47f721ab2e18717bfb8fbb05d965be40, publish run 38447030732 (2026-10-13T18:32Z)",
         ["2026-09-29-il-taxben-contributions"],
     ),
     "il-rulespec-2026-12-25": (
         "5090e1b1460be3348094f04bccb5eed9c96c6654366e61290c96c6f86b8afc87",
         "TheAxiomFoundation/axiom-corpus#1216, "
-        "merge commit 0988a53f5a7b855d75500a6c5ecdaabde90f770e, publish run 52272788610",
+        "merge commit 0988a53f5a7b855d75500a6c5ecdaabde90f770e, publish run 52272788610 (2026-12-28T10:11Z)",
         ["2026-12-24-il-ito-section-121-2025", "2026-12-25-il-taxben-start-dates"],
     ),
 }
@@ -226,7 +226,7 @@ def test_pilot_is_bound_to_a_published_corpus_release() -> None:
         content_sha256, published_from, versions = CORPUS_RELEASES[name]
         assert release["status"] == "published", name
         assert release["content_sha256"] == content_sha256, name
-        assert release["published_from"].startswith(f"{published_from} ("), name
+        assert release["published_from"] == published_from, name
         assert release["scopes"] == [
             {"jurisdiction": "il", "document_class": "statute", "version": version}
             for version in versions
