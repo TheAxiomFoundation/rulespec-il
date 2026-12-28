@@ -128,7 +128,7 @@ the amending act sets its own commencement: ס״ח 3511, פרק ג׳ "ריווח
 module, and of the composed pipeline that imports it, carries
 `effective_from: '2026-01-01'`, and a request for an earlier period finds **no version in
 force** rather than being answered with the wrong year's schedule. The 2025 amounts are a
-different text that is not in this repository's corpus.
+different text. Corpus release `il-rulespec-2026-12-25` holds it, and no module encodes it.
 
 That applies to §121 and to the pipeline, not to the repository: the other modules are
 mostly dated `0001-01-01` and their fixtures run in the year each was written for. Of 106
@@ -143,9 +143,9 @@ including rules reached through a declared import and never named in the case's 
 Most other modules carry `effective_from: 0001-01-01` — the encoder's way of saying that
 the captured consolidation states no commencement date for the provision it encoded.
 **That is not a claim that the rule has always been in force**; the consolidations carry
-amendment *lists* but no commencement clauses, and asserting a historical date would
-state something the sources do not support. It is a gap, and dating each of them from its
-gazette act the way §121 is now dated is the resolution. Until then a direct request for an
+amendment *lists* and no commencement clause for most provisions. Corpus release
+`il-rulespec-2026-12-25` adds start dates from the gazette to 30 rows. No module uses them yet.
+It is a gap, and encoding each module again with its date is the resolution. Until then a direct request for an
 earlier year can get a wrong answer; the gaps file lists the start dates found so far. The exceptions
 are ITO §120ב, at `2025-01-01`, because §120ב(ה)(1) names the tax years it suspends indexation for;
 NII §§334 and 337, whose main rules start in 2026; and לוח י׳, which starts most rates on 1 April 2011, the
@@ -174,7 +174,7 @@ any income above 640,000 a year. See `docs/ENCODING-GAPS.md`,
 ## Corpus anchoring
 
 Every proof excerpt in this repository is checked in CI against the signed corpus release that
-`.axiom/toolchain.toml` names, today `il-rulespec-2026-09-29`. Of the 310 excerpts, 308 are verbatim NFC
+`.axiom/toolchain.toml` names. Of the 310 excerpts, 308 are verbatim NFC
 substrings of the corpus body. The other two, in ITO §66, lack one space before a fraction, and CI accepts
 them: see `docs/ENCODING-GAPS.md`, `section-66-proof-excerpts-quote-the-earlier-corpus-render`. The first modules were encoded from an ingest branch (`axiom-corpus`,
 `ingest/il-taxben-pilot`), before the first release was signed.
@@ -195,8 +195,10 @@ See `docs/ENCODING-GAPS.md`, `no-signed-corpus-release` and `no-source-sha256-pi
 
 ## Toolchain binding
 
-`.axiom/toolchain.toml` binds this repository to the signed corpus release `il-rulespec-2026-09-29` and
-pins its content digest. It changes only in a pull request of its own, as in #14.
+`.axiom/toolchain.toml` binds this repository to one signed corpus release and
+pins its content digest. A new release also needs a newer corpus checkout, and the shared validator takes a
+new checkout only in a pull request that changes nothing but configuration. So the coverage map records each
+release first.
 
 The shared generated-content guard (`run-generated-guard`) is on. The apply manifests here were signed
 with a throwaway local key, because the encoder ref that the guard's validator pins needs a signed Israel

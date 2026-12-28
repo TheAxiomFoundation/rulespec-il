@@ -441,6 +441,23 @@ def test_the_yearly_update_gives_the_printed_child_amounts(rise_step: str) -> No
         assert (special * Decimal("0.7")).quantize(Decimal(1), ROUND_HALF_UP) == supplement["value"]
 
 
+# The scoreboard is a dated result, so it keeps the words it was written with. Drop an entry
+# once the scoreboard is written again.
+REWORDED = {
+    "The corpus holds only the text in force from 1 January 2026.": (
+        "This repository encodes only the text in force from 1 January 2026."
+    ),
+}
+
+
+def _reworded(results: list) -> list:
+    text = json.dumps(results, ensure_ascii=False)
+    for old, new in REWORDED.items():
+        assert old in text, f"no longer in the scoreboard: {old}"
+        text = text.replace(old, new)
+    return json.loads(text)
+
+
 @pytest.mark.parametrize("change", ["module", "pin"])
 def test_a_re_encode_or_a_new_pin_puts_the_scoreboard_out_of_date(tmp_path, change: str) -> None:
     (tmp_path / "il").mkdir()
@@ -459,4 +476,4 @@ def test_a_re_encode_or_a_new_pin_puts_the_scoreboard_out_of_date(tmp_path, chan
 @pytest.mark.skipif(bool(OUT_OF_DATE), reason=f"scoreboard out of date: {OUT_OF_DATE}")
 def test_real_engine_reproduces_the_scoreboard(tmp_path) -> None:
     engine = oc.Engine(Path(BINARY), tmp_path)
-    assert oc.score(DOCUMENT, engine) == BOARD["results"]
+    assert oc.score(DOCUMENT, engine) == _reworded(BOARD["results"])

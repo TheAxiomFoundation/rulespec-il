@@ -185,8 +185,30 @@ def test_no_oracle_coverage_is_claimed_while_none_is_wired() -> None:
     assert len({entry["legal_id"] for entry in entries}) == len(entries)
 
 
-def test_pilot_is_bound_to_the_published_corpus_release() -> None:
-    """toolchain.toml and the coverage map name the same signed il-rulespec release."""
+# Each published release this repository can bind to: the content hash of its signed object,
+# where it was published from, and the scopes its selector names.
+CORPUS_RELEASES = {
+    "il-rulespec-2026-09-29": (
+        "28ecce4a009cc620ed38435a07bc4c50cf66410f30cecf919c9905e4503a2e5a",
+        "TheAxiomFoundation/axiom-corpus#767, "
+        "merge commit 6920fabd47f721ab2e18717bfb8fbb05d965be40, publish run 38447030732 (2026-10-13T18:32Z)",
+        ["2026-09-29-il-taxben-contributions"],
+    ),
+    "il-rulespec-2026-12-25": (
+        "5090e1b1460be3348094f04bccb5eed9c96c6654366e61290c96c6f86b8afc87",
+        "TheAxiomFoundation/axiom-corpus#1216, "
+        "merge commit 0988a53f5a7b855d75500a6c5ecdaabde90f770e, publish run 52272788610 (2026-12-28T10:11Z)",
+        ["2026-12-24-il-ito-section-121-2025", "2026-12-25-il-taxben-start-dates"],
+    ),
+}
+
+
+def test_pilot_is_bound_to_a_published_corpus_release() -> None:
+    """toolchain.toml binds to a signed il-rulespec release that the coverage map records.
+
+    The shared validator takes a new pin only in a pull request that changes nothing but
+    configuration, so the map records a release before toolchain.toml binds to it.
+    """
     import tomllib
 
     toolchain = tomllib.loads((ROOT / ".axiom/toolchain.toml").read_text())["toolchain"]
@@ -195,16 +217,22 @@ def test_pilot_is_bound_to_the_published_corpus_release() -> None:
         "axiom_corpus_release_content_sha256",
         "validation_waiver_set_sha256",
     }
-    assert re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", toolchain["axiom_corpus_release"])
-    assert toolchain["axiom_corpus_release"] != "current"
     for key in ("axiom_corpus_release_content_sha256", "validation_waiver_set_sha256"):
         assert re.fullmatch(r"[0-9a-f]{64}", toolchain[key]), key
     payload = json.loads((ROOT / "data/coverage/tax-benefit-source-map.json").read_text())
-    candidate = payload["release_candidate"]
-    assert candidate["status"] == "published"
-    assert candidate["name"] == toolchain["axiom_corpus_release"]
-    assert candidate["content_sha256"] == toolchain["axiom_corpus_release_content_sha256"]
-    assert [scope["release"] for scope in payload["corpus_scopes"]] == [candidate["name"]]
+    releases = payload["corpus_releases"]
+    assert set(releases) == set(CORPUS_RELEASES)
+    for name, release in releases.items():
+        content_sha256, published_from, versions = CORPUS_RELEASES[name]
+        assert release["status"] == "published", name
+        assert release["content_sha256"] == content_sha256, name
+        assert release["published_from"] == published_from, name
+        assert release["scopes"] == [
+            {"jurisdiction": "il", "document_class": "statute", "version": version}
+            for version in versions
+        ], name
+    bound = releases[toolchain["axiom_corpus_release"]]
+    assert bound["content_sha256"] == toolchain["axiom_corpus_release_content_sha256"]
 
 
 def test_workflow_toolchain_mirrors_the_validation_workflow() -> None:
